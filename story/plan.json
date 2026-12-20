@@ -1,11 +1,11 @@
 {
- "version": "2026-12-19a",
- "written": "2026-12-19T05:50:00+02:00",
+ "version": "2026-12-20a",
+ "written": "2026-12-20T05:21:21+02:00",
  "arcs": [
   {
    "id": "erez",
    "title": "Erez: Half price",
-   "stage": "Week 1, the new guy. Gadi hired Erez Amar; still never seen with Ishai. Fri: Ruti's email, a quote through Sababa at 1,900 against Ishai's 3,800, and Gadi admitted he let Erez send it. Ishai told Noa who Erez is (design school, first in every crit, the studio with the sign). Today: Tomer, who already likes him, says Gadi asked him along to The Black Candle tonight with 'the new guy'; late at night Tomer texts that Erez paid for the round.",
+   "stage": "Week 1, the new guy, still never seen with Ishai. Fri: Ruti's email with a Sababa quote at 1,900 against Ishai's 3,800; Gadi admitted he let Erez send it. Sat night Erez paid Tomer's round at The Black Candle with Gadi's crew. Today at the bar Tomer tells Ishai what Erez asked: what Ishai is working on (Tomer said 'Ruti's app'), and whether he still says sorry to his coffee. Tomer answered for him. Ishai sees how easily Erez gets told things.",
    "secret": "Erez's own studio closed in the summer. He is in debt, lives in his old room at his parents' and needs Ruti's account to stay afloat; the confidence is a front.",
    "knows": [
     "Erez",
@@ -17,22 +17,22 @@
   {
    "id": "work",
    "title": "Ishai's work",
-   "stage": "Ruti's app, directly, at 4,200 for the first phase. Next phase (second screens and a banner): he quoted 3,800, Sababa's quote is 1,900. Today after havdalah he answers her by email: he holds 3,800, no sorry, and says what she gets for it. Gadi texts that Ruti cc'd him. Ruti's answer comes next week (she asks him to match; he loses the small banner to Erez). Gadi owes the rest on Jan 10."
+   "stage": "Ruti's app, directly, 4,200 for the first phase. Next phase (second screens and a banner): Sat after havdalah he held 3,800, no sorry; within half an hour Ruti came back at 2,500 ('split the difference'). Today at Avi's kiosk he answers: 3,800 stays, he can start Tuesday. He almost types 3,000 and deletes it. Ruti's answer comes in week 2 (she asks him to match half; he loses the small banner to Erez). Gadi owes the rest on Jan 10."
   },
   {
    "id": "dana",
    "title": "Dana: Saturday",
-   "stage": "She stays, shift manager at Cafe Nahat. Today after havdalah she picks him up by taxi and they take Moshe, in his clay pot, to dinner at her mother's in Jaffa (Moshe has a chair). Then Carmilla at the PixelPlex at 21:00 (engine). Her mother keeps Moshe overnight by her heater and is 'still thinking' about Ishai: he has to go back for Moshe."
+   "stage": "Shift manager at Cafe Nahat, staying. Sat: taxi to her mother's in Jaffa with Moshe in a towel and Mrs. Levi's quince jam, dinner off camera, Carmilla together (she saw him cry). Her mother kept Moshe by the heater, 'still thinking'. Today Ishai rides line 88 to Jaffa to fetch Moshe himself; her mother asks him one question on the doorstep (what he charges), he says 3,800 and waits, and she hands Moshe back: 'Good. Now he can go home.' Dana says that's her yes."
   },
   {
    "id": "noa",
    "title": "Noa: Shir",
-   "stage": "Lighter since the compass tattoo. Friday's Shabbat dinner: she made him tell her about Erez and told him he doesn't have to win, only say his price. She knows the name and the half price, not that Erez is around Tomer and Gadi's crowd. Keep her away from Erez until week 3."
+   "stage": "Lighter since the compass tattoo. Knows Erez's name and the half price, not that Erez is around Tomer and Gadi's crowd. Keep her away from Erez until week 3. Trivia on Tuesday with Ishai and Tomer."
   },
   {
    "id": "tomer",
    "title": "Tomer and Noa",
-   "stage": "Simmering. Both have asked Ishai about the school-bus song; he keeps both promises. Today Tomer asks once more what Noa said about him, and gets 'ask her'. Nothing said out loud before Dec 31.",
+   "stage": "Simmering. Tonight at The Black Candle Tomer loses the old bet and, for once, Ishai turns it round: 'ask her yourself, Tuesday, at trivia.' Nothing said out loud before Dec 31.",
    "secret": "Tomer has liked Noa since school.",
    "knows": [
     "Tomer"
@@ -43,245 +43,47 @@
   {
    "id": "levi",
    "title": "Mrs. Levi and Moti",
-   "stage": "Late-night soups for a worried Ishai. Today he returns her soup bowl and she sends him to Dana's mother with a jar of her quince jam: 'the plant is the guest, you are the one who brings'. Moti said 'There is eggplant.' Neighbours, nothing more."
+   "stage": "Asara B'Tevet: she fasts. When the fast goes out she knocks with two date cookies, sees Moshe home, hears about the doorstep question; Eli phoned from Toronto, he is fasting too, 'for me, he says'. Neighbours, nothing more with Moti."
   }
  ],
  "hook": {
-  "date": "2026-12-19",
-  "text": "Dana's mother kept Moshe overnight and is 'still thinking' about Ishai. Erez paid Tomer's round. What does Ruti say to 3,800?"
+  "date": "2026-12-20",
+  "text": "Ruti split the difference at 2,500. Does he hold 3,800, and does Dana's mother give Moshe back?"
  },
  "previously": {
-  "date": "2026-12-19",
-  "text": "Ishai said 'thirty-eight hundred' out loud to Noa over Shabbat dinner, no face, no sorry. After havdalah he has to say it to Ruti, against half price."
+  "date": "2026-12-20",
+  "text": "After havdalah Ishai sent Ruti 3,800, no sorry, and she came back at 2,500. Dana's mother met Moshe in Jaffa, kept him by her heater, and is still thinking. Erez paid Tomer's round."
  },
  "beats": [
   {
-   "id": "1219-levi-bowl",
-   "startAt": "2026-12-19T10:55:00+02:00",
-   "deadlineAt": "2026-12-19T11:45:00+02:00",
-   "location": "corridor",
-   "with": "Mrs. Levi (levi)",
-   "goal": "Shabbat morning. Ishai knocks on Mrs. Levi's door to give back her soup bowl, washed. She won't let him go: tonight he meets Dana's mother, and you don't arrive with only a plant, the plant is the guest. She gives him a jar of her quince jam to bring, and one rule: a mother watches your hands, not your mouth. Warm, bossy, a little proud of him.",
-   "teaser": "Mrs. Levi gets her soup bowl back, and gives him a rule",
-   "forceText": "Ishai returns Mrs. Levi's soup bowl; she sends him off with a jar of quince jam for Dana's mother.",
+   "id": "1220-avi-split",
+   "startAt": "2026-12-20T11:20:00+02:00",
+   "deadlineAt": "2026-12-20T12:10:00+02:00",
+   "location": "street",
+   "with": "Avi (avi)",
+   "goal": "Asara B'Tevet, a fast day; Avi is fasting and cranky-honest. Ishai comes down to the kiosk with his phone: last night Ruti answered his 3,800 with 2,500, 'split the difference'. He shows Avi. Avi: splitting is for pita, not for prices. Ishai types 'maybe 3,000', reads it out, deletes it, and sends: 'The price stays 3,800. I can start Tuesday.' No sorry. Then he feels sick about it and Avi gives him water, not falafel (fast day, and the kiosk only does drinks till evening).",
+   "teaser": "Ruti splits the difference; Avi has opinions about splitting",
+   "forceText": "At Avi's kiosk Ishai answers Ruti's 2,500: the price stays 3,800, he can start Tuesday.",
    "forceAction": "talking",
-   "forceWith": "levi",
+   "forceWith": "avi",
    "forceLines": [
     {
-     "who": "levi",
-     "say": "The plant is the guest. You are the one who brings."
+     "who": "avi",
+     "say": "Splitting is for pita, habibi. Not for prices."
     },
     {
      "who": "ishai",
-     "say": "Quince. Okay. Thank you, Mrs. Levi."
+     "say": "Sent. Thirty-eight hundred. Start Tuesday."
     }
    ],
    "forceCommentary": [
     {
      "who": "zohar",
-     "say": "He came to return one bowl and left with a jar and a lecture. Classic Levi exchange rate."
-    }
-   ],
-   "preview": {
-    "moments": [
-     {
-      "location": "corridor",
-      "action": "talking",
-      "with": "levi",
-      "text": "Quiet Shabbat morning on the landing. Ishai, in his white shirt, holds out Mrs. Levi's soup bowl, washed. She opens the door in her slippers.",
-      "lines": [
-       {
-        "who": "ishai",
-        "say": "Shabbat shalom. Your bowl. Washed. Twice."
-       },
-       {
-        "who": "levi",
-        "say": "Twice? Who taught you that?"
-       },
-       {
-        "who": "ishai",
-        "say": "You did. At half past one."
-       },
-       {
-        "who": "levi",
-        "say": "I was right. Come, come in the doorway, it's cold."
-       },
-       {
-        "who": "ishai",
-        "say": "I can't stay long, I—"
-       },
-       {
-        "who": "levi",
-        "say": "Tonight is the mother."
-       },
-       {
-        "who": "ishai",
-        "say": "How do you know that?"
-       },
-       {
-        "who": "levi",
-        "say": "Motek. The whole building knows. Moti told me."
-       },
-       {
-        "who": "ishai",
-        "say": "Moti knows?",
-        "half": true
-       },
-       {
-        "who": "levi",
-        "say": "Moti knows the bins. The bins know everything."
-       },
-       {
-        "who": "ishai",
-        "say": "Ha. Okay. Yes. Tonight. With Moshe."
-       },
-       {
-        "who": "levi",
-        "say": "And what do you bring?"
-       },
-       {
-        "who": "ishai",
-        "say": "Moshe."
-       },
-       {
-        "who": "levi",
-        "say": "No, no, no. The plant is the guest."
-       },
-       {
-        "who": "ishai",
-        "say": "So I'm...?"
-       },
-       {
-        "who": "levi",
-        "say": "You are the one who brings."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "zohar",
-        "say": "The bins know everything. That's the most accurate thing anyone's said in this building."
-       },
-       {
-        "who": "oren",
-        "say": "Moshe demoted from gift to guest. Honestly, a promotion."
-       }
-      ],
-      "then": {
-       "action": "talking",
-       "text": "Mrs. Levi disappears into her kitchen and comes back with a small jar wrapped in a paper napkin."
-      }
-     },
-     {
-      "location": "corridor",
-      "action": "talking",
-      "with": "levi",
-      "text": "Mrs. Levi presses a small jar of quince jam into his hands, a paper napkin tied round the lid with string.",
-      "lines": [
-       {
-        "who": "levi",
-        "say": "Quince. My mother's recipe. Not for you, for her."
-       },
-       {
-        "who": "ishai",
-        "say": "Mrs. Levi, I can't take your—"
-       },
-       {
-        "who": "levi",
-        "say": "You can. You took the soup."
-       },
-       {
-        "who": "ishai",
-        "say": "That's fair."
-       },
-       {
-        "who": "levi",
-        "say": "Now listen. One thing only."
-       },
-       {
-        "who": "ishai",
-        "say": "Okay."
-       },
-       {
-        "who": "levi",
-        "say": "A mother watches the hands. Not the mouth."
-       },
-       {
-        "who": "ishai",
-        "say": "The hands?"
-       },
-       {
-        "who": "levi",
-        "say": "Do they help clear the table? Do they hold the door?",
-        "half": true
-       },
-       {
-        "who": "ishai",
-        "say": "They can do that."
-       },
-       {
-        "who": "levi",
-        "say": "Then you say less. Your mouth says sorry too much."
-       },
-       {
-        "who": "ishai",
-        "say": "I've been told."
-       },
-       {
-        "who": "levi",
-        "say": "Good. Again is good."
-       },
-       {
-        "who": "ishai",
-        "say": "Shavua tov later. I'll tell you how it goes."
-       },
-       {
-        "who": "levi",
-        "say": "You'll tell me tomorrow. Tonight you sleep."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "oren",
-        "say": "Quince jam with a string bow. That jar has more diplomatic training than me."
-       },
-       {
-        "who": "zohar",
-        "say": "Hands, not mouth. Dana's mother is about to meet a man clearing plates like his life depends on it."
-       }
-      ],
-      "update": {
-       "memory": "He brought my bowl back washed twice. Tonight he meets Dana's mother; I gave him my quince jam and told him: the hands, not the mouth.",
-       "mood": 1
-      }
-     }
-    ]
-   }
-  },
-  {
-   "id": "1219-tomer-street",
-   "startAt": "2026-12-19T12:10:00+02:00",
-   "deadlineAt": "2026-12-19T13:00:00+02:00",
-   "location": "street",
-   "with": "Tomer (tomer)",
-   "goal": "Shabbat on Herzl Street, Avi's kiosk shuttered. Tomer, on his way to his mother's for lunch, meets Ishai outside the building with Falafel. Ishai's phone is off for Shabbat, which is why Tomer came in person: he says Gadi invited him to The Black Candle tonight with 'the new guy', Erez, who is fun. Ishai, who is going to Dana's mother's, says go, have fun, and keeps his face still. Then Tomer asks one more time, too casually, what Noa said about him; Ishai says 'ask her'.",
-   "teaser": "Tomer has plans tonight, and Ishai keeps a straight face",
-   "forceText": "Tomer meets Ishai on Herzl Street: tonight he's at the bar with Gadi's new guy, Erez. Ishai says have fun.",
-   "forceAction": "talking",
-   "forceWith": "tomer",
-   "forceLines": [
-    {
-     "who": "tomer",
-     "say": "Gadi's new guy is coming too. Erez. He's fun, you know?"
+     "say": "He sent it with a fasting man as a witness. Legally binding."
     },
     {
-     "who": "ishai",
-     "say": "Great. Have fun. Really."
-    }
-   ],
-   "forceCommentary": [
-    {
      "who": "oren",
-     "say": "'Really.' Said the way people say it when it isn't."
+     "say": "Two thousand five hundred. She split it like a bill. He didn't."
     }
    ],
    "preview": {
@@ -289,61 +91,806 @@
      {
       "location": "street",
       "action": "talking",
-      "with": "tomer",
-      "text": "Herzl Street on a Shabbat noon, quiet, the falafel kiosk shuttered. Ishai stands by the building door with Falafel on the leash; Tomer comes down the sidewalk with a cake box for his mother.",
+      "with": "avi",
+      "text": "A cold clear late morning on Herzl Street. Avi's kiosk is open but the fryer is off: a sign says FAST DAY, DRINKS ONLY. Ishai leans on the counter with his phone out.",
       "lines": [
        {
-        "who": "tomer",
-        "say": "Habibi! Your phone's dead, so I walked. Like it's 1995."
+        "who": "avi",
+        "say": "Fryer's off. It's a fast. You want falafel, go to Eilat."
        },
        {
         "who": "ishai",
-        "say": "It's Shabbat. It's not dead, it's resting."
+        "say": "I don't want falafel. I want an opinion."
        },
        {
-        "who": "tomer",
-        "say": "Resting. Okay, rabbi. Falafel! Who's a good boy?"
-       },
-       {
-        "who": "ishai",
-        "say": "He knows you have cake."
-       },
-       {
-        "who": "tomer",
-        "say": "For my mom. Hands off, dog."
+        "who": "avi",
+        "say": "Fasting man, free opinions. Go."
        },
        {
         "who": "ishai",
-        "say": "So what's so urgent you walked?"
+        "say": "Ruti answered. Last night. Half an hour after my email."
        },
        {
-        "who": "tomer",
-        "say": "Tonight. You're out, right? The mother thing."
+        "who": "avi",
+        "say": "And?"
        },
        {
         "who": "ishai",
-        "say": "The mother thing. Yes."
+        "say": "Two thousand five hundred. 'Let's split the difference.'"
        },
        {
-        "who": "tomer",
-        "say": "So Gadi asked me along to The Black Candle.",
+        "who": "avi",
+        "say": "Split."
+       },
+       {
+        "who": "ishai",
+        "say": "Split.",
+        "half": true
+       },
+       {
+        "who": "avi",
+        "say": "Splitting is for pita, habibi. Not for prices."
+       },
+       {
+        "who": "ishai",
+        "say": "It's still more than Sababa's number."
+       },
+       {
+        "who": "avi",
+        "say": "Sababa's number is a joke with a logo."
+       },
+       {
+        "who": "ishai",
+        "say": "Ha. Okay. Okay."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "A fasting man with no fryer is the most honest man in Tel Aviv. Listen to him, Ishai."
+       },
+       {
+        "who": "oren",
+        "say": "'Split the difference.' Ruti negotiates like my aunt at the shuk."
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "action": "talking",
+      "with": "avi",
+      "text": "Ishai types on his phone at the counter, reading aloud as he goes. Avi wipes the clean counter twice, watching him over his glasses.",
+      "lines": [
+       {
+        "who": "ishai",
+        "say": "'Dear Ruti. Thank you. I could maybe do three thousand'—"
+       },
+       {
+        "who": "avi",
+        "say": "Maybe."
+       },
+       {
+        "who": "ishai",
+        "say": "Maybe is bad?"
+       },
+       {
+        "who": "avi",
+        "say": "Maybe is a door you leave open for the wind."
+       },
+       {
+        "who": "ishai",
+        "say": "Delete. Delete."
+       },
+       {
+        "who": "ishai",
+        "say": "'The price stays three thousand eight hundred. I can start Tuesday.'",
+        "half": true
+       },
+       {
+        "who": "avi",
+        "say": "And sorry?"
+       },
+       {
+        "who": "ishai",
+        "say": "No sorry."
+       },
+       {
+        "who": "avi",
+        "say": "Send it before you get hungry."
+       },
+       {
+        "who": "ishai",
+        "say": "Sent."
+       },
+       {
+        "who": "avi",
+        "say": "Good. Now you look sick."
+       },
+       {
+        "who": "ishai",
+        "say": "I feel sick. Is that the fast or the email?"
+       }
+      ],
+      "commentary": [
+       {
+        "who": "oren",
+        "say": "He typed three thousand. Then he deleted it. That backspace is the bravest thing he's done all month."
+       },
+       {
+        "who": "zohar",
+        "say": "Tuesday. He gave her a start date. That's not a price, that's a dare."
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "action": "drinking",
+      "with": "avi",
+      "text": "Avi pushes a paper cup of cold water across the counter. Ishai drinks it slowly; a bus passes behind him.",
+      "lines": [
+       {
+        "who": "avi",
+        "say": "Water. On the house. Don't tell my landlord."
+       },
+       {
+        "who": "ishai",
+        "say": "I'm not even fasting properly. I had coffee."
+       },
+       {
+        "who": "avi",
+        "say": "Coffee is between you and God. Water is between you and me."
+       },
+       {
+        "who": "ishai",
+        "say": "What if she says no?"
+       },
+       {
+        "who": "avi",
+        "say": "Then she says no, and you are still thirty-eight hundred."
+       },
+       {
+        "who": "ishai",
+        "say": "That's not how money works."
+       },
+       {
+        "who": "avi",
+        "say": "That's how men work. Money comes later."
+       },
+       {
+        "who": "ishai",
+        "say": "Is that a proverb?"
+       },
+       {
+        "who": "avi",
+        "say": "It is now. Write it on my sign."
+       },
+       {
+        "who": "ishai",
+        "say": "Fasting proverbs. Okay."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "Avi's proverbs are back! Somebody tell his landlord the man is healing."
+       },
+       {
+        "who": "oren",
+        "say": "'Then you are still thirty-eight hundred.' I'm putting that on a mug. At full price."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "1220-moshe-home",
+   "startAt": "2026-12-20T13:15:00+02:00",
+   "deadlineAt": "2026-12-20T14:45:00+02:00",
+   "location": "bus",
+   "with": "Dana (dana)",
+   "goal": "Ishai rides line 88 to Jaffa to fetch Moshe from Dana's mother, who kept him overnight by her heater and is 'still thinking'. On the bus Dana phones from Cafe Nahat with the rules: her mother will be on the doorstep, she asks one question, then waits. Off camera at the door she asks him what he charges; he says 3,800 and stops talking, and she hands Moshe back with a paper bag of her own soil: 'Good. Now he can go home.' On the bus back, Moshe on his knees, he phones Dana; she laughs: that's her yes.",
+   "teaser": "Ishai goes to Jaffa alone to bring Moshe home",
+   "forceText": "Ishai comes home on line 88 with Moshe on his knees: Dana's mother asked one question and gave the basil back.",
+   "forceAction": "phoning",
+   "forceWith": "dana",
+   "forceLines": [
+    {
+     "who": "ishai",
+     "say": "She asked what I charge. I said thirty-eight hundred. Then I waited."
+    },
+    {
+     "who": "dana",
+     "say": "And she gave him back? That's her yes."
+    }
+   ],
+   "forceCommentary": [
+    {
+     "who": "zohar",
+     "say": "The mother's one question was about money. Of course it was. She's Dana's mother."
+    },
+    {
+     "who": "oren",
+     "say": "Moshe is home. My blood pressure is home."
+    }
+   ],
+   "preview": {
+    "moments": [
+     {
+      "location": "bus",
+      "action": "phoning",
+      "with": "dana",
+      "text": "Line 88 heading south, Sunday lunchtime, the bus half empty. Ishai sits by the window with an empty kitchen towel folded on his lap and his phone to his ear.",
+      "lines": [
+       {
+        "who": "dana",
+        "say": "You're on the bus? Good. She's expecting you at half past one."
+       },
+       {
+        "who": "ishai",
+        "say": "I brought the towel. For the way back."
+       },
+       {
+        "who": "dana",
+        "say": "Of course you did."
+       },
+       {
+        "who": "ishai",
+        "say": "Do I go up? Do I bring something?"
+       },
+       {
+        "who": "dana",
+        "say": "She'll be at the door. Don't go up. Don't bring anything."
+       },
+       {
+        "who": "ishai",
+        "say": "Nothing? Not even—"
+       },
+       {
+        "who": "dana",
+        "say": "You brought jam yesterday. Jam counts for a week."
+       },
+       {
+        "who": "ishai",
+        "say": "Okay. What does she say?",
+        "half": true
+       },
+       {
+        "who": "dana",
+        "say": "One question. Then she waits."
+       },
+       {
+        "who": "ishai",
+        "say": "Same rules as dinner."
+       },
+       {
+        "who": "dana",
+        "say": "Same rules. Don't fill the silence."
+       },
+       {
+        "who": "ishai",
+        "say": "I'll count to five in my head."
+       },
+       {
+        "who": "dana",
+        "say": "Count to ten. She's slow."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "A doorstep interview with a mother. On a fast day. With a towel. Our boy is a warrior."
+       },
+       {
+        "who": "oren",
+        "say": "He brought a towel for a basil. Somewhere a hascii is jealous."
+       }
+      ]
+     },
+     {
+      "location": "offscreen",
+      "action": "away",
+      "with": null,
+      "text": "In Jaffa, off camera: a narrow street, a doorstep, Dana's mother with Moshe's clay pot in both hands. One question, one short answer, a long pause, and the pot changes hands with a paper bag of soil.",
+      "lines": [],
+      "commentary": [
+       {
+        "who": "oren",
+        "say": "No cameras in Jaffa. We're all just staring at a door in our imaginations."
+       },
+       {
+        "who": "zohar",
+        "say": "If he says sorry on that doorstep, I'm moving to Haifa myself."
+       }
+      ]
+     },
+     {
+      "location": "bus",
+      "action": "phoning",
+      "with": "dana",
+      "text": "Line 88 going north. Moshe's clay pot sits on Ishai's knees, wrapped in the towel, a small paper bag of soil beside him. He calls Dana.",
+      "lines": [
+       {
+        "who": "ishai",
+        "say": "I have him. He's on my knees. He looks taller."
+       },
+       {
+        "who": "dana",
+        "say": "So? What did she ask?"
+       },
+       {
+        "who": "ishai",
+        "say": "She asked what I charge."
+       },
+       {
+        "who": "dana",
+        "say": "No. She didn't."
+       },
+       {
+        "who": "ishai",
+        "say": "'What do you charge, for the drawings?'"
+       },
+       {
+        "who": "dana",
+        "say": "And you said?"
+       },
+       {
+        "who": "ishai",
+        "say": "Thirty-eight hundred. Then I waited.",
+        "half": true
+       },
+       {
+        "who": "dana",
+        "say": "How long?"
+       },
+       {
+        "who": "ishai",
+        "say": "Ten. Like you said. Maybe twelve."
+       },
+       {
+        "who": "dana",
+        "say": "And?"
+       },
+       {
+        "who": "ishai",
+        "say": "She said, 'Good. Now he can go home.' And gave me soil."
+       },
+       {
+        "who": "dana",
+        "say": "Ha! That's her yes. That's her whole yes."
+       },
+       {
+        "who": "ishai",
+        "say": "For me or for Moshe?"
+       },
+       {
+        "who": "dana",
+        "say": "Don't push it. Water him less."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "'Good. Now he can go home.' That is a Jaffa mother saying welcome to the family."
+       },
+       {
+        "who": "oren",
+        "say": "She sent soil. Her own soil. That's a dowry, Zohar. For the basil."
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "action": "walking",
+      "with": null,
+      "text": "Ishai steps off the bus on Herzl Street holding Moshe in the towel against his chest, the paper bag of soil hanging from two fingers, and walks to his building.",
+      "lines": [
+       {
+        "who": "ishai",
+        "say": "Home, Moshe. Your own sill. Your own radiator."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "oren",
+        "say": "Moshe is back on Herzl Street. Everybody can breathe. I've been holding mine since Saturday."
+       },
+       {
+        "who": "zohar",
+        "say": "Look at the way he carries that pot. That's how you carry a yes."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "1220-levi-fast",
+   "startAt": "2026-12-20T17:20:00+02:00",
+   "deadlineAt": "2026-12-20T18:05:00+02:00",
+   "location": "apartment",
+   "with": "Mrs. Levi (levi)",
+   "goal": "The Asara B'Tevet fast goes out. Mrs. Levi, who fasted all day, knocks with two date cookies 'to break it with something sweet', and sees Moshe back on the sill. She wants the report on Dana's mother; he tells her about the doorstep question and that he answered with his price and waited; she is proud ('the hands, not the mouth, and today the mouth too'). She says Eli phoned from Toronto: he fasted too, 'for me, he says'. At her door she asks if 'the money lady' answered; he said his price twice now. 'Twice is a habit.'",
+   "teaser": "The fast is out, and Mrs. Levi wants the full Jaffa report",
+   "forceText": "The fast goes out; Mrs. Levi brings two date cookies and hears how Moshe came home.",
+   "forceAction": "talking",
+   "forceWith": "levi",
+   "forceLines": [
+    {
+     "who": "levi",
+     "say": "You said your price to her mother? Twice in two days. Twice is a habit."
+    },
+    {
+     "who": "ishai",
+     "say": "Eat your cookie, Mrs. Levi. You fasted."
+    }
+   ],
+   "forceCommentary": [
+    {
+     "who": "zohar",
+     "say": "Mrs. Levi skipped food all day and still had energy to interrogate him. Elite."
+    },
+    {
+     "who": "oren",
+     "say": "Two date cookies. One for him, one for Moshe. Moshe declines."
+    }
+   ],
+   "preview": {
+    "moments": [
+     {
+      "location": "apartment",
+      "action": "talking",
+      "with": "levi",
+      "text": "Dark outside, the fast just out. Mrs. Levi stands inside Ishai's door in her cardigan holding a saucer with two date cookies; behind Ishai, Moshe stands back on the windowsill in his clay pot.",
+      "lines": [
+       {
+        "who": "levi",
+        "say": "The fast is out. Eat something sweet, you look grey."
+       },
+       {
+        "who": "ishai",
+        "say": "I'm not grey. I didn't even fast properly."
+       },
+       {
+        "who": "levi",
+        "say": "Then eat for practice. Oh! He's back!"
+       },
+       {
+        "who": "ishai",
+        "say": "He's back. This afternoon. On the bus."
+       },
+       {
+        "who": "levi",
+        "say": "On the bus? Alone?"
+       },
+       {
+        "who": "ishai",
+        "say": "With me. In a towel."
+       },
+       {
+        "who": "levi",
+        "say": "So? The mother?",
         "half": true
        },
        {
         "who": "ishai",
-        "say": "Gadi did?"
+        "say": "She was on the doorstep. She asked one question."
        },
        {
-        "who": "tomer",
-        "say": "His crew. And the new guy. Erez."
+        "who": "levi",
+        "say": "Which?"
        },
        {
         "who": "ishai",
-        "say": "Right."
+        "say": "What I charge."
+       },
+       {
+        "who": "levi",
+        "say": "Smart woman. And you said?"
+       },
+       {
+        "who": "ishai",
+        "say": "My price. And then I waited. Ten seconds."
+       },
+       {
+        "who": "levi",
+        "say": "Ten seconds! Without one sorry?"
+       },
+       {
+        "who": "ishai",
+        "say": "Without one sorry."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "Mrs. Levi fasted twenty-four hours just to have room for this gossip."
+       },
+       {
+        "who": "oren",
+        "say": "She spotted Moshe before she spotted Ishai. Correct priorities."
+       }
+      ]
+     },
+     {
+      "location": "apartment",
+      "action": "eating",
+      "with": "levi",
+      "text": "They stand at the kitchen counter by Moshe, each with a date cookie. Mrs. Levi touches Moshe's soil with one finger and nods at the paper bag beside the pot.",
+      "lines": [
+       {
+        "who": "levi",
+        "say": "Whose soil is this? This is not your soil."
+       },
+       {
+        "who": "ishai",
+        "say": "Her mother's. She gave me a bag. 'Water him less.'"
+       },
+       {
+        "who": "levi",
+        "say": "She gave you soil. Motek. That is serious."
+       },
+       {
+        "who": "ishai",
+        "say": "Dana said that's her yes."
+       },
+       {
+        "who": "levi",
+        "say": "Of course it's her yes. I said: the hands, not the mouth."
+       },
+       {
+        "who": "ishai",
+        "say": "Today the mouth too."
+       },
+       {
+        "who": "levi",
+        "say": "Good. Sometimes the mouth.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "Did you break the fast alone?"
+       },
+       {
+        "who": "levi",
+        "say": "Eli phoned. From Toronto. He's fasting also."
+       },
+       {
+        "who": "ishai",
+        "say": "Eli fasts?"
+       },
+       {
+        "who": "levi",
+        "say": "First time since his bar mitzvah. 'For you, Ima,' he says."
+       },
+       {
+        "who": "ishai",
+        "say": "That's... Mrs. Levi, that's big."
+       },
+       {
+        "who": "levi",
+        "say": "It's a cookie's worth. Eat."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "Eli fasting in Toronto for his mother. Somebody bring me a tissue and a date cookie."
+       },
+       {
+        "who": "oren",
+        "say": "She's touching Moshe's soil like a jeweller checks a ring. Respect."
+       }
+      ]
+     },
+     {
+      "location": "corridor",
+      "action": "talking",
+      "with": "levi",
+      "text": "Ishai walks Mrs. Levi back across the landing to her door with the empty saucer. She stops with her key in the lock.",
+      "lines": [
+       {
+        "who": "levi",
+        "say": "And the money lady? The one with the app?"
+       },
+       {
+        "who": "ishai",
+        "say": "Ruti. She offered less. I said no. This morning."
+       },
+       {
+        "who": "levi",
+        "say": "You said no?"
+       },
+       {
+        "who": "ishai",
+        "say": "I said my price. Again."
+       },
+       {
+        "who": "levi",
+        "say": "Twice in two days. Twice is a habit."
+       },
+       {
+        "who": "ishai",
+        "say": "And three times?"
+       },
+       {
+        "who": "levi",
+        "say": "Three times is a man.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "Goodnight, Mrs. Levi."
+       },
+       {
+        "who": "levi",
+        "say": "Bring back my saucer. Washed once, not twice."
+       },
+       {
+        "who": "ishai",
+        "say": "Once. Okay."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "oren",
+        "say": "'Washed once, not twice.' She's training him to stop over-apologising through dishes."
+       },
+       {
+        "who": "zohar",
+        "say": "Three times is a man. I'm stitching that on a pillow for Tuesday."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "1220-tomer-round",
+   "startAt": "2026-12-20T19:05:00+02:00",
+   "deadlineAt": "2026-12-20T20:30:00+02:00",
+   "location": "bar",
+   "with": "Tomer (tomer)",
+   "goal": "Sunday at The Black Candle with Tomer, as they set on the phone last night (Falafel stays home). Loser of their old bet buys the round. Tomer tells him about Saturday with Gadi's crew: Erez paid for everyone, knew everybody's name by the second beer, and asked what Ishai is working on; Tomer said 'Ruti's app, the chickpea lady', without thinking. Erez also asked if Ishai 'still says sorry to his coffee'; Tomer told him Ishai sent Ruti his price this week, no sorry. Ishai sees how easily Erez is told things, and that Tomer defended him. Then Tomer asks about Noa again and Ishai, for once, turns it round: 'Ask her yourself. Tuesday, at trivia.'",
+   "teaser": "Tomer reports on last night's round, and who asked about Ishai",
+   "forceText": "At The Black Candle Tomer tells Ishai Erez asked what he's working on, and that he told him.",
+   "forceAction": "talking",
+   "forceWith": "tomer",
+   "forceLines": [
+    {
+     "who": "tomer",
+     "say": "He asked what you're working on. I said Ruti's app. Was that bad?"
+    },
+    {
+     "who": "ishai",
+     "say": "It's not a secret. It's just... he asked."
+    }
+   ],
+   "forceCommentary": [
+    {
+     "who": "zohar",
+     "say": "Erez buys one round and gets a full briefing. Booo, away team."
+    },
+    {
+     "who": "oren",
+     "say": "Tomer, the human press release."
+    }
+   ],
+   "preview": {
+    "moments": [
+     {
+      "location": "bar",
+      "action": "drinking",
+      "with": "tomer",
+      "text": "The Black Candle on a Sunday evening, nearly empty, rock on low. Ishai and Tomer sit at the bar with two beers; Kobi, still sober, nurses a soda at the far end.",
+      "lines": [
+       {
+        "who": "tomer",
+        "say": "Loser buys. You lost. Last time. Your round."
+       },
+       {
+        "who": "ishai",
+        "say": "I lost in 2009. You're still collecting?"
        },
        {
         "who": "tomer",
-        "say": "He's fun, you know? He knew every song on the jukebox."
+        "say": "Interest, habibi. Interest."
+       },
+       {
+        "who": "ishai",
+        "say": "Fine. Two beers. Cheers."
+       },
+       {
+        "who": "tomer",
+        "say": "Cheers. To the basil. He's home?"
+       },
+       {
+        "who": "ishai",
+        "say": "He's home. Her mother gave me soil."
+       },
+       {
+        "who": "tomer",
+        "say": "Soil? Is that good?",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "Apparently it's a yes."
+       },
+       {
+        "who": "tomer",
+        "say": "A yes in soil. Jaffa is crazy."
+       },
+       {
+        "who": "ishai",
+        "say": "And last night? Gadi's crew?"
+       },
+       {
+        "who": "tomer",
+        "say": "Fun! Loud. Gadi sang. Badly."
+       },
+       {
+        "who": "ishai",
+        "say": "And the new guy?"
+       },
+       {
+        "who": "tomer",
+        "say": "Paid for everybody. Whole round. Didn't even look at the bill."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "oren",
+        "say": "'Didn't even look at the bill.' Interesting. People who don't look at bills usually can't afford to."
+       },
+       {
+        "who": "zohar",
+        "say": "Kobi's on soda. It's early. Give it ninety minutes."
+       }
+      ]
+     },
+     {
+      "location": "bar",
+      "action": "talking",
+      "with": "tomer",
+      "text": "Tomer leans in on his elbow, telling it like a good story. Ishai turns his glass slowly on the bar mat and stops turning it.",
+      "lines": [
+       {
+        "who": "tomer",
+        "say": "By the second beer he knew everybody's name. Everybody's."
+       },
+       {
+        "who": "ishai",
+        "say": "He's good at that."
+       },
+       {
+        "who": "tomer",
+        "say": "He asked about you. Nice, interested."
+       },
+       {
+        "who": "ishai",
+        "say": "Interested how?"
+       },
+       {
+        "who": "tomer",
+        "say": "What you're working on. I said Ruti's app. The chickpea lady."
+       },
+       {
+        "who": "ishai",
+        "say": "You said that."
+       },
+       {
+        "who": "tomer",
+        "say": "Was that bad?",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "No. It's not a secret. It's just... he asked."
+       },
+       {
+        "who": "tomer",
+        "say": "He also asked if you still say sorry to your coffee."
        },
        {
         "who": "ishai",
@@ -351,528 +898,94 @@
        },
        {
         "who": "tomer",
-        "say": "What?"
+        "say": "I said no. I said you sent Ruti your price this week. No sorry."
        },
        {
         "who": "ishai",
-        "say": "Nothing. Great. Have fun. Really."
+        "say": "You said that?"
+       },
+       {
+        "who": "tomer",
+        "say": "Course. He went quiet for a second. Then he bought another round."
        }
       ],
       "commentary": [
        {
         "who": "zohar",
-        "say": "Erez knows every song on the jukebox. Of course he does. Booo, away team."
+        "say": "Tomer accidentally briefed the enemy AND defended his friend. Chaos, but loyal chaos."
        },
        {
         "who": "oren",
-        "say": "Tomer walked twenty minutes on Shabbat to deliver bad news cheerfully. That's friendship. Misguided, but friendship."
+        "say": "Erez went quiet for a second. That's the first expensive thing he's done all week."
        }
-      ],
-      "then": {
-       "action": "walking",
-       "text": "They walk a few steps down Herzl Street together, Falafel sniffing every lamp post, Tomer balancing the cake box."
-      }
+      ]
      },
      {
-      "location": "street",
-      "action": "talking",
+      "location": "bar",
+      "action": "drinking",
       "with": "tomer",
-      "text": "At the corner by the bus stop Tomer stops, shifts the cake box to the other arm and looks anywhere but at Ishai.",
+      "text": "Ishai pays for the second round at the bar. Tomer peels the label off his bottle, very interested in it, and doesn't look up.",
       "lines": [
        {
         "who": "tomer",
-        "say": "Hey, unrelated."
-       },
-       {
-        "who": "ishai",
         "say": "Unrelated."
        },
        {
+        "who": "ishai",
+        "say": "Here we go."
+       },
+       {
         "who": "tomer",
-        "say": "Totally. Did Noa say anything? Last night?"
+        "say": "Tuesday. Trivia. Noa's coming, right?"
        },
        {
         "who": "ishai",
-        "say": "About?"
+        "say": "Noa's coming."
        },
        {
         "who": "tomer",
-        "say": "Anything. The song. Me. The weather."
+        "say": "Did she say anything? About Tuesday? About... the team?"
        },
        {
         "who": "ishai",
-        "say": "She said the weather was cold."
-       },
-       {
-        "who": "tomer",
-        "say": "Ishai."
-       },
-       {
-        "who": "ishai",
-        "say": "She asked about you, okay? Once."
-       },
-       {
-        "who": "tomer",
-        "say": "She asked? What did she ask?",
+        "say": "Tomer. Ask her yourself.",
         "half": true
        },
        {
+        "who": "tomer",
+        "say": "Ask her what?"
+       },
+       {
         "who": "ishai",
-        "say": "Ask her."
+        "say": "Whatever you keep asking me. Tuesday. At trivia."
        },
        {
         "who": "tomer",
-        "say": "You always say that."
+        "say": "At trivia. In front of Dana. And the owls."
        },
        {
         "who": "ishai",
-        "say": "Because it's always true."
+        "say": "The owls won't tell anyone."
        },
        {
         "who": "tomer",
-        "say": "Fine. Fine! Say hi to the mother. Wear a collar."
+        "say": "Since when do you give advice?"
        },
        {
         "who": "ishai",
-        "say": "I'm wearing a collar."
-       },
-       {
-        "who": "tomer",
-        "say": "A better collar."
-       },
-       {
-        "who": "ishai",
-        "say": "Go. Your mom's cake is melting."
+        "say": "Since about twelve o'clock today."
        }
       ],
       "commentary": [
        {
-        "who": "oren",
-        "say": "'Unrelated.' The most related word in the Hebrew language."
-       },
-       {
         "who": "zohar",
-        "say": "She asked about him ONCE and Tomer will live on that for a month. I ship it."
-       }
-      ],
-      "update": {
-       "memory": "Told Ishai on Herzl St I'm out tonight with Gadi's crew and Erez. He said have fun, weird face. Noa asked about me once. Once!",
-       "mood": 1
-      }
-     }
-    ]
-   }
-  },
-  {
-   "id": "1219-havdalah-ruti",
-   "startAt": "2026-12-19T17:20:00+02:00",
-   "deadlineAt": "2026-12-19T17:55:00+02:00",
-   "location": "apartment",
-   "goal": "Shabbat goes out at 17:19. Ishai makes havdalah alone at the kitchen counter (cup, candle, spices), then turns his phone on. He sits at the desk and answers Ruti's email, reading it out loud as he types: the next phase stays at 3,800, no sorry, and what she gets for it (he knows her users, he built the first phase, he answers in an hour). He sends it before he can change it. Gadi texts a minute later: Ruti cc'd him. Then he has to get ready: Dana's taxi is at six.",
-   "teaser": "Shabbat ends, and Ishai finally answers half price",
-   "forceText": "After havdalah Ishai emails Ruti: the next phase stays at 3,800. He sends it before he can change a word.",
-   "forceAction": "working",
-   "forceLines": [
-    {
-     "who": "ishai",
-     "say": "The price stays three thousand eight hundred. Send. Sent. Okay."
-    }
-   ],
-   "forceCommentary": [
-    {
-     "who": "zohar",
-     "say": "No 'sorry', no 'if possible'. Somebody frame that email."
-    }
-   ],
-   "preview": {
-    "moments": [
-     {
-      "location": "apartment",
-      "action": "idle",
-      "with": null,
-      "text": "Dark outside. Ishai holds the braided candle over the counter, the cup of wine beside Moshe's clay pot, says havdalah quietly, then puts the candle out in the wine and turns his phone on. It buzzes and buzzes.",
-      "lines": [
-       {
-        "who": "ishai",
-        "say": "Shavua tov, Moshe. Big night. Don't lean."
+        "say": "'Ask her yourself.' Look who learned to say what he wants and now wants it for everyone."
        },
-       {
-        "who": "ishai",
-        "say": "Fourteen messages. Okay. One thing first."
-       }
-      ],
-      "commentary": [
        {
         "who": "oren",
-        "say": "The phone just came back from Shabbat like a dog let off the leash."
-       },
-       {
-        "who": "zohar",
-        "say": "Fourteen messages and he picks the scary one first. Who IS this man?"
+        "say": "Tomer peeled that label off in one piece. He's been practising nerves for years."
        }
       ]
-     },
-     {
-      "location": "apartment",
-      "action": "working",
-      "with": null,
-      "text": "At the desk, Ishai types a short email to Ruti and reads it out loud as he goes. He sends it, sets the phone down, and it buzzes almost at once.",
-      "message": {
-       "from": "gadi",
-       "kind": "text",
-       "say": "Shavua tov. Ruti cc'd me on your answer. ...Good email. Don't tell anyone I said good."
-      },
-      "lines": [
-       {
-        "who": "ishai",
-        "say": "'Dear Ruti. The next phase stays at three thousand eight hundred.' Full stop. No sorry."
-       },
-       {
-        "who": "ishai",
-        "say": "Gadi. 'Good email.' Gadi, what am I supposed to do with that?"
-       }
-      ],
-      "commentary": [
-       {
-        "who": "zohar",
-        "say": "Gadi said 'good' about a competitor's email. That's guilt, darling, that's pure guilt."
-       },
-       {
-        "who": "oren",
-        "say": "Ruti cc'd Gadi. So now everyone is in the meeting except the one person who needs to say yes."
-       }
-      ],
-      "then": {
-       "action": "idle",
-       "text": "Ishai closes the laptop, wraps Moshe's clay pot in a kitchen towel against the cold and puts Mrs. Levi's jar of quince jam in his jacket pocket."
-      }
-     }
-    ]
-   }
-  },
-  {
-   "id": "1219-dana-taxi",
-   "startAt": "2026-12-19T17:58:00+02:00",
-   "deadlineAt": "2026-12-19T18:40:00+02:00",
-   "location": "street",
-   "with": "Dana (dana)",
-   "goal": "Dana picks Ishai up in a taxi outside his building; Ishai comes out holding Moshe in his clay pot wrapped in a kitchen towel, Mrs. Levi's quince jam in his pocket. In the taxi to her mother's in Jaffa she briefs him (her mother asks one question and waits; don't fill the silence) and he tells her he sent Ruti 3,800, no sorry. She is proud and nervous. They arrive; the dinner itself happens off camera until about 20:15, then they go on to the PixelPlex for Carmilla.",
-   "teaser": "Moshe takes a taxi to meet Dana's mother",
-   "forceText": "Dana picks Ishai and Moshe up in a taxi on Herzl Street, and they ride to her mother's in Jaffa.",
-   "forceAction": "talking",
-   "forceWith": "dana",
-   "forceLines": [
-    {
-     "who": "dana",
-     "say": "She'll ask one question and wait. Don't fill the silence."
-    },
-    {
-     "who": "ishai",
-     "say": "I sent Ruti my price. No sorry."
-    }
-   ],
-   "forceCommentary": [
-    {
-     "who": "zohar",
-     "say": "A basil in a towel, a man in a collar, and Dana. My heart can't take this taxi."
-    }
-   ],
-   "preview": {
-    "moments": [
-     {
-      "location": "street",
-      "action": "talking",
-      "with": "dana",
-      "text": "Evening on Herzl Street, cold and clear. A taxi pulls up at the stop; Dana gets out in a long coat. Ishai comes out of the building holding Moshe's clay pot wrapped in a kitchen towel.",
-      "lines": [
-       {
-        "who": "dana",
-        "say": "Shavua tov. Is he... wearing a towel?"
-       },
-       {
-        "who": "ishai",
-        "say": "It's seven degrees. He's Mediterranean."
-       },
-       {
-        "who": "dana",
-        "say": "He looks like he's going to the sauna."
-       },
-       {
-        "who": "ishai",
-        "say": "He's nervous. He leans when he's nervous."
-       },
-       {
-        "who": "dana",
-        "say": "He's leaning left."
-       },
-       {
-        "who": "ishai",
-        "say": "Left is nervous."
-       },
-       {
-        "who": "dana",
-        "say": "And you?"
-       },
-       {
-        "who": "ishai",
-        "say": "I'm fine. I have jam."
-       },
-       {
-        "who": "dana",
-        "say": "You have jam?",
-        "half": true
-       },
-       {
-        "who": "ishai",
-        "say": "Mrs. Levi's. Quince. 'The plant is the guest.'"
-       },
-       {
-        "who": "dana",
-        "say": "Ha! She's right. Mom will love her already."
-       },
-       {
-        "who": "ishai",
-        "say": "She doesn't know her."
-       },
-       {
-        "who": "dana",
-        "say": "She'll love the jam. Same thing."
-       },
-       {
-        "who": "ishai",
-        "say": "Okay. Okay. Get in?"
-       },
-       {
-        "who": "dana",
-        "say": "You first. Him first. Careful with the door—"
-       },
-       {
-        "who": "ishai",
-        "say": "I've got him. I've got him."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "oren",
-        "say": "A basil in a towel. I need a minute. He deserves a scarf, not a towel."
-       },
-       {
-        "who": "zohar",
-        "say": "She laughed at the towel and touched the pot. That's not a pickup, that's a family introduction."
-       }
-      ],
-      "then": {
-       "action": "idle",
-       "text": "Ishai climbs into the back of the taxi with the pot on his knees; Dana slides in beside him and gives the driver the address."
-      }
-     },
-     {
-      "location": "taxi",
-      "action": "talking",
-      "with": "dana",
-      "text": "The back seat of the taxi, the meter ticking, the city lights going past. Moshe's pot sits on Ishai's knees; Dana holds the jam jar so it won't roll.",
-      "lines": [
-       {
-        "who": "dana",
-        "say": "Rules. Mom asks one question. Then she waits."
-       },
-       {
-        "who": "ishai",
-        "say": "Waits for what?"
-       },
-       {
-        "who": "dana",
-        "say": "For you to stop talking. Don't fill the silence."
-       },
-       {
-        "who": "ishai",
-        "say": "I'm good at silence."
-       },
-       {
-        "who": "dana",
-        "say": "You're good at sorry. Silence, we'll see."
-       },
-       {
-        "who": "ishai",
-        "say": "Ha. Fair."
-       },
-       {
-        "who": "dana",
-        "say": "How was Shabbat?"
-       },
-       {
-        "who": "ishai",
-        "say": "Quiet. Then I wrote to Ruti."
-       },
-       {
-        "who": "dana",
-        "say": "And?",
-        "half": true
-       },
-       {
-        "who": "ishai",
-        "say": "Three thousand eight hundred. No sorry. Sent."
-       },
-       {
-        "who": "dana",
-        "say": "Wait. Before you could change it?"
-       },
-       {
-        "who": "ishai",
-        "say": "Before I could change it."
-       },
-       {
-        "who": "dana",
-        "say": "Look at you."
-       },
-       {
-        "who": "ishai",
-        "say": "Gadi texted 'good email'."
-       },
-       {
-        "who": "dana",
-        "say": "Gadi? The Gadi who hired—"
-       },
-       {
-        "who": "ishai",
-        "say": "That Gadi."
-       },
-       {
-        "who": "dana",
-        "say": "Huh. Okay. Tonight no Gadi. Tonight Mom."
-       },
-       {
-        "who": "ishai",
-        "say": "Tonight Mom. And Moshe."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "zohar",
-        "say": "'Look at you.' Three words, and he's going to replay them all week."
-       },
-       {
-        "who": "oren",
-        "say": "Meter's at forty-two shekels. Moshe is the most expensive guest at this dinner."
-       }
-      ],
-      "then": {
-       "action": "idle",
-       "text": "The taxi slows on a narrow Jaffa street; Dana points out a lit second-floor window with a plant on the sill."
-      },
-      "update": {
-       "memory": "Picked him up by taxi with Moshe in a towel and Levi's quince jam. He sent Ruti 3,800 with no sorry. I told him: Mom asks, then waits.",
-       "mood": 1
-      }
-     },
-     {
-      "location": "offscreen",
-      "action": "away",
-      "with": null,
-      "text": "At Dana's mother's flat in Jaffa, off camera: dinner by the window, Moshe on his own chair.",
-      "lines": [],
-      "commentary": [
-       {
-        "who": "oren",
-        "say": "No cameras inside. Moshe is on his own now. Be brave, little guy."
-       },
-       {
-        "who": "zohar",
-        "say": "Somewhere in Jaffa a mother is asking one question and Ishai is NOT filling the silence. I hope."
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "id": "1219-late-texts",
-   "startAt": "2026-12-19T22:35:00+02:00",
-   "deadlineAt": "2026-12-19T23:05:00+02:00",
-   "location": "apartment",
-   "goal": "Home after Carmilla, alone and without Moshe: Dana's mother kept the basil overnight by her heater and told Ishai to come and fetch him tomorrow himself. At home the windowsill is empty. Dana texts her mother's verdict: Moshe can come back any time, about Ishai she is 'still thinking', which from her mother is good. Then Tomer texts from The Black Candle: Erez paid for the whole round. Ishai looks at the empty sill and goes to bed with a question.",
-   "teaser": "Home without Moshe, and two texts before bed",
-   "forceText": "Home late without Moshe, Ishai reads Dana's text: her mother is 'still thinking'. Tomer texts that Erez paid for the round.",
-   "forceAction": "idle",
-   "forceLines": [
-    {
-     "who": "ishai",
-     "say": "Still thinking. Is that good? Moshe would know."
-    }
-   ],
-   "forceCommentary": [
-    {
-     "who": "oren",
-     "say": "An empty windowsill. I'm not crying, you're crying."
-    }
-   ],
-   "preview": {
-    "moments": [
-     {
-      "location": "apartment",
-      "action": "idle",
-      "with": null,
-      "text": "Ishai lets himself in, hangs up his coat and stops by the empty spot on the windowsill where Moshe's pot always stands. Falafel sniffs the spot too. His phone buzzes.",
-      "message": {
-       "from": "dana",
-       "kind": "text",
-       "say": "Mom says Moshe can come back any time. About you she's 'still thinking'. From her that's very good. Come get him tomorrow ❤️"
-      },
-      "lines": [
-       {
-        "who": "ishai",
-        "say": "She kept my basil. She kept Moshe. 'By the heater'."
-       },
-       {
-        "who": "ishai",
-        "say": "Still thinking. Is that good? Very good, she says."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "oren",
-        "say": "Moshe got a sleepover in Jaffa and Ishai got 'still thinking'. We know who won tonight."
-       },
-       {
-        "who": "zohar",
-        "say": "'Still thinking' from a Jaffa mother is basically a marriage proposal. Calm down, Ishai."
-       }
-      ]
-     },
-     {
-      "location": "apartment",
-      "action": "idle",
-      "with": null,
-      "text": "Ishai sits on the edge of the bed in the dark, phone in hand, when it buzzes again.",
-      "message": {
-       "from": "tomer",
-       "kind": "text",
-       "say": "Bar's alive! Gadi's new guy paid for the WHOLE round. Erez is a legend. How was the mom?"
-      },
-      "lines": [
-       {
-        "who": "ishai",
-        "say": "The whole round. Of course."
-       },
-       {
-        "who": "ishai",
-        "say": "Good night, Falafel. Tomorrow we go get Moshe."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "zohar",
-        "say": "Erez buying rounds with whose money, I wonder. Booo, away team."
-       },
-       {
-        "who": "oren",
-        "say": "Tomer asked about the mother in the last four words. Priorities."
-       }
-      ],
-      "then": {
-       "action": "sleeping",
-       "text": "Ishai turns the phone face down, pulls the blanket up and lies awake for a minute looking at the empty windowsill."
-      }
      }
     ]
    }
@@ -880,134 +993,118 @@
  ],
  "overrides": [],
  "texture": {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "hosts": [
-   "Saturday in Tel Aviv. Seven degrees at dawn. Even the pigeons are wearing scarves.",
-   "Shabbat until 17:19. The phone is face down and Ishai is, for once, unreachable. Iconic.",
-   "Tonight Moshe meets a mother. I've had less nerve-wracking job interviews.",
-   "Somebody owes Mrs. Levi a soup bowl. And the whole building knows who.",
-   "Asara B'Tevet tomorrow, a fast day. Tonight, Ishai eats for two. Moshe eats nothing, as usual.",
-   "A basil with his own chair at a Jaffa dinner table. I want to be Moshe when I grow up.",
-   "Thirty-eight hundred. He said it to Noa. Tonight he has to type it.",
-   "Half price is not a price, it's a dare. Noa said that. Okay, Noa said 'a sentence'. Same thing.",
-   "Gadi's new guy is very popular with everyone who hasn't been undercut by him.",
-   "Fun fact: the away team always knows every song on the jukebox.",
-   "Tonight at the PixelPlex: Carmilla. A guest who sleeps all day. Ishai relates.",
-   "Watch his hands tonight. Somebody told him hands matter more than mouths.",
-   "The hascii is staying home tonight. No cinema for Falafel. Director's orders.",
-   "Moshe has never left Herzl Street in a taxi. Big night for a small plant.",
-   "If Ishai says sorry more than twice at that dinner, I'm calling Yael myself.",
-   "A quiet Shabbat morning. The only drama is the radiator.",
-   "Dana booked her mother, the movie and the taxi. She runs a cafe and, apparently, Ishai.",
-   "Tomer has asked about Noa so many times we should give him his own segment.",
-   "One email. Three numbers. No sorry. That's the whole episode, folks.",
-   "Ruti hasn't answered yet. In freelance, that's called Tuesday.",
-   "Mrs. Levi's quince jam has seen more first dinners than any of us.",
-   "Moshe leaning left again. Oren insists it's the light. I say it's nerves.",
-   "Shavua tov from the booth. The week starts now, and so does the price war.",
-   "Still thinking. Two words a Jaffa mother can stretch over a whole month."
+   "Sunday, Asara B'Tevet. A fast day. Ishai had coffee. We will not be reporting him.",
+   "Six degrees this morning. Clear sky, cold hands, warm basil somewhere in Jaffa.",
+   "Moshe spent the night at a stranger's heater. I worried all night. Professionally.",
+   "Ruti said 'split the difference'. Ishai doesn't split. Allegedly.",
+   "No lecture today: the fast day moves it to Tuesday. Neutral Moresnet waits.",
+   "A fasting Avi is an honest Avi. Ask anyone who ordered extra tahini last Yom Kippur.",
+   "Today's mission: bring the basil home. Equipment: one kitchen towel.",
+   "Dana's mother asks one question and then waits. Terrifying. I'd confess to things I didn't do.",
+   "Line 88 to Jaffa: the bus of destiny. Also of pensioners.",
+   "Thirty-eight hundred. He's said it to Noa, to Ruti, and now maybe to a mother.",
+   "If you're fasting at home, don't watch Ishai eat cookies at sunset. Fair warning.",
+   "Mrs. Levi fasts properly. Mrs. Levi does everything properly. Ask her saucers.",
+   "Tonight: Tomer and Ishai at The Black Candle. One old bet, one fresh round.",
+   "Erez paid for everybody last night. Generous. Or loud. Same thing, sometimes.",
+   "Somebody bought a round to make friends. Somebody else drew a chickpea to pay rent.",
+   "Falafel stays home tonight. The Black Candle is a no-hascii zone.",
+   "A basil came home on public transport. Somebody call the news.",
+   "Fast days are short in December. Sunset at 16:40. Even hunger gets the winter schedule.",
+   "Avi's fryer is off. Herzl Street smells like regular air. It's unsettling.",
+   "Poker at Boaz's tomorrow night. Ronit has a notebook. Ishai has a tell.",
+   "Trivia Tuesday. Herzl Heads want revenge on the owls. Owls don't care.",
+   "Gallery night Wednesday at the Pump House: Second Roads. Sounds like Ishai's love life.",
+   "Watch the backspace key today. That's where the drama lives.",
+   "Dana was right yesterday: he's good at sorry. Today we find out about silence.",
+   "A paper bag of soil is the most romantic gift I've seen this season. Don't @ me.",
+   "Moshe is a Mediterranean plant. Jaffa was basically a spa weekend.",
+   "Kobi's on soda before nine. Write the date down."
   ],
   "radio": [
-   "Radio Herzl 88.2, shavua tov! The week starts, the buses are back, and so is traffic.",
-   "Clear and cold tonight, seven degrees by midnight. Bring the good coat, not the cool coat.",
-   "Tomorrow is a fast day. Eat your dinner like you mean it.",
-   "A caller asks if you can bring a plant to a dinner party. We say: only if it brings dessert.",
-   "Here's one for everyone sending an awkward email after Shabbat. You can do it. Probably.",
-   "Saturday night on Herzl Street: the kiosks reopen, the bars wake up, the cats complain.",
-   "Old song, new week. Volume up, worries down.",
-   "To the guy who keeps saying sorry: stop. This is a public service announcement.",
-   "Jaffa tonight: quiet streets, warm windows, someone's mother cooking too much.",
-   "Late-night horror at the cinema? Bold. We prefer our scares in the electricity bill.",
-   "That's 88.2. Good night, Tel Aviv. Water your plants."
+   "Radio Herzl 88.2, good morning to everyone fasting, and good luck to everyone pretending.",
+   "Clear and cold over Tel Aviv. Six degrees now, sixteen by afternoon. Wear the scarf your mother bought you.",
+   "A fast day today, Asara B'Tevet. It ends at about twenty past five. Hang on, friends.",
+   "Calls are open: what's the hardest thing to say out loud? Price, love, or 'I don't know'?",
+   "Line 88 is running normally today, which here counts as news.",
+   "Next song goes out to everybody who almost sent the wrong email and didn't.",
+   "A listener in Jaffa says her heater has a new roommate. We don't ask questions.",
+   "Twenty past five, the fast is out. Something sweet first, then talk.",
+   "Sunday evening on Radio Herzl. The weekend is gone. The week hasn't noticed yet.",
+   "Tonight cold and clear, down to eight. Good night for a beer indoors.",
+   "Coming up, a song about leaving. Then one about coming back. We're balanced.",
+   "Remember: half of something is still something. Our lawyer made us say that."
   ],
   "mutter": {
    "zelig": [
-    "The pigeons rest on Shabbat. Look at them. Pretending.",
-    "A man carrying a jar walks straighter. I've noticed it.",
-    "Cold sun. The duck doesn't mind. The duck never minds.",
-    "Everyone is somebody's guest tonight."
+    "The pigeons fast too. Nobody asks them.",
+    "A plant that travels comes back different. Like a son.",
+    "Split the difference? Then who keeps the difference?",
+    "Cold sun. Honest sun."
    ],
    "michal": [
-    "Saturday runs are for people who don't have Sunday runs.",
-    "Seven degrees. My run club would have cancelled. If I went.",
-    "Nobody stretches anymore."
+    "Fast day cardio. Or just walking slowly, whatever.",
+    "Sundays the treadmill smells like everybody's weekend."
    ],
    "sivan": [
-    "Shabbat legs. Slow start.",
-    "Same pace as Tuesday. Good.",
-    "I don't do teams. I do treadmills."
+    "Six-forty and the window's still dark.",
+    "I don't fast. I run. Same face."
    ],
    "lior": [
-    "Chapter two, the man takes a plant to dinner. Too much? It's too much.",
-    "Ezra says sorry to the waiter. No. Ezra doesn't say it. Better.",
-    "Saturday night page count: three. Respectable.",
-    "Coffee after havdalah tastes like the week starting."
+    "Chapter twelve. He goes to the mother's house alone.",
+    "Never write a doorstep scene. Or always.",
+    "No cake today. The fast. Amnon is suffering."
    ],
    "kobi": [
-    "New guy at the bar pays for everyone. Nobody pays for everyone.",
-    "Nine o'clock, first beer, still a gentleman.",
-    "The electrician is here without the scooter guy. Strange.",
-    "Round on the new guy again. Cash. Who carries cash?"
+    "Soda. Just soda. It's Sunday.",
+    "Sunday's for strategy. Monday's for winning.",
+    "The bartender says I look rested. I look poor."
    ]
   },
   "overheard": {
    "street": [
-    "...on Shabbat? No, the kiosk opens at seven tonight...",
-    "...she said bring nothing, which means bring something...",
-    "...my mother's in Jaffa too, everyone's mother's in Jaffa...",
-    "...it's freezing, and he's walking in a T-shirt..."
-   ],
-   "market": [
-    "...closed till Sunday, come back Sunday...",
-    "...the quince is finished for the season...",
-    "...Sunday's fast, so Sunday morning nobody buys..."
+    "...my grandmother fasts and still cooks for twelve...",
+    "...he said split it, I said split what...",
+    "...the falafel guy's closed? on a Sunday?...",
+    "...no, Jaffa, the one by the clock..."
    ],
    "park": [
-    "...look at the duck, it's not even cold...",
-    "...Shabbat walk, no phone, I feel naked...",
-    "...my kids want a hascii now, thanks a lot..."
+    "...too cold for the duck, look at him...",
+    "...I'm not hungry, I'm just fasting...",
+    "...she said she'll think about it, which means..."
    ],
    "cafe": [
-    "...the new shift manager? Strict. Nice, but strict...",
-    "...two leaves on the foam, you have to ask for it...",
-    "...after havdalah it's always packed..."
+    "...decaf, it's a fast day, I'm not a monster...",
+    "...he quoted half, can you imagine...",
+    "...the new guy tips well, I'll give him that..."
+   ],
+   "market": [
+    "...fast is out at five, everybody buys at four...",
+    "...dates, the soft ones, for breaking..."
    ]
   },
   "chat": [
    {
-    "at": "17:35",
-    "who": "Mrs. Levi",
-    "say": "Shavua tov everyone! Whoever took the stair light bulb from floor 1, Moti says put it back."
-   },
-   {
-    "at": "17:48",
+    "at": "10:15",
     "who": "Moti",
-    "say": "I did not say that. I said the committee will look into it."
+    "say": "Reminder: committee meeting Thursday. Bring your twelve shekels."
    },
    {
-    "at": "18:05",
-    "who": "Apt 7",
-    "say": "Shavua tov. Did someone just carry a plant down the stairs in a towel?"
-   },
-   {
-    "at": "18:07",
+    "at": "13:40",
     "who": "Mrs. Levi",
-    "say": "That is not a plant. That is a guest. Mind your own business, Apt 7."
+    "say": "Who left a towel on the stairs? Never mind. It was the basil."
    },
    {
-    "at": "19:30",
-    "who": "Committee",
-    "say": "Reminder: tomorrow is a fast day. The bins go out as usual."
+    "at": "17:25",
+    "who": "Boaz",
+    "say": "Fast is out! Poker tomorrow 8. Ronit says bring cash and courage."
    },
    {
-    "at": "20:40",
-    "who": "Apt 2",
-    "say": "Poker Monday 20:00. Bring coins, not excuses. — Boaz"
-   },
-   {
-    "at": "21:15",
-    "who": "Mrs. Levi",
-    "say": "Who has a spare jar? Mine went to Jaffa."
+    "at": "20:50",
+    "who": "Moti",
+    "say": "Whoever is playing piano at this hour: it's a fast day. Was."
    }
   ]
  }
