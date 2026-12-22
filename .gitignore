@@ -1,0 +1,3 @@
+scripts/out/
+.wrangler/
+node_modules/

@@ -165,6 +165,10 @@ Done: the TV (Nov 1) and Mrs. Levi's radio (Nov 3) both arrived.
 - Sat Nov 14, after havdalah (17:20) — (planned as 1114-havdalah-photo) Ishai texts Dana the photo of Moshe and the sprout (she asked for one in a week; Mrs. Levi told him Friday night to write something, 'not sorry').
 - Every Thursday, 17:00 — improv class at The Black Candle (not during a holiday). Plan one beat: `startAt` 16:42, `sceneAt` 16:58 (the first moment then plays at 16:59 and the class starts at 17:00), `deadlineAt` 17:20, `location` bar, `forceWith` yael, and 5 `preview.moments` with Yael (about 30 minutes): the first 4 in the bar with action `improv` (Ishai and Yael stand on the cleared floor, the class watches from a half circle of chairs), the last one on the street with action `talking`, so the room is reset out of sight. Yael is the only other speaker. Keep 15:45-17:45 free of other beats.
 
+## Showrunner: the weeks ahead
+Written by the Claude showrunner on Sundays and Wednesdays (docs/SHOWRUNNER.md). The daily planner: follow the dated items here when planning the beats, keep this section as it is, and never write a character's death.
+Nothing planned yet.
+
 ## Day 47 — Tuesday, Dec 15 (planned by Claude, 05:40; quiet week, lecture and trivia by the engine)
 **Previously:** Monday every beat played. Mrs. Levi rang Eli at half past three Toronto time, then saw his face at seven, in the hat she knitted; Avi: 'no guest in pyjamas'; Noa chose the clay pot with the rim on the phone and admitted she's scared of Wednesday; Boaz came for bread and butter pudding; Tomer fished for Noa's music and got 'ask her'. Dana's mother is moving the table to the window. Moshe stays in the yogurt tub for now.
 **Today:** lecture (engine) → the corridor bulb, Moti's folder and his lentil soup → Dana's envelope, and what her mother is like → Sivan at six → Tomer: 'surprise me' → trivia (engine) → Noa, the night before. Hook: does Tomer wait in the car, or come in?

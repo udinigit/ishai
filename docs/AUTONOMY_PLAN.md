@@ -1,12 +1,12 @@
 # A life of its own: the show grows without the director's approval
 
-Draft 2026-12-22. **Status: plan only, nothing built.** Builds on `docs/GROWTH_PLAN.md` (growth and approvals), `docs/CAST_PLAN.md` (cards, the review) and `docs/AUDITION_PLAN.md`.
+Draft 2026-12-22. **Status (v296): build steps 2-5 are built; step 1 is off (no deaths); step 6 is the showrunner's first runs (`docs/SHOWRUNNER.md`).** Builds on `docs/GROWTH_PLAN.md` (growth and approvals), `docs/CAST_PLAN.md` (cards, the review) and `docs/AUDITION_PLAN.md`.
 
 ## Decided (2026-12-22)
 - The free AI tools, and now and then Claude, create content with a free hand: characters, places, story lines, items, animations. No director approval.
 - Claude still guards the limits of Cloudflare, the AI tools and money.
-- Dramatic turns are allowed (aliens arrive, a character is killed), planned ahead, with art prepared and checked first.
-- **Deaths:** anyone except **Ishai** and **Falafel**. This replaces "nobody dies".
+- Dramatic turns are allowed (aliens arrive, say), planned ahead, with art prepared and checked first.
+- **Deaths:** none for now. "Nobody dies" stays. (Allowing anyone but Ishai and Falafel was considered and put off.)
 - **Showrunner:** a Claude run **twice a week**.
 - **Auditions:** Claude gives the final green light.
 
@@ -29,9 +29,8 @@ The showrunner replaces the weekly cast review: it does that job, and the Auditi
 6. **Report** in a few lines: what was added, what is coming (spoilers marked), capacity. No answer needed.
 
 ## Big events
-- At most **one huge event per season** (an alien arrival, a death) and one medium turn a month.
+- At most **one huge event per season** (an alien arrival, say) and one medium turn a month.
 - Art is live **at least 7 days before** it airs. A beat that needs missing art waits, as today.
-- A death: only after several weeks on screen, with a goodbye arc and mourning after. The character's memories stay; they leave the cast, the map's whereabouts, polls, surveys and the hosts' lists. Code must handle this before the first death (`CAST_AUTO_HOLD`, the cast review rules, `season.md` rules, `CLAUDE.md`).
 - Fantasy stays grounded: people react like real people, and Ishai still never learns he is filmed.
 - Still out: real brands, real people, gore, sexual content, anything hateful.
 
@@ -65,7 +64,7 @@ Tests lower the risk of glitches; they do not remove it. Viewer bug reports go t
 - Any run's push can be reverted on request.
 
 ## Build order
-1. Allow deaths: rules, review prompt, and the engine handling a character who is gone.
+1. ~~Allow deaths~~ (off for now).
 2. Capacity numbers in `/api/health` and the total caps in code.
 3. A repeatable screenshot test script for the checks above.
 4. Audition green light by Claude (route and token for the showrunner).

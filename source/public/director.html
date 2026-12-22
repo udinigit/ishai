@@ -883,7 +883,7 @@
     $('hostsLang').onclick = async () => render(await api({action:'hostsLang', lang: he ? 'en' : 'he'}));
   }
   // v280: who approves what grows (Growth box, MORE)
-  const AP_KINDS = [['cards', 'Cast cards: drafts, growth, histories'], ['people', 'New people in town'], ['promote', 'A townsperson joining the cast'], ['places', 'New places to go in'], ['blocks', 'New street blocks']];
+  const AP_KINDS = [['cards', 'Cast cards: drafts, growth, histories'], ['people', 'New people in town'], ['promote', 'A townsperson joining the cast'], ['places', 'New places to go in'], ['blocks', 'New street blocks'], ['auditions', 'Auditions (Auto or Claude: Claude decides)']];
   function renderApprove(a, auto){
     if (!a) return; const box = $('apRows'); box.textContent = '';
     AP_KINDS.forEach(([k, label]) => {
