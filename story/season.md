@@ -166,7 +166,7 @@ Done: the TV (Nov 1) and Mrs. Levi's radio (Nov 3) both arrived.
 - Every Thursday, 17:00 — improv class at The Black Candle (not during a holiday). Plan one beat: `startAt` 16:42, `sceneAt` 16:58 (the first moment then plays at 16:59 and the class starts at 17:00), `deadlineAt` 17:20, `location` bar, `forceWith` yael, and 5 `preview.moments` with Yael (about 30 minutes): the first 4 in the bar with action `improv` (Ishai and Yael stand on the cleared floor, the class watches from a half circle of chairs), the last one on the street with action `talking`, so the room is reset out of sight. Yael is the only other speaker. Keep 15:45-17:45 free of other beats.
 
 ## Showrunner: the weeks ahead
-Written by the Claude showrunner on Sundays and Wednesdays (docs/SHOWRUNNER.md). The daily planner: follow the dated items here when planning the beats, keep this section as it is, and never write a character's death.
+Written by the night run (docs/NIGHT.md). The daily planner: follow the dated items here when planning the beats, keep this section as it is, and never write a character's death.
 Nothing planned yet.
 
 ## Day 47 — Tuesday, Dec 15 (planned by Claude, 05:40; quiet week, lecture and trivia by the engine)

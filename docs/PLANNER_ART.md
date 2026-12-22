@@ -1,7 +1,7 @@
-# New art ordered by the daily planner
+# New art ordered by the night run
 
-The planner (Claude, every morning) may want something the show can't draw yet, e.g. Ishai has his flat painted.
-It builds it itself, in the same run, BEFORE writing the plan. No approval needed.
+The night run (Claude, docs/NIGHT.md) may want something the show can't draw yet, e.g. Ishai has his flat painted.
+It builds it itself, in the same run, before the plan that uses it is published. No approval needed.
 
 ## The order of work
 1. Decide what the story needs. Use what exists first (CLAUDE.md; "change" for belongings and looks).
@@ -17,12 +17,11 @@ It builds it itself, in the same run, BEFORE writing the plan. No approval neede
 
 ## Mentioning it
 - Only after step 6 passed. If it can't be built or tested, leave the whole idea out of the plan and arcs:
-  nobody mentions it. Try another day, or ask the showrunner in story/season.md.
-- Once it is live the story may announce it ("someone is coming Thursday morning to paint"). Schedule the
-  event itself for the next day or later, never in the same run's plan for today.
+  nobody mentions it. Try another night (NIGHT.md step 5).
+- Art pushed at night may be used the same day. A big event still has its art live 7 days ahead (SHOWRUNNER.md).
 
 ## Limits
-- At most one new thing a day and two a week (count the dates under "Ready to use"; the showrunner's don't count).
+- At most one new thing a night.
 - Free tiers only, no new AI calls per moment, one KV write at most per event. SCENE_GUIDELINES.md applies.
 - Nobody dies. Never touch secrets, bindings, sign-in or anything paid.
 

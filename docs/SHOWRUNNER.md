@@ -1,6 +1,6 @@
-# The showrunner (Claude, Sundays and Wednesdays)
+# The showrunner (Claude, every night; the order of work is in NIGHT.md)
 
-A scheduled Claude run that gives the show its own life. See `AUTONOMY_PLAN.md`. Nothing here needs the director's approval.
+A scheduled Claude run (02:16 Israel time) that gives the show its own life. See `AUTONOMY_PLAN.md`. Nothing here needs the director's approval.
 Never put tokens or passwords in this repo (it is public).
 
 ## Hard rules
