@@ -261,7 +261,7 @@ const LOOK = {
   hat: ["none","cap","beanie","fedora","bucket","sunhat","kippah","headband","bandana","headscarf"],
   top: ["tshirt","shirt","polo","hoodie","sweater","stripes","jacket","tank","dress"],
   bottom: ["trousers","shorts","skirt"],
-  hairColor: ["black","brown","auburn","blonde","gray","white","red"],
+  hairColor: ["black","brown","auburn","blonde","gray","white","red","pink","blue","purple","green"],
   skin: ["light","fair","tan","brown","dark"],
   cloth: ["red","orange","yellow","green","teal","blue","navy","purple","pink","black","white","gray","brown"],
   extras: ["glasses","sunglasses","beard","stubble","mustache","freckles","earring","headphones","necklace","tie","scarf","apron","watch","bag","backpack"]
@@ -341,6 +341,7 @@ export default {
         bugs: JSON.parse(await env.ISHAI.get("bugs") || "[]").filter(x => x.status === "new").slice(-5).map(x => ({ at: x.at, text: x.text.slice(0, 200), screen: x.screen })),
         studio: { lastShowAt: s.show ? s.show.t : null, lastSummaryAt: s.daySum ? s.daySum.at : null, err: s.studioErr || null },
         tape: await tapeHealth(env, s),
+        stuff: { things: stuffOf(s).things.length, pending: stuffOf(s).pending.length, news: stuffOf(s).news.length, last: stuffOf(s).last, err: s.stuffErr || null },
         history: { lastArchived: s.lastArchived || null, weekDue: s.weekDue || null, lastWeek: s.lastWeek || null, err: s.historyErr || null },
         fixLog: (s.fixLog || []).slice(-3), lastError: s.lastError || null, aiOut: now < (s.aiOutUntil || 0) ? { until: s.aiOutUntil, backup: !!env.BACKUP_AI_KEY, sickMoments: s.sickN || 0 } : null, wishlist: Object.entries(s.wishlist || {}).filter(([, v]) => v.reachedAt).map(([k, v]) => ({ item: k, reachedAt: v.reachedAt })),
         artNeeded: (s.director || []).filter(g => g.status === "needs-art").map(g => ({ id: g.id, art: g.art, createdAt: g.createdAt })),
@@ -621,7 +622,7 @@ function publicState(s, dev) {
     studio: s.studio || null, show: s.show || null, call: s.call || null, poll: s.poll && Date.now() < s.poll.closesAt + POLL_SHOW_MIN * 60000 ? pollPublic(s.poll) : null,
     summary: { today: s.daySum || null, yesterday: s.yesterdaySum || null },
     dream: (s.hl || []).filter(h => h.t > Date.now() - 20 * 3600000).slice(-10),
-    unlocked: s.unlocked, course: coursePublic(s), arena: arenaPublic(s, Date.now()), poker: pokerPublic(s, Date.now()), trivia: triviaPublic(s, Date.now()), kitchen: kitchenPublic(s), cinema: cinemaPublic(s, Date.now()), promos: promosPublic(s, Date.now()), guide: guideToday(s, Date.now()), voices: s.voiceCfg || {},
+    unlocked: s.unlocked, stuff: stuffPublic(s), course: coursePublic(s), arena: arenaPublic(s, Date.now()), poker: pokerPublic(s, Date.now()), trivia: triviaPublic(s, Date.now()), kitchen: kitchenPublic(s), cinema: cinemaPublic(s, Date.now()), promos: promosPublic(s, Date.now()), guide: guideToday(s, Date.now()), voices: s.voiceCfg || {},
     world: s.world ? { weather: s.world.weather, shabbat: s.world.shabbat, holidays: s.world.holidays, headlines: (s.world.headlines || []).slice(0, 8).map(h => h.title), stations: s.world.stations || [], barStations: s.world.barStations || [], cafeStations: s.world.cafeStations || [] } : null,
     wishlist: Object.entries(s.wishlist || {}).sort((a, b) => b[1].count - a[1].count).slice(0, 10)
       .map(([k, v]) => ({ item: k, count: v.count, example: v.example, reachedAt: v.reachedAt || null })),
@@ -989,6 +990,7 @@ async function tick(env, force) {
   ev.len = momentLen(s, ev, last, now); const lenK = ev.lenFixed ? "planned" : lenKind(ev, last.location);   // v279: this moment's length (docs/PACING_PLAN.md)
   s.events.push({ id: s.nextId++, t: storyMs, created: now, len: ev.len, lenKind: lenK, location: ev.location, action: ev.action, delivery: ev.delivery || undefined,
     text: ev.text, with: ev.with || null, lines: ev.lines || [], commentary: ev.commentary || [], unlocks: ev.unlocks || null, src: ev.src || null, art: ev.art || undefined, feel: ev.feel || undefined, then: ev.then || undefined, bathFrom: ev.bathFrom || undefined, holdIt: ev.holdIt || undefined });
+  try { stuffAfter(s, ev, s.events[s.events.length - 1], storyMs); } catch (e) { s.stuffErr = String(e && e.message || e).slice(0, 200); }   // v297: belongings and looks
   try { await townAfter(env, s, s.events[s.events.length - 1], s.events[s.events.length - 2], storyMs, now); } catch (e) {}   // v284: a scene with a townsperson
   if (ev.need) try { await growNeed(env, s, ev.need, ev.location, storyMs, now); } catch (e) { s.growErr = String(e && e.message || e).slice(0, 200); }   // v286: the story asked for someone or somewhere new
   try { await statAfter(env, s, s.events[s.events.length - 1], s.events[s.events.length - 2], now); } catch (e) { s.statErr = String(e && e.message || e).slice(0, 200); }   // v287: screen statistics
@@ -1383,7 +1385,7 @@ ${block ? `- Write the NEXT ${block} MOMENTS, in order; each starts when the one
 - "with" is the id of ONE person with him in this moment (a visitor at home counts), or the person on the other end when the action is "phoning"; otherwise null.
 - He is social: at least one moment in two involves another person: in person, a phone call, or a text or email. Friends visit and call, strangers start conversations, regulars say something. ${(() => { let n = 0; for (let i = s.events.length - 1; i >= 0 && n < 8; i--) { const e = s.events[i]; if (e.with || (e.lines || []).length > 1 || e.action === "sleeping") break; n++; } return n >= 3 ? `He has been alone for ${n} moments: in THIS moment someone calls, texts or talks to him.` : ""; })()}
 - GADI, his boss in all but name, is NEVER seen in person. He only phones (action "phoning", "with": "gadi") or sends a text or email: add "message":{"from":"gadi","kind":"text"|"email","say":"max 25 words"} and Ishai reacts out loud in "lines", alone or with whoever is there. Friends can text the same way. A message needs no "with".
-- REGULARS are people he doesn't know well yet, usually found in one place: ${SEED_CAST.filter(c => c.regular).map(c => `${c.name} ("${c.id}", ${c.regular})`).join(", ")}. If he is there at their hours, they can start a short exchange (use "with"), and he gets to know them over time. Kobi at the bar gets drunker with the hour; Mr. Zelig also talks to himself.${localsNote(last.location)}${townNote(s, last.location, Date.now() + DELAY_MIN * 60000)}${growNote(s, Date.now())}
+- REGULARS are people he doesn't know well yet, usually found in one place: ${SEED_CAST.filter(c => c.regular).map(c => `${c.name} ("${c.id}", ${c.regular})`).join(", ")}. If he is there at their hours, they can start a short exchange (use "with"), and he gets to know them over time. Kobi at the bar gets drunker with the hour; Mr. Zelig also talks to himself.${localsNote(last.location)}${townNote(s, last.location, Date.now() + DELAY_MIN * 60000)}${growNote(s, Date.now())}${stuffNote(s, last.location, Date.now())}
 - "len": how many minutes this moment lasts on screen. ${lenRule()}
 - "lines": REQUIRED when the action is "talking" or "phoning" (that IS the conversation). The spoken dialogue of this moment, in order, by "ishai" or the "with" person. When he is with someone or on the phone, write a real, life-like conversation of ${TALK.min} to ${TALK.max} lines that fills this moment${TALK.brake ? " (6 minutes)" : `: about 2.5 to 3.5 lines a minute of "len" (6 minutes: ${TALK.min}-${TALK.max}, 10 minutes: ${talkFor(10).min}-${talkFor(10).max}, 12 minutes: ${talkFor(12).min}-${talkFor(12).max})`}. It plays in TWO HALVES: the first half, then they do something (the "then", or carry on with what they are doing) and talk again; put "half": true on the first line of the second half (about the middle), which picks the talk up again ("Anyway...", a new question, back to what was left open, a reaction to what they are doing). Make it sound like real people talking, not a reading: most lines 3-12 words, none over 22; at most 2 lines in a row from one person; questions get answered (or dodged on purpose); people cut in ("Wait—", "Hold on"), trail off ("I just thought..."), laugh, tease, change the subject, bring up something from earlier today or what is planned; small talk AND real stakes; talk while doing (cooking, walking, tidying, eating), not standing still. Each person in their own voice, with their own opinions and agenda. A conversation usually continues over several moments; pick up exactly where it left off. When he is alone, at most 1 line (muttering to himself or to Moshe), or []. Never put narration inside lines.
 - "then" (optional, use it in most moments that stay in one place): what visibly changes about halfway through this moment (between the two halves of the talk), in the SAME place with the SAME people: {"action": another action allowed in this place, "text": one short sentence}. E.g. he works at the desk, then gets up and waters Moshe; Noa sits talking, then they both start cooking. Never sleeping, bathroom, showering, the radio or the TV, and leave it out when the moment ends with him leaving. The next moment follows on from the "then".
@@ -1817,6 +1819,7 @@ function validate(raw, s, last, allowNew, goal, allowNoHosts, planned = false) {
     ev.commentary = [...cm.filter(c => c.pre).slice(0, 2), ...cm.filter(c => !c.pre).slice(0, hostsSports(s) ? HOSTS_MAX : 2)]; }   // sports style (v260): up to 3, with "after" and "hype"   // "pre": the hosts' setup before a scene's first line
   if (o.feel && typeof o.feel === "object") { const fw = str(o.feel.who, 30).toLowerCase(), fm = str(o.feel.mood, 14).toLowerCase();   // a mood the story sets mid-scene (body language at once)
     if ((fw === "ishai" || fw === ev.with) && CAST_MOODS.includes(fm) && !LOCALS[fw]) ev.feel = { who: fw, mood: fm, why: str(o.feel.why, 100) }; }
+  if (o.change) { const c = stuffClean(o.change, ev, s); if (c) ev.change = c; }   // v297: bought, moved, thrown out, a new look
   if (o.need && typeof o.need === "object" && !planned) { const nk = str(o.need.kind, 10).toLowerCase();   // v286: the story asks for a new person or place (growNeed() makes it)
     if (nk === "person" && str(o.need.role, 60).length >= 3) ev.need = { kind: "person", role: str(o.need.role, 60), at: str(o.need.at, 30) || null, why: str(o.need.why, 160) };
     else if (nk === "place" && str(o.need.type, 40).length >= 3) ev.need = { kind: "place", type: str(o.need.type, 40), near: str(o.need.near, 40) || null, why: str(o.need.why, 160) }; }
@@ -7788,6 +7791,142 @@ async function growWaitN(env) {
 // Every moment is kept in D1 `tape` as the page gets it (pubEvent() with the narration, which only the director gets back),
 // with a snapshot of what else the picture reads then: weather, moods, the looks of whoever is in it, worldV and townV.
 // One INSERT per moment, no AI, no KV writes. Kept TAPE_KEEP_D days in full; after that only the moments an episode uses
+// ---------- belongings and looks (v297) ----------
+// Ishai buys things, brings them home, moves them and throws them out; he gets haircuts and new clothes; the others change their look
+// between scenes. No AI calls of its own and no extra KV writes: the writer may put "change" on a moment, and stuffAfter() applies it.
+// The page draws it from publicState.stuff; things are timed by moment ids, so every viewer sees the same.
+const THINGS = { plant: "floor", lamp: "floor", guitar: "floor", beanbag: "floor", fishbowl: "floor", fan: "floor", teddy: "floor", recordplayer: "floor", skateboard: "floor",
+  poster: "wall", photo: "wall", mirror: "wall", cuckoo: "wall", dartboard: "wall", cactus: "sill", globe: "sill", trophy: "sill", discoball: "ceiling" };
+const SPOTS = { floor: ["front-left", "front-right", "back-wall", "front-mid"], wall: ["wall-left", "wall-door", "wall-bed"], sill: ["sill"], ceiling: ["ceiling"] };
+const SHOPS_AT = ["store", "market", "mall", "shops", "foodcourt"];
+const HAIR_M = ["short", "side", "buzz", "spiky", "curly"], HAIR_F = ["long", "bob", "bun", "ponytail", "braids", "curly", "short"], DYES = ["black", "brown", "auburn", "blonde", "red", "pink", "blue", "purple", "green"];
+const DAY_MS = 86400000;
+function stuffOf(s) { const k = s.stuff || (s.stuff = {}); k.things = k.things || []; k.me = k.me || []; k.pending = k.pending || []; k.news = k.news || []; k.last = k.last || {}; k.n = k.n || 0; return k; }
+const atHome = t => !t.gone && t.home != null;
+const freeSpot = (k, type) => SPOTS[type].find(p => !k.things.some(t => !t.gone && t.spot === p));
+const pickOf = l => l[Math.floor(Math.random() * l.length)];
+// the writer's "change", checked against where he is and what he has
+function stuffClean(c, ev, s) {
+  if (!c || typeof c !== "object") return null;
+  const str = v => String(v ?? "").toLowerCase().trim().slice(0, 30), k = stuffOf(s), kind = str(c.kind), shop = SHOPS_AT.includes(ev.location), home = ev.location === "apartment";
+  const colour = LOOK.cloth.includes(str(c.color)) ? str(c.color) : null, item = str(c.item);
+  if (kind === "buy") return THINGS[item] && (shop || (home && ev.delivery)) && freeSpot(k, THINGS[item]) && !k.things.some(t => !t.gone && t.kind === item) ? { kind, item, color: colour || pickOf(LOOK.cloth) } : null;
+  if (kind === "move" || kind === "toss") return home && k.things.some(t => atHome(t) && t.kind === item) ? { kind, item } : null;
+  if (kind === "wear" && (shop || home)) {
+    const o = { kind };
+    if (LOOK.hair.includes(str(c.hair)) && str(c.hair) !== "cap") o.hair = str(c.hair);
+    if (DYES.includes(str(c.hairColor))) o.hairColor = str(c.hairColor);
+    if (shop && LOOK.top.includes(str(c.top)) && !["dress", "tank"].includes(str(c.top))) o.top = str(c.top);
+    if (shop && LOOK.cloth.includes(str(c.shirt))) o.shirt = str(c.shirt);
+    if (shop && LOOK.hat.includes(str(c.hat)) && str(c.hat) !== "none") { o.hat = str(c.hat); o.hatColor = colour || "navy"; }
+    return Object.keys(o).length > 1 ? o : null;
+  }
+  if (kind === "look") {
+    const who = str(c.who), p = s.cast[who]; if (!restylable(p)) return null;
+    const o = { kind, who };
+    if (LOOK.hair.includes(str(c.hair)) && str(c.hair) !== "cap") o.hair = str(c.hair);
+    if (DYES.includes(str(c.hairColor))) o.hairColor = str(c.hairColor);
+    if (LOOK.top.includes(str(c.top))) o.top = str(c.top);
+    if (LOOK.cloth.includes(str(c.shirt))) o.shirt = str(c.shirt);
+    if (LOOK.hat.includes(str(c.hat))) { o.hat = str(c.hat); o.hatColor = colour || "black"; }
+    return Object.keys(o).length > 2 ? o : null;
+  }
+  return null;
+}
+// drawn people of the show; a viewer's own character keeps the look its owner gave it
+const restylable = p => !!(p && p.look && !p.phoneOnly && p.from !== "audience" && p.id !== "ishai" && p.id !== "falafel");
+const HAIR_SAY = { bald: "a shaved head", buzz: "a buzz cut", curly: "curls", spiky: "spiky hair", side: "a side parting", bun: "a bun", ponytail: "a ponytail", braids: "braids", pigtails: "pigtails", mohawk: "a mohawk", afro: "an afro", bob: "a bob", dreads: "dreads", short: "short hair", long: "long hair" };
+const lookWords = o => [o.hair && (HAIR_SAY[o.hair] || o.hair + " hair"), o.hairColor && o.hairColor + " hair dye", (o.shirt || o.top) && "a new " + (o.shirt ? o.shirt + " " : "") + (o.top || "shirt"), o.hat && o.hat !== "none" && "a new " + o.hat].filter(Boolean).join(" and ") || "a new look";
+function stuffApply(s, c, e, storyMs) {
+  const k = stuffOf(s);
+  if (c.kind === "buy") {
+    if (storyMs - (k.last.buy || 0) < 20 * 3600000) return null;
+    const spot = freeSpot(k, THINGS[c.item]); if (!spot) return null;
+    k.things.push({ n: ++k.n, kind: c.item, color: c.color, spot, bought: e.id, home: e.location === "apartment" ? e.id : null, day: storyMs });
+    k.last.buy = storyMs; return "Ishai bought " + (c.item === "recordplayer" ? "a record player" : "a " + c.color + " " + c.item) + ".";
+  }
+  if (c.kind === "move" || c.kind === "toss") {
+    const t = k.things.find(x => atHome(x) && x.kind === c.item); if (!t) return null;
+    if (c.kind === "toss") { t.gone = e.id; t.goneAt = storyMs; return "The " + t.kind + " is on its way out."; }
+    const to = SPOTS[THINGS[t.kind]].filter(p => p !== t.spot && !k.things.some(x => !x.gone && x.spot === p)); if (!to.length) return null;
+    t.from = t.spot; t.spot = pickOf(to); t.moved = e.id; return "Ishai moves the " + t.kind + ".";
+  }
+  if (c.kind === "wear") {
+    const o = { day: storyMs, id: e.id, loc: e.location, eff: null };
+    const hairNew = storyMs - (k.last.hair || 0) > 4 * DAY_MS, clothNew = storyMs - (k.last.cloth || 0) > 20 * 3600000;
+    if (hairNew) for (const f of ["hair", "hairColor"]) if (c[f]) o[f] = c[f];
+    if (clothNew) for (const f of ["top", "shirt", "hat", "hatColor"]) if (c[f]) o[f] = c[f];
+    if (!o.hair && !o.hairColor && !o.top && !o.shirt && !o.hat) return null;
+    if (o.hair || o.hairColor) k.last.hair = storyMs;
+    if (o.top || o.shirt || o.hat) k.last.cloth = storyMs;
+    k.me.push(o); return "Ishai gets " + lookWords(o) + ".";
+  }
+  if (c.kind === "look") { if (!k.pending.some(p => p.who === c.who)) k.pending.push(c); }
+  return null;
+}
+// is this person on screen now or lately, or could he see them where he is? A new look waits until not.
+function stuffSeen(s, id) {
+  const last = s.events[s.events.length - 1], p = s.cast[id] || {};
+  if (s.events.slice(-6).some(e => e.with === id || (e.lines || []).some(l => l.who === id))) return true;
+  return !!(last && ((p.hangouts || []).includes(last.location) || (p.post && p.post.place === last.location) || (id === "dana" && last.location === "cafe")));
+}
+function stuffRestyle(s, c, storyMs) {
+  const k = stuffOf(s), p = s.cast[c.who]; if (!restylable(p)) return;
+  if (!p.look0) p.look0 = p.look;
+  const look = { ...p.look }; for (const f of ["hair", "hairColor", "top", "shirt", "hat", "hatColor"]) if (c[f]) look[f] = c[f];
+  p.look = look; p.restyled = true;
+  k.news.push({ who: c.who, what: lookWords(c), t: storyMs, seen: false }); if (k.news.length > 8) k.news.shift();
+  k.last.other = storyMs;
+}
+function stuffRandomLook(s) {
+  const all = Object.values(s.cast).filter(p => restylable(p) && !stuffSeen(s, p.id)); if (!all.length) return null;
+  const p = pickOf(all), L = p.look, fem = p.gender === "f" || ["long", "bun", "bob", "ponytail", "braids", "pigtails"].includes(L.hair) || L.top === "dress";
+  const what = pickOf(L.hair === "bald" ? ["shirt", "hat"] : ["hair", "hairColor", "shirt", "shirt", "hat"]), c = { who: p.id };
+  if (what === "hair") c.hair = pickOf((fem ? HAIR_F : HAIR_M).filter(h => h !== L.hair));
+  else if (what === "hairColor") c.hairColor = pickOf(DYES.filter(h => h !== L.hairColor));
+  else if (what === "shirt") { c.shirt = pickOf(LOOK.cloth.filter(h => h !== L.shirt)); c.top = pickOf(["tshirt", "shirt", "polo", "hoodie", "sweater", "stripes", "jacket"]); }
+  else { c.hat = L.hat && L.hat !== "none" ? "none" : pickOf(["cap", "beanie", "bucket", "headband"]); c.hatColor = pickOf(LOOK.cloth); }
+  return c;
+}
+// after every moment (no AI)
+function stuffAfter(s, ev, e, storyMs) {
+  const k = stuffOf(s), said = [];
+  // things on their way: home with him, or out of the door
+  for (const t of k.things) {
+    if (t.home == null && e.location === "apartment" && e.id !== t.bought) t.home = e.id;
+    if (t.gone && !t.left && e.location !== "apartment") t.left = e.id;
+  }
+  for (const o of k.me) if (o.eff == null && e.id !== o.id && (o.top || o.shirt || o.hat ? e.location === "apartment" : e.location !== o.loc || e.location === "apartment")) o.eff = e.id;
+  k.things = k.things.filter(t => !(t.gone && storyMs - t.goneAt > 2 * DAY_MS));
+  k.me = k.me.filter((o, i) => o.top || o.shirt || o.hat || storyMs - o.day < 35 * DAY_MS).slice(-12);
+  const quiet = ["lecture", "film", "sleeping", "trivia", "gallery", "concert"].includes(e.action);
+  let line = ev.change ? stuffApply(s, ev.change, e, storyMs) : null;
+  // nothing for a while and he is out shopping: something happens anyway
+  if (!line && !quiet && !ev.lenFixed && SHOPS_AT.includes(e.location) && storyMs - (k.last.buy || 0) > 4 * DAY_MS && storyMs - (k.last.cloth || 0) > DAY_MS && Math.random() < .5) {
+    const items = Object.keys(THINGS).filter(i => freeSpot(k, THINGS[i]) && !k.things.some(t => !t.gone && t.kind === i));
+    const c = storyMs - (k.last.hair || 0) > 24 * DAY_MS ? { kind: "wear", hair: pickOf(["buzz", "curly", "side", "spiky", "long"]) }
+      : items.length && Math.random() < .7 ? { kind: "buy", item: pickOf(items), color: pickOf(LOOK.cloth) } : { kind: "wear", shirt: pickOf(LOOK.cloth), top: pickOf(["shirt", "polo", "hoodie", "sweater", "stripes"]) };
+    line = stuffApply(s, c, e, storyMs);
+  }
+  if (line) said.push({ who: Math.random() < .5 ? "zohar" : "oren", say: line });
+  // the others' new looks: only while nobody can see them change
+  for (const c of k.pending.slice()) if (!stuffSeen(s, c.who)) { stuffRestyle(s, c, storyMs); k.pending = k.pending.filter(p => p !== c); }
+  if (storyMs - (k.last.other || 0) > 2 * DAY_MS) { const c = stuffRandomLook(s); if (c) stuffRestyle(s, c, storyMs); }
+  for (const n of k.news) if (!n.seen && e.with === n.who && s.cast[n.who]) { n.seen = true; n.seenAt = storyMs; said.push({ who: "zohar", say: "Look at " + s.cast[n.who].name + ": " + n.what + "!" }); }
+  if (said.length && !quiet) e.commentary = [...(e.commentary || []), ...said.slice(0, 2)];
+}
+// what the writer is told
+function stuffNote(s, loc, now) {
+  const k = stuffOf(s), have = k.things.filter(atHome).map(t => t.color + " " + t.kind);
+  const news = k.news.filter(n => now - n.t < 3 * DAY_MS && s.cast[n.who]).slice(-3).map(n => s.cast[n.who].name + " has " + n.what);
+  const can = [];
+  if (SHOPS_AT.includes(loc)) can.push(`{"kind":"buy","item":one of ${Object.keys(THINGS).join("/")},"color":"red"}`, `{"kind":"wear","shirt":"blue","top":"hoodie"} or "hat":"cap" (new clothes) or "hair":"buzz" / "hairColor":"blonde" (a haircut or dye)`);
+  if (loc === "apartment") { if (have.length) can.push(`{"kind":"move","item":"..."}`, `{"kind":"toss","item":"..."} (throwing it out)`); can.push(`{"kind":"wear","hair":"buzz"} (a haircut at home)`); }
+  can.push(`{"kind":"look","who":"cast id","hairColor":"pink"} (someone NOT in this scene changes their look; it shows next time he sees them)`);
+  return `\n- HIS THINGS at home: ${have.join(", ") || "nothing extra yet"}.${news.length ? " NEW LOOKS (someone may mention it once): " + news.join("; ") + "." : ""} Now and then, when it comes naturally (not most moments), one moment may carry "change": ${can.join(" or ")}. Say it in the lines when Ishai does it.`;
+}
+function stuffPublic(s) { const k = stuffOf(s); return { things: k.things.map(t => ({ n: t.n, kind: t.kind, color: t.color, spot: t.spot, from: t.from, bought: t.bought, home: t.home, moved: t.moved, gone: t.gone, left: t.left })), me: k.me.map(o => ({ eff: o.eff, day: o.day, hair: o.hair, hairColor: o.hairColor, top: o.top, shirt: o.shirt, hat: o.hat, hatColor: o.hatColor })) }; }
+
 // (tapeSweep(), once a day). /api/tape?date=&from=&to= gives a window plus the moment before it (where he really was).
 const TAPE_KEEP_D = 60, TAPE_MAX_ROWS = 400, TAPE_V = 1;
 let TAPE_TABLES = false;
@@ -7809,7 +7948,7 @@ function tapeSnap(s, ev) {
   const now = Date.now(), ids = new Set([ev.with, ...(ev.lines || []).map(l => l && l.who)].filter(x => x && !["ishai", "radio", "tv", "zohar", "oren"].includes(x)));
   const looks = {}; for (const id of ids) { const l = tapeLook(s, id); if (l) looks[id] = l; }
   const moods = Object.fromEntries(Object.entries(s.castMoods || {}).filter(([, m]) => m.until > now).map(([id, m]) => [id, { mood: m.mood, tell: m.tell, body: m.body }]));
-  return { v: TAPE_V, build: BUILD, worldV: s.worldV || "", townV: s.townV || "", weather: s.world && s.world.weather || null, shabbat: s.world && s.world.shabbat || null, moods, looks, unlocked: s.unlocked || [] };
+  return { v: TAPE_V, build: BUILD, worldV: s.worldV || "", townV: s.townV || "", weather: s.world && s.world.weather || null, shabbat: s.world && s.world.shabbat || null, moods, looks, unlocked: s.unlocked || [], stuff: stuffPublic(s) };
 }
 async function tapeAfter(env, s, e, now) {
   if (!env.DB || !e || e.id == null) return;

@@ -683,10 +683,14 @@
     else if (o.talk) R(x+4,y+6,2,1,C.mouth);
     else R(x+4,y+6,2,1,C.skinShade);
     R(x+4,y+8,2,1,C.skinShade);
+    if (ME && ME.on && ME.look.hair) hairDo({hair: ME.look.hat && HAT_COVERS[ME.look.hat] ? hairUnder(ME.look) : ME.look.hair}, x, y, C.hair, C);
+    if (ME && ME.on && ME.look.hat) hat(x, y, ME.look, false);
   }
   function torso(x,y){ R(x+2,y+9,6,7,C.shirt); R(x+2,y+15,6,1,C.shirtShade); R(x+4,y+9,2,1,C.shirtShade);
     if (C.inner) R(x+4,y+10,2,5,C.inner);                                  // open jacket: the shirt shows down the middle
-    if (C.pjs){ R(x+2,y+11,6,1,C.shirtShade); R(x+2,y+13,6,1,C.shirtShade); } }   // striped pajamas
+    if (C.pjs){ R(x+2,y+11,6,1,C.shirtShade); R(x+2,y+13,6,1,C.shirtShade); }   // striped pajamas
+    if (ME && ME.on){ if (ME.look.top && ME.wears) top(x, y, ME.look.top, ME.back);
+      if (ME.back){ if (ME.look.hair) backHair(x, y, C.hair, ME.look.hair, C.skin); if (ME.look.hat) hat(x, y, ME.look, true); } } }
   // ---- automatic outfits (no AI): pajamas in bed, sportswear at the gym, a jacket outside in rain or cold, a white shirt for Shabbat ----
   const JACKETS = ['#3a4a3a','#4a3a2a','#2a2e3a','#5a4a3a','#3a3a44'];
   // ---- his clothes (no AI): changed only at the closet in the apartment, behind a CENSORED banner; whatever he left in, he wears out ----
@@ -705,6 +709,7 @@
       if (loc === 'gym') return WEAR_FIT[WEAR === 'gym' ? 'gym' : WEAR === 'pajamas' || WEAR === 'towel' ? 'everyday' : WEAR] || null;   // he changes in the gym's changing room
       const w = (loc === 'apartment' || loc === 'bathroom') ? WEAR : (WEAR === 'pajamas' || WEAR === 'towel' ? 'everyday' : WEAR);
       if (OUTSIDE.has(loc) && wx && (wx.rain || wx.temp <= 15)) return {shirt: JACKETS[strHash(id) % JACKETS.length], inner: (WEAR_FIT[w] && WEAR_FIT[w].shirt) || true};
+      if (w === 'everyday'){ const c = meLook().shirt; if (c) return {shirt: CLOTH[c], mine: true}; }
       return WEAR_FIT[w] || null;
     }
     if (id === 'ishai' && loc === 'apartment' && (act === 'sleeping' || act === 'waking' || ((h >= 23 || h < 7) && !actor.with))) return {shirt:'#9fc3e6', pants:'#7fa6cc', pjs:true};
@@ -779,6 +784,12 @@
   function drawIshai(pose, x, y, t, o={}){
     if (ZCUR) ZCUR.p++;
     const fit = outfitOf('ishai', actor.loc, actor.action);
+    const look = meLook(), hair = C.hair;
+    ME = {on: true, look, back: pose === 'back' || pose === 'wipe', wears: !fit || !!fit.mine};
+    if (look.hairColor) C.hair = HAIRC[look.hairColor] || hair;
+    try { return drawIshaiFit(fit, pose, x, y, t, o); } finally { ME.on = false; C.hair = hair; }
+  }
+  function drawIshaiFit(fit, pose, x, y, t, o){
     if (!fit) return drawIshaiBody(pose, x, y, t, o);
     const keep = {shirt:C.shirt, shirtShade:C.shirtShade, pants:C.pants, inner:C.inner, pjs:C.pjs, towel:C.towel};
     C.inner = fit.inner ? (fit.inner === true ? C.shirt : fit.inner) : null;
@@ -791,7 +802,7 @@
     if (pose==='sleeping' || pose==='listening' || pose==='lounge') markHead('ishai', 9, 66); else markHead('ishai', x, y);
     if (pose==='sleeping' || pose==='listening' || pose==='lounge') return outlined(6, 56, 44, 26, () => drawIshaiRaw(pose, x, y, t, o));
     const umb = UMB && !DREAMING && !['exercising','stretch','waking','sweep','dance','fold'].includes(pose);
-    return outlined(x-12, y-10, 36, 36, () => { drawIshaiRaw(pose, x, y, t, o); if (APRON_ON() && !['exercising','stretch'].includes(pose)) apronOn(pose, x, y); { const nb = BAGS(); if (nb) bagsOn(pose, x, y, nb, o); } if (o.glove) R(x+8,y+12,2,3,'#c23b3b'); if (umb) umbrella(x, y, t); });
+    return outlined(x-12, y-10, 36, 36, () => { drawIshaiRaw(pose, x, y, t, o); if (APRON_ON() && !['exercising','stretch'].includes(pose)) apronOn(pose, x, y); { const nb = BAGS(); if (nb) bagsOn(pose, x, y, nb, o); else carryOn(pose, x, y); } if (o.glove) R(x+8,y+12,2,3,'#c23b3b'); if (umb) umbrella(x, y, t); });
   }
   // the cooking apron, over whatever he wears (he ties it on at the closet and hangs it back there); from behind only the tie shows
   function apronOn(pose, x, y){
@@ -826,7 +837,7 @@
         const bl = !o.fidget && !o.still ? body('ishai', x) : null;   // someone talking near him: he looks at them and reacts
         const k = o.fidget || (o.still ? 'none' : bl && bl.kind ? bl.kind : fid(11, t, false, !!o.seated)); if (k==='shift' && !o.seated) x += Math.floor(t/2000)%2;   // seated: facing front, no look back
         const hm = headMove(k, t); if (bl && bl.sway) x += bl.sway;
-        head(x + (hm.dx||0), y + (hm.dy||0),{closed: hm.closed || blinkOn(t), down: hm.down, talk: hm.open, yawn: hm.yawn, frown: bl && bl.frown, look: bl && bl.look != null && k !== 'turn' ? bl.look : lookFid(t, k, (Math.floor(t/4000)%3)-1)}); if (k==='turn') backHair(x,y,C.hair);
+        head(x + (hm.dx||0), y + (hm.dy||0),{closed: hm.closed || blinkOn(t), down: hm.down, talk: hm.open, yawn: hm.yawn, frown: bl && bl.frown, look: bl && bl.look != null && k !== 'turn' ? bl.look : lookFid(t, k, (Math.floor(t/4000)%3)-1)}); if (k==='turn'){ backHair(x,y,C.hair); if (ME && ME.on) ME.back = true; }
         if (bl && bl.mark) emote(x, y, bl.mark, t);
         torso(x,y); armsFid(x,y,t,k); if (sitting) sitLegs(x,y); else legs(x,y,legsFid(t,k)); break; }
       case 'talking': {
@@ -986,7 +997,7 @@
   }
   // ================= other people (drawn from a saved "look") =================
   // Menus must match the Worker's LOOK lists
-  const HAIRC = {black:'#141414',brown:'#3b2617',auburn:'#7a3b1c',blonde:'#d9b24a',gray:'#9a9a9a',white:'#e6e6e6',red:'#a8432a'};
+  const HAIRC = {pink:'#e8689a', blue:'#3f6fd0', purple:'#8a4fc0', green:'#3f9a5a', black:'#141414',brown:'#3b2617',auburn:'#7a3b1c',blonde:'#d9b24a',gray:'#9a9a9a',white:'#e6e6e6',red:'#a8432a'};
   const SKINC = {light:['#f3d0b0','#d8ac88'],fair:['#e0ac7e','#c18657'],tan:['#c98b5e','#a96f45'],brown:['#a8714a','#8a5a38'],dark:['#6e4429','#573420']};
   const CLOTH = {red:'#c23b3b',orange:'#d9822b',yellow:'#d8b43a',green:'#4f9a3f',teal:'#2f8f83',blue:'#3b7bc2',navy:'#2c3a66',
     purple:'#8a4fa3',pink:'#d97aa0',black:'#2a2a2a',white:'#e8e4d8',gray:'#7d7d85',brown:'#6b4a2f'};
@@ -1216,6 +1227,26 @@
     else if (k === 'tank'){ R(x+2,y+9,1,1,C.skin); R(x+7,y+9,1,1,C.skin); }
     else if (k === 'dress'){ R(x+2,y+15,6,1,S); }
   }
+  // the hair style over the plain head (people, and Ishai after a haircut)
+  function hairDo(L, x, y, h, pal){
+    if (L.hair==='bald'){ R(x+2,y,6,3,pal.skin); R(x+3,y,2,1,tint(pal.skin,.3)); }
+    else if (L.hair==='long'){ R(x+1,y+3,1,7,h); R(x+8,y+3,1,7,h); }
+    else if (L.hair==='bun'){ R(x+3,y-2,4,2,h); R(x+4,y-3,2,1,h); }
+    else if (L.hair==='curly'){ R(x+1,y-1,8,2,h); R(x,y+1,1,5,h); R(x+9,y+1,1,5,h);
+      R(x+2,y,1,1,shade(h,.7)); R(x+5,y-1,1,1,shade(h,.7)); R(x+7,y+1,1,1,shade(h,.7)); R(x,y+3,1,1,shade(h,.7)); }
+    else if (L.hair==='cap' && !L.hat){ const cc = CLOTH[L.pants]||CLOTH.red; R(x+1,y,8,2,cc); R(x+2,y-1,6,1,cc); R(x+1,y+2,8,1,shade(cc)); }   // the old cap-as-hair: kept for looks saved before hats
+    else if (L.hair==='buzz'){ R(x+2,y,6,2,pal.skin); for (let i = 0; i < 6; i += 2) R(x+2+i,y,1,1,h); R(x+3,y+1,1,1,h); R(x+6,y+1,1,1,h); R(x+2,y+2,6,1,shade(pal.skin,.85)); }
+    else if (L.hair==='mohawk'){ R(x+2,y,6,3,pal.skin); R(x+1,y+1,1,2,pal.skin); R(x+8,y+1,1,2,pal.skin); R(x+4,y-3,2,5,h); }
+    else if (L.hair==='afro'){ R(x,y-2,10,3,h); R(x-1,y,1,6,h); R(x+10,y,1,6,h); R(x,y+1,1,5,h); R(x+9,y+1,1,5,h); R(x+2,y-2,1,1,shade(h,.7)); R(x+6,y-1,1,1,shade(h,.7)); }
+    else if (L.hair==='ponytail'){ R(x+9,y+2,1,5,h); R(x+10,y+4,1,4,h); }
+    else if (L.hair==='braids'){ R(x+1,y+3,1,9,h); R(x+8,y+3,1,9,h); R(x+1,y+6,1,1,shade(h,.7)); R(x+8,y+6,1,1,shade(h,.7)); R(x+1,y+9,1,1,shade(h,.7)); R(x+8,y+9,1,1,shade(h,.7)); }
+    else if (L.hair==='pigtails'){ R(x-1,y+3,2,4,h); R(x+9,y+3,2,4,h); R(x,y+2,1,1,'#c23b3b'); R(x+9,y+2,1,1,'#c23b3b'); }
+    else if (L.hair==='spiky'){ R(x+2,y-1,1,1,h); R(x+4,y-2,1,2,h); R(x+6,y-1,1,1,h); R(x+8,y,1,1,h); R(x+1,y,1,1,h); }
+    else if (L.hair==='bob'){ R(x+1,y+3,1,5,h); R(x+8,y+3,1,5,h); R(x+2,y+2,6,1,h); R(x+1,y+7,1,1,shade(h,.7)); R(x+8,y+7,1,1,shade(h,.7)); }
+    else if (L.hair==='dreads'){ R(x+1,y+3,1,8,h); R(x,y+4,1,6,h); R(x+8,y+3,1,8,h); R(x+9,y+4,1,6,h); R(x,y+6,1,1,shade(h,.7)); R(x+9,y+7,1,1,shade(h,.7)); }
+    else if (L.hair==='side'){ R(x+2,y+2,4,1,h); R(x+1,y+1,1,3,h); R(x+5,y+1,1,1,shade(h,.7)); }
+    else if (L.hair==='curlyCap'){ R(x,y+3,1,3,h); R(x+9,y+3,1,3,h); R(x,y+4,1,1,shade(h,.7)); }   // curly or an afro under a hat: only the curls below it
+  }
   // o: face (-1/0/1), legs ('stand'|'sit'|false), talkPhase, walk
   function person(L, x, y, t, o={}){
     if (NO_CROWD && o.muted) return;
@@ -1240,23 +1271,7 @@
     // hair styles (under a hat: what would stick out above or beside it is tucked in, hairUnder())
     L = Object.assign({}, L, {hair: hairUnder(L)});
     const h = pal.hair;
-    if (L.hair==='bald'){ R(x+2,y,6,3,pal.skin); R(x+3,y,2,1,tint(pal.skin,.3)); }
-    else if (L.hair==='long'){ R(x+1,y+3,1,7,h); R(x+8,y+3,1,7,h); }
-    else if (L.hair==='bun'){ R(x+3,y-2,4,2,h); R(x+4,y-3,2,1,h); }
-    else if (L.hair==='curly'){ R(x+1,y-1,8,2,h); R(x,y+1,1,5,h); R(x+9,y+1,1,5,h);
-      R(x+2,y,1,1,shade(h,.7)); R(x+5,y-1,1,1,shade(h,.7)); R(x+7,y+1,1,1,shade(h,.7)); R(x,y+3,1,1,shade(h,.7)); }
-    else if (L.hair==='cap' && !L.hat){ const cc = CLOTH[L.pants]||CLOTH.red; R(x+1,y,8,2,cc); R(x+2,y-1,6,1,cc); R(x+1,y+2,8,1,shade(cc)); }   // the old cap-as-hair: kept for looks saved before hats
-    else if (L.hair==='buzz'){ R(x+2,y,6,2,pal.skin); for (let i = 0; i < 6; i += 2) R(x+2+i,y,1,1,h); R(x+3,y+1,1,1,h); R(x+6,y+1,1,1,h); R(x+2,y+2,6,1,shade(pal.skin,.85)); }
-    else if (L.hair==='mohawk'){ R(x+2,y,6,3,pal.skin); R(x+1,y+1,1,2,pal.skin); R(x+8,y+1,1,2,pal.skin); R(x+4,y-3,2,5,h); }
-    else if (L.hair==='afro'){ R(x,y-2,10,3,h); R(x-1,y,1,6,h); R(x+10,y,1,6,h); R(x,y+1,1,5,h); R(x+9,y+1,1,5,h); R(x+2,y-2,1,1,shade(h,.7)); R(x+6,y-1,1,1,shade(h,.7)); }
-    else if (L.hair==='ponytail'){ R(x+9,y+2,1,5,h); R(x+10,y+4,1,4,h); }
-    else if (L.hair==='braids'){ R(x+1,y+3,1,9,h); R(x+8,y+3,1,9,h); R(x+1,y+6,1,1,shade(h,.7)); R(x+8,y+6,1,1,shade(h,.7)); R(x+1,y+9,1,1,shade(h,.7)); R(x+8,y+9,1,1,shade(h,.7)); }
-    else if (L.hair==='pigtails'){ R(x-1,y+3,2,4,h); R(x+9,y+3,2,4,h); R(x,y+2,1,1,'#c23b3b'); R(x+9,y+2,1,1,'#c23b3b'); }
-    else if (L.hair==='spiky'){ R(x+2,y-1,1,1,h); R(x+4,y-2,1,2,h); R(x+6,y-1,1,1,h); R(x+8,y,1,1,h); R(x+1,y,1,1,h); }
-    else if (L.hair==='bob'){ R(x+1,y+3,1,5,h); R(x+8,y+3,1,5,h); R(x+2,y+2,6,1,h); R(x+1,y+7,1,1,shade(h,.7)); R(x+8,y+7,1,1,shade(h,.7)); }
-    else if (L.hair==='dreads'){ R(x+1,y+3,1,8,h); R(x,y+4,1,6,h); R(x+8,y+3,1,8,h); R(x+9,y+4,1,6,h); R(x,y+6,1,1,shade(h,.7)); R(x+9,y+7,1,1,shade(h,.7)); }
-    else if (L.hair==='side'){ R(x+2,y+2,4,1,h); R(x+1,y+1,1,3,h); R(x+5,y+1,1,1,shade(h,.7)); }
-    else if (L.hair==='curlyCap'){ R(x,y+3,1,3,h); R(x+9,y+3,1,3,h); R(x,y+4,1,1,shade(h,.7)); }   // curly or an afro under a hat: only the curls below it
+    hairDo(L, x, y, h, pal);
     // face extras
     if (ex.includes('glasses')){ R(x+2,y+3,3,1,'#1a1a1a'); R(x+5,y+3,3,1,'#1a1a1a'); R(x+2,y+4,1,1,'#1a1a1a'); R(x+7,y+4,1,1,'#1a1a1a'); }
     if (ex.includes('mustache')) R(x+3,y+5,4,1,h);
@@ -2005,6 +2020,112 @@
     for (const it of list){ if (x > right - 4) break; x += grocery(x, 63, it) + 1; }
   }
   // the unpacking, on his first moment home after the market: the bags on the counter, each thing out in turn, the cold ones into the fridge
+  // ---------- belongings and looks (v297; publicState.stuff): what he bought stands in the flat, his haircut and new clothes, things carried ----------
+  const NO_STUFF = {things: [], me: []};
+  let STUFF = NO_STUFF, ME = null;
+  const JOB_MS = 30000;
+  const SPOT_XY = {'front-left':[24,106], 'front-right':[140,106], 'back-wall':[94,80], 'front-mid':[52,106], 'wall-left':[80,27], 'wall-door':[127,30], 'wall-bed':[25,58], sill:[31,40], ceiling:[100,9]};
+  const SPOT_STAND = {'front-left':30, 'front-right':124, 'back-wall':90, 'front-mid':58, 'wall-left':76, 'wall-door':120, 'wall-bed':48, sill:30, ceiling:96, door:135};
+  const WALL_K = new Set(['poster','photo','mirror','cuckoo','dartboard']);
+  // when a moment (by id) went on air: far in the past if it left the timeline long ago, never if it hasn't arrived yet
+  function airAt(id){ if (id == null) return Infinity; if (id < 0) return -id;   // (the sandbox gives a time instead)
+    const e = TL.get(id); if (e) return e.start; let min = Infinity; for (const k of TL.keys()) if (k < min) min = k; return id < min ? 0 : Infinity; }
+  function meLook(){
+    const out = {}; if (DREAMING || !STUFF.me || !STUFF.me.length) return out;
+    const now = NOW(), worn = [];
+    for (const o of STUFF.me){ if (airAt(o.eff) > now) continue;
+      if (o.hair && now - o.day < 21 * 86400000) out.hair = o.hair;                  // grows out
+      if (o.hairColor && now - o.day < 30 * 86400000) out.hairColor = o.hairColor;   // washes out
+      if (o.top || o.shirt || o.hat) worn.push(o); }
+    if (worn.length){   // today's clothes: the newest for two days, then turn and turn about with the old ones
+      const last = worn[worn.length - 1], day = Math.floor((now + 7200000) / 86400000), set = [null, ...worn.slice(-4)];
+      const o = now - last.day < 2 * 86400000 ? last : set[Math.floor(hash(day * 13 + 5) * set.length)];
+      if (o){ if (o.shirt) out.shirt = o.shirt; else if (o.top) out.shirt = 'teal'; if (o.top) out.top = o.top; if (o.hat){ out.hat = o.hat; out.hatColor = o.hatColor; } } }
+    return out;
+  }
+  // one thing, standing on its base line (cx = middle)
+  function drawThing(kind, cx, b, color, t){
+    const c = CLOTH[color] || CLOTH.red, d = shade(c, .72), x = Math.round(cx);
+    switch (kind){
+      case 'plant': R(x-4,b-7,8,7,c); R(x-4,b-7,8,1,d); R(x-1,b-15,2,8,'#3f8a3a'); R(x-6,b-16,5,4,'#4f9a3f'); R(x+1,b-19,5,5,'#5aa63f'); R(x-3,b-21,4,5,'#3f8a3a'); break;
+      case 'lamp': R(x-4,b-2,8,2,'#444'); R(x-1,b-28,2,26,'#8a8f96'); R(x-6,b-36,12,8,c); R(x-6,b-29,12,1,d); alpha(.12,()=>R(x-10,b-28,20,14,'#ffe8a0')); break;
+      case 'guitar': R(x-4,b-10,9,9,c); R(x-3,b-15,7,6,c); R(x-1,b-9,3,3,'#2a1a10'); R(x-1,b-26,2,12,'#8a5a32'); R(x-2,b-29,4,3,'#3a2a1c'); R(x-4,b-2,9,1,d); break;
+      case 'beanbag': R(x-9,b-7,18,7,c); R(x-7,b-11,13,4,c); R(x-5,b-12,7,1,tint(c,.3)); R(x-9,b-2,18,2,d); break;
+      case 'fishbowl': R(x-5,b-8,10,8,'#7a5534'); R(x-5,b-8,10,1,'#9a7048'); R(x-5,b-17,10,9,'#bfe4f4'); R(x-4,b-18,8,1,'#e8f6ff'); R(x-4,b-10,8,2,c);
+        { const f = Math.round(Math.sin((t||0)/900)*2); R(x+f-1,b-13,3,2,'#f08a3a'); R(x+f+(f>0?-2:2),b-13,1,2,'#f08a3a'); } break;
+      case 'fan': R(x-4,b-2,8,2,'#555'); R(x-1,b-13,2,11,'#999'); R(x-6,b-25,12,12,c); R(x-4,b-23,8,8,'#2a2a2e'); { const f = Math.floor((t||0)/90)%2; R(x-3,b-20,6,2,f?'#cfd6dc':'#2a2a2e'); R(x-1,b-22,2,6,f?'#2a2a2e':'#cfd6dc'); } break;
+      case 'teddy': R(x-4,b-8,8,7,'#a9743f'); R(x-3,b-14,6,6,'#b8834a'); R(x-4,b-15,2,2,'#a9743f'); R(x+2,b-15,2,2,'#a9743f'); R(x-2,b-12,1,1,'#161616'); R(x+1,b-12,1,1,'#161616'); R(x-3,b-8,6,2,c); R(x-5,b-2,4,2,'#8a5a32'); R(x+1,b-2,4,2,'#8a5a32'); break;
+      case 'recordplayer': R(x-8,b-9,16,9,'#7a5534'); R(x-6,b-7,3,6,c); R(x-2,b-7,3,6,'#e8e4d8'); R(x+2,b-7,3,6,d); R(x-8,b-13,16,4,'#3a3a42'); R(x-5,b-14,9,2,'#111'); R(x-1,b-14,1,1,c); R(x+5,b-16,1,4,'#cfd6dc'); break;
+      case 'skateboard': R(x-3,b-24,6,22,c); R(x-2,b-26,4,2,c); R(x-2,b-2,4,1,c); R(x-1,b-22,2,18,tint(c,.4)); R(x+3,b-21,2,2,'#222'); R(x+3,b-8,2,2,'#222'); break;
+      case 'poster': R(x-7,b-20,14,20,'#f0ead8'); R(x-6,b-19,12,13,c); R(x-4,b-15,5,9,d); R(x+1,b-17,3,3,'#ffe27a'); R(x-5,b-4,10,1,'#333'); R(x-3,b-2,6,1,'#777'); break;
+      case 'photo': R(x-6,b-13,12,13,c); R(x-4,b-11,8,9,'#bcd7e2'); R(x-3,b-6,2,4,'#e0ac7e'); R(x-3,b-7,2,1,'#2b1d14'); R(x+1,b-5,2,3,'#c96a5a'); R(x+1,b-6,2,1,'#6b4a2f'); break;
+      case 'mirror': R(x-6,b-18,12,18,c); R(x-4,b-16,8,14,'#cfe6f0'); line(x-3,b-6,x+2,b-14,'#ffffff'); break;
+      case 'cuckoo': R(x-6,b-14,12,11,c); R(x-7,b-16,14,2,d); R(x-4,b-18,8,2,d); R(x-3,b-11,6,6,'#f0ead8'); R(x,b-10,1,3,'#222'); R(x,b-8,3,1,'#222'); R(x+Math.round(Math.sin((t||0)/350)*3),b-2,2,2,'#d4af37'); break;
+      case 'dartboard': R(x-6,b-12,12,12,'#1b1b1b'); R(x-7,b-10,14,8,'#1b1b1b'); R(x-5,b-10,10,8,'#e8e4d8'); R(x-3,b-8,6,4,'#2f7d3a'); R(x-1,b-7,2,2,'#c23b3b'); R(x+2,b-9,3,1,c); break;
+      case 'cactus': R(x-3,b-4,6,4,c); R(x-1,b-11,3,7,'#4f9a3f'); R(x-3,b-9,2,3,'#4f9a3f'); R(x+2,b-10,2,3,'#4f9a3f'); R(x,b-12,1,1,'#ff7ad9'); break;
+      case 'globe': R(x-3,b-1,6,1,'#7a5534'); R(x-1,b-3,2,2,'#7a5534'); R(x-4,b-10,8,7,'#3b7bc2'); R(x-3,b-11,6,9,'#3b7bc2'); R(x-2,b-9,3,3,'#4f9a3f'); R(x+1,b-6,2,2,'#4f9a3f'); break;
+      case 'trophy': R(x-3,b-2,6,2,c); R(x-1,b-5,2,3,'#d4af37'); R(x-3,b-10,6,5,'#e8c14a'); R(x-5,b-9,2,3,'#d4af37'); R(x+3,b-9,2,3,'#d4af37'); break;
+      case 'discoball': { R(x,0,1,b-8,'#888'); R(x-4,b-8,9,8,'#aab2bc'); const f = Math.floor((t||0)/300); for (let i = 0; i < 12; i++) R(x-3+(i%4)*2, b-7+Math.floor(i/4)*2, 1, 1, (i+f)%3 ? '#eef4ff' : c);
+        alpha(.35,()=>{ for (let i = 0; i < 5; i++) R((i*41+f*7)%W, 20+(i*23+f*3)%50, 2, 2, c); }); } break;
+    }
+  }
+  // what he is doing with one of his things right now (bringing it in, moving it, putting it out), from the clock
+  function thingJob(){
+    if (DREAMING || actor.loc !== 'apartment') return null;
+    const now = NOW(); let job = null;
+    for (const th of STUFF.things || []){
+      const list = [th.gone ? [th.gone, th.spot, 'door', 'THROWING IT OUT'] : null, th.moved ? [th.moved, th.from, th.spot, 'MOVING THINGS'] : null, th.home != null ? [th.home, 'hands', th.spot, 'PUTTING IT UP'] : null];
+      for (const j of list){ if (!j) continue; const at = airAt(j[0]); if (now >= at && now < at + JOB_MS && !job) job = {th, at, from: j[1], to: j[2], label: j[3]}; }
+    }
+    return job;
+  }
+  function stuffNow(){
+    if (actor.travelling || actor.hidden || actor.pending || actor.switching || actor.dressTo || actor.viaUntil || actor.wash || ['sleeping','waking','bathroom','showering'].includes(actor.action)){ actor.job = null; return null; }
+    const j = thingJob(); if (!j){ actor.job = null; return null; }
+    const now = NOW(), key = j.th.n + ':' + j.at;
+    if (!actor.job || actor.job.key !== key) actor.job = {key, x0: actor.x};
+    const J = actor.job; J.n = j.th.n; let e = (now - j.at) / 1000;
+    const base = {label: j.label, o: {}}, walk = (a, b, s) => ({...base, x: a + Math.sign(b - a) * s * 24, pose:'walk', walking:true, dir: Math.sign(b - a) || 1});
+    const fx = j.from === 'hands' ? J.x0 : SPOT_STAND[j.from], tx = SPOT_STAND[j.to];
+    let d = Math.abs(fx - J.x0) / 24;
+    J.at = j.from === 'hands' ? 'hands' : j.from;
+    if (e < d) return walk(J.x0, fx, e); e -= d;
+    if (e < 1.5) return {...base, x: fx, pose: j.from === 'hands' ? 'idle' : 'back', walking:false}; e -= 1.5;
+    J.at = 'hands'; d = Math.abs(tx - fx) / 24;
+    if (e < d) return walk(fx, tx, e); e -= d;
+    if (e < 2) return {...base, x: tx, pose:'back', walking:false}; e -= 2;
+    J.at = j.to; return null;
+  }
+  // where a thing is now: a spot, 'door', 'hands', or nowhere (not home yet, or gone)
+  function thingPlace(th){
+    const now = NOW();
+    if (actor.job && actor.job.n === th.n && actor.loc === 'apartment') return actor.job.at;
+    if (th.home == null || now < airAt(th.home)) return null;
+    if (th.gone && now >= airAt(th.gone) + JOB_MS) return th.left && now >= airAt(th.left) ? null : 'door';
+    if (th.moved && now < airAt(th.moved) + JOB_MS && now < airAt(th.moved)) return th.from;
+    return th.spot;
+  }
+  function homeThings(t, front){
+    if (DREAMING) return;
+    for (const th of STUFF.things || []){
+      const p = thingPlace(th); if (!p || p === 'hands') continue;
+      if (p === 'door'){ if (front) drawThing(th.kind, 141, 82, th.color, t); continue; }
+      const [x, y] = SPOT_XY[p] || SPOT_XY.sill, low = y > 100;
+      if (low !== !!front) continue;
+      if (low) zAdd(y, () => drawThing(th.kind, x, y, th.color, t)); else drawThing(th.kind, x, y, th.color, t);
+    }
+  }
+  // in his hands: what he just bought (wrapped), the thing he is carrying across the room, or the one going out
+  function carryOn(pose, x, y){
+    if (DREAMING || ['sleeping','listening','lounge','exercising','stretch','bathroom','showering'].includes(pose)) return;
+    const now = NOW();
+    for (const th of STUFF.things || []){
+      if (actor.loc === 'apartment' && actor.job && actor.job.n === th.n){ if (actor.job.at === 'hands'){ const big = WALL_K.has(th.kind); R(x+9,y+9,7,8,'#c9a46a'); R(x+9,y+9,7,1,'#e0c48a'); R(x+12,y+9,1,8,CLOTH[th.color]||CLOTH.red); if (big) R(x+9,y+7,7,2,'#c9a46a'); return; } continue; }
+      const got = airAt(th.bought), inAt = airAt(th.home), out = th.left ? airAt(th.left) : Infinity;
+      const bought = now >= got + 60000 && now < inAt && now - got < 6 * 3600000 && actor.loc !== 'apartment', going = now >= out && now < out + 120000 && actor.loc !== 'apartment';
+      if (bought || going){ R(x+8,y+12,5,5,'#c9a46a'); R(x+8,y+12,5,1,'#e0c48a'); R(x+10,y+12,1,5,CLOTH[th.color]||CLOTH.red); return; }
+    }
+  }
   function unpackNow(){
     const p = bagPlan();
     if (!p || p.home == null || actor.loc !== 'apartment' || actor.travelling || actor.hidden || actor.pending || actor.switching || actor.dressTo || actor.viaUntil || actor.wash){
@@ -2097,6 +2218,7 @@
       }
       R(37,36,5,4,C.terracotta); R(38,33,1,3,C.leaf); R(40,32,1,4,C.leaf); R(37,32,2,2,C.leafDark); R(40,31,2,2,C.leaf); R(39,34,1,1,C.leafDark);
       drawClock(56,12);
+      homeThings(t, false);
       // bathroom door (the camera never looks inside)
       const inBath = actor.hidden && BATH.has(a) && actor.loc==='apartment';
       R(46,50,15,30,C.doorFrame); R(47,52,13,28,'#7d6a58'); R(49,55,9,8,'#8a7663'); R(49,66,9,10,'#8a7663'); R(57,66,1,2,C.gold);
@@ -2205,6 +2327,7 @@
       if (S('eating')){ R(158,83,10,1,'#f2f2f2'); R(160,82,6,1,'#d98c4a'); R(162,81,2,1,'#7fbf6a'); if (!wineGlassesOut()) R(170,81,2,3,'#9fd3f0'); }
       wineTable(t);
       });
+      homeThings(t, true);
       // floor
       drawFloor(t,a,settled,actor,this);
       // light
@@ -5301,7 +5424,7 @@
 
   function update(dt, now){
     if (actor.switching){ if (now >= actor.switching) finishSwitch(); return; }
-    { const was = actor.err; actor.err = wcNow() || unpackNow() || homeNow() || cookNow() || errandNow();
+    { const was = actor.err; actor.err = wcNow() || unpackNow() || stuffNow() || homeNow() || cookNow() || errandNow();
       { const lab = actor.err && actor.err.label || null, hud = $('hudAction');   // the corner label says what he is doing at home
         if (lab && !actor.dressTo && !actor.dressUntil && hud.textContent !== lab) hud.textContent = lab; else if (!lab && actor.homeLab) updateLabels(); actor.homeLab = lab; }
       if (actor.err) actor.x = actor.err.x;
@@ -6592,6 +6715,7 @@
     const next = {}; (list||[]).forEach(c=>{ next[c.id]=c; });
     const changed = JSON.stringify(next) !== JSON.stringify(CAST);
     CAST = next; if (changed && !$('castPanel').hidden) renderCast();
+    for (const c of Object.values(next)) if (c.restyled && c.look){ if (REG[c.id]) REG[c.id].look = c.look; if (POKER_LOOK[c.id]) POKER_LOOK[c.id] = c.look; }
     updateLabels();
   }
   const LOOK_BG = '#8d9b93';   // a mid grey behind looks being chosen, so black and white both show
@@ -7341,6 +7465,7 @@
     $('stNext').textContent = weatherLabel();
     MOODS = sn.moods || {};
     (sn.unlocked || []).forEach(u => UNLOCKED.add(u));
+    STUFF = sn.stuff || NO_STUFF;
     let castChanged = false;
     for (const [id, l] of Object.entries(sn.looks || {})){
       const c = CAST[id];
@@ -7903,6 +8028,24 @@
       poker(d, minAgo){ POKER = d ? {...d, at: NOW() - (minAgo || 0) * 60000} : null; },
       trivia(d, inSec){ if (!d){ TRIVIA = null; return; } d.at = NOW() + (inSec || 0) * 1000; TRIVIA = d; trivKey = ''; },   // the sandbox's trivia night, starting in inSec seconds
       film(d, secAgo){ if (!d){ setFilm(null); return; } d.at = NOW() - (secAgo || 0) * 1000; d.date = 'sample'; setFilm(d); CIN_PUB = {title: d.title, author: d.author, genre: d.genre, at: d.at, filmDate: 'sample', ready: true, live: true, poster: ['#2a1a5a','#ffd23f','#ff6b9a'], next: d.next || null}; return filmLayout(d).total; },
+      // belongings and looks (v297): kind buy | move | toss | haircut | dye | shirt | hat | friend | clear, on the real drawing and routine
+      stuff(kind){
+        if (!kind || kind === 'clear'){ STUFF = NO_STUFF; actor.job = null; return; }
+        if (kind === 'friend'){ const c = CAST.noa; if (c){ c.look = Object.assign({}, c.look, {hairColor:'pink', hair:'bob', top:'hoodie', shirt:'yellow'}); }
+          this.play({location:'apartment', action:'talking', with:'noa', lines:[{who:'ishai', say:'You dyed it.'}, {who:'noa', say:'Pink. Deal with it.'}], commentary:[], text:''}); return; }
+        const id = 0;   // long ago on the timeline: already happened
+        const things = ['plant','poster','lamp','discoball','fishbowl','cactus'].map((k, i) => ({n:i+1, kind:k, color:['green','red','yellow','blue','orange','pink'][i], spot:['front-left','wall-left','back-wall','ceiling','front-right','sill'][i], bought:id, home:id}));
+        const st = {things: STUFF.things.length ? STUFF.things.map(t => ({...t})) : things, me: STUFF.me.slice()};
+        this.go({location:'apartment', action:'idle', lines:[], commentary:[], text:''});
+        const now = -NOW();
+        if (kind === 'buy'){ const g = st.things.find(t => t.kind === 'guitar'); if (g) st.things.splice(st.things.indexOf(g), 1); st.things.push({n:99, kind:'guitar', color:'red', spot:'front-mid', bought:id, home:now}); }
+        if (kind === 'move'){ const t = st.things.find(x => x.kind === 'plant'); if (t){ t.from = t.spot; t.spot = t.spot === 'front-left' ? 'back-wall' : 'front-left'; t.moved = now; const l = st.things.find(x => x !== t && x.spot === t.spot); if (l) l.spot = t.from; } }
+        if (kind === 'toss'){ const t = st.things.find(x => x.kind === 'lamp' && !x.gone) || st.things.find(x => !x.gone); if (t){ t.gone = now; t.moved = undefined; } }
+        const look = {haircut:{hair:'mohawk'}, dye:{hairColor:'pink'}, shirt:{top:'hoodie', shirt:'orange'}, hat:{hat:'cap', hatColor:'red'}}[kind];
+        if (look) st.me.push({eff:id, day:NOW(), ...look});
+        STUFF = st;
+      },
+      stuffState(){ return {things: STUFF.things, look: meLook(), job: actor.job, x: actor.x}; },
       go(m){ reset(); const e = event(m); NEXT_RIDE = e.ride || null; setState(screenFor(e), e.action, true, e.with); },
       ride: () => ({info: actor.rideInfo, stopoff: STOPOFF, waiting: STOP_AT[actor.loc] ? stopWaiters(actor.loc, stopCycle(actor.loc, NOW()).c).filter(w => w.there <= NOW()).length : null}),   // who rides with him (the bus plan), who got off with him
       busy: () => !!actor.pending || actor.travelling || !!actor.ride || !!actor.switching || !!actor.rideUntil || held.size > 0 || queue.length > 0 || (!!tlLast && NOW() < tlLast.end),
@@ -8843,7 +8986,7 @@
       if (s.call && s.call.lines) CALL = s.call;
       if (s.show && s.show.lines) SHOW = s.show;
       if (s.course) COURSE = s.course;
-      ARENA = s.arena || null; CIN_PUB = s.cinema || null; KITCHEN_PUB = s.kitchen || null; GUIDE = s.guide || null; if (s.voices && JSON.stringify(s.voices) !== JSON.stringify(Voices.config())) Voices.setConfig(s.voices); arenaPreload(); pokerSync(s.poker); triviaSync(s.trivia); PROMOS = s.promos || []; renderPromos();
+      ARENA = s.arena || null; CIN_PUB = s.cinema || null; if (!REPLAY) STUFF = s.stuff || NO_STUFF; KITCHEN_PUB = s.kitchen || null; GUIDE = s.guide || null; if (s.voices && JSON.stringify(s.voices) !== JSON.stringify(Voices.config())) Voices.setConfig(s.voices); arenaPreload(); pokerSync(s.poker); triviaSync(s.trivia); PROMOS = s.promos || []; renderPromos();
       if ('poll' in s) setPoll(s.poll);
       if (s.summary) SUMMARY = s.summary;
       if (s.summary || s.course) renderSummary();
