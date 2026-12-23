@@ -167,11 +167,32 @@ Done: the TV (Nov 1) and Mrs. Levi's radio (Nov 3) both arrived.
 
 ## Showrunner: the weeks ahead
 Written by the night run (docs/NIGHT.md). The daily planner: follow the dated items here when planning the beats, keep this section as it is, and never write a character's death.
-Nothing planned yet.
+Updated Wed Dec 23 (night run). Open story lines (max 6): Erez "Half price", Ishai's work, Dana, Noa, Tomer and Noa, Mrs. Levi.
+Medium event this month: New Year's Eve, Thu Dec 31. Big event of Season 2: not before late January (the Erez reveal on Jan 10 is the turn, not an event).
 
-## Day 47 — Tuesday, Dec 15 (planned by Claude, 05:40; quiet week, lecture and trivia by the engine)
-**Previously:** Monday every beat played. Mrs. Levi rang Eli at half past three Toronto time, then saw his face at seven, in the hat she knitted; Avi: 'no guest in pyjamas'; Noa chose the clay pot with the rim on the phone and admitted she's scared of Wednesday; Boaz came for bread and butter pudding; Tomer fished for Noa's music and got 'ask her'. Dana's mother is moving the table to the window. Moshe stays in the yogurt tub for now.
-**Today:** lecture (engine) → the corridor bulb, Moti's folder and his lentil soup → Dana's envelope, and what her mother is like → Sivan at six → Tomer: 'surprise me' → trivia (engine) → Noa, the night before. Hook: does Tomer wait in the car, or come in?
+### Week 2, Thu Dec 24 - Wed Dec 30: "Match half"
+- Thu Dec 24: Erez's call with Ruti (off camera, nobody reports it the same day). Improv 17:00 (plan the usual beat). Thursday night out by the engine.
+- Fri Dec 25: Ruti's email arrives before noon (Ishai reads it aloud from the laptop; Ruti is not in the cast): she likes his screens, but "Erez can do the banner for half; could you match?" He doesn't answer before Shabbat. Shabbat dinner: Noa and Tomer at the same table (Tomer still hasn't said anything; he did text the bus-song line, or didn't: follow the log).
+- Sat Dec 26: The Merry Wives of Windsor at the PixelPlex with Noa (engine, 21:00). After havdalah (about 17:25) Ishai writes back to Ruti: the second screens 3,800, the banner at his price too, no match.
+- Sun Dec 27: Moti's roof-pump man, water off 09:00-11:00 (Mrs. Levi fills every pot she owns). Lecture (engine).
+- Mon Dec 28: Gadi phones: Ruti keeps Ishai for the second screens at 3,800 and gives the small banner to Erez. Ishai is relieved and stung at once. Mrs. Levi, same wall: "Half price is half work."
+- Tue Dec 29: trivia (engine). Before it, at Cafe Nahat Dana mentions Erez offered her a new logo for the cafe, half price; "I said I have a designer."
+- Wed Dec 30: Pump House (engine). Tomer asks Ishai about New Year's Eve plans, casually, three times.
+
+### Week 3, Thu Dec 31 - Wed Jan 6: "Out loud"
+- Thu Dec 31, New Year's Eve: improv 17:00, then plan the night as beats from 21:30 (so the engine's night out stands aside): The Black Candle with Noa and Tomer, Kobi drunk early, the countdown on the bar's TV. Near midnight on the street outside, Tomer finally says it to Noa (his secret's revealOn): Ishai is not there for it, he is inside paying. Noa comes back in and says nothing; she leaves first. Bed late (Thursday rules: up to 02:00).
+- Fri Jan 1: quiet; Noa phones Ishai: "Did you know?" He says yes. She is not angry with Tomer, she is angry that she has to think. Shabbat at home; Mrs. Levi comes for candles.
+- Sun Jan 3: Noa may meet Erez now (week 3): at Cafe Nahat she sees the half-price man laugh too loud; she tells Ishai "he's sad, that one" (she can't know why). Erez still needs a SEED_CAST entry to be on camera: the night run before Jan 3 may add him (look, voice, INK) as its one new thing; until then off camera.
+- Mon Jan 4: poker (engine). Tue Jan 5: trivia. Wed Jan 6: Pump House.
+
+### Week 4, Thu Jan 7 - Wed Jan 13: "The man at half"
+- Sun Jan 10: Erez's secret's revealOn. Gadi pays Ishai the rest he owes (Jan 10). In the evening Ishai sees Erez on line 88 with a laundry bag, going to his parents'. Erez tells him, plainly: the studio closed in the summer, he is in his old room, the banner was rent. Ishai doesn't gloat; he says nothing about prices.
+- After it: Ishai tells Gadi he won't undercut or be undercut; Ruti's banner stays Erez's. Tomer and Noa: a first coffee alone (off camera; Ishai hears about it from both, differently).
+
+### Week 5, Thu Jan 14 - Wed Jan 20: "Two prices"
+- Erez asks Ishai for advice on a pitch (not for work, for advice). Ishai gives it. Gadi notices the two of them get along and gets nervous.
+- Mrs. Levi: Eli sends the photo of the hat, finally. Ishai helps her print it at PicSell.
+- Planning note: Tu BiShvat is Sat Jan 23: Moshe gets a sibling (a seedling from Dana's mother).
 
 ## Day 48 — Wednesday, Dec 16 (planned by Claude, 05:35; last day of the quiet week, lecture and gallery night by the engine)
 **Previously (from Tuesday's plan; the live log could not be read, so not verified):** the corridor bulb, Moti's twelve shekels and too much lentil soup, 'ask her'; Dana guarded the trivia envelope and told him what her mother is like: answer, stop, eat; three minutes beside Sivan; Tomer asked Noa and got 'surprise me'; trivia at Cafe Nahat (result unknown here); Noa on the phone, the last night with the old letter: car or chair?
@@ -196,3 +217,7 @@ Nothing planned yet.
 ## Day 54 — Tuesday, Dec 22 (planned by Claude, 05:30; lecture and trivia by the engine; Monday Dec 21 had no plan and ran live)
 **Previously (from the live log):** Sunday every beat played (3,800 stays, Moshe home from Jaffa, Mrs. Levi's date cookies, Tomer: 'ask her yourself'). Monday ran loose: the cooking engine's cabbage stew with Noa, burnt at the edges; Dana slipped him a folded 'hint' for the music round; Tomer asked about Wednesday; poker: first of five, 136 up, and Ronit named his tell. Ruti still silent.
 **Today:** lecture (engine) → Gadi: Erez's 'gesture', a call with Ruti Thursday; 'my gesture is 3,800' → Moti's pump money and Mrs. Levi's open door → Dana: the doodle back unopened → Tomer ironed, 'after the quiz' → trivia (engine) → Noa: four hundred silent metres; 'Next time.' Hook: Tomer lost his nerve; what does Erez say to Ruti on Thursday?
+
+## Day 55 — Wednesday, Dec 23 (planned by Claude, 02:45; lecture and gallery night by the engine)
+**Previously (from the live log):** Tuesday every beat played. Gadi: Erez offered Ruti the banner 'as a gesture' and has a call with her Thursday; 'my gesture is 3,800'. Moti's pump money with two receipts; Ishai ate sponge cake at Mrs. Levi's (off plan). Dana got the doodle back unopened and said Erez tipped twenty and 'laughs a lot'. Tomer came ironed; trivia third, 15 of 30; Noa: Tomer silent for four hundred metres. Off plan: curly hair from the barber and a teddy bear; a muddled evening (he 'woke' at 21:19, went to bed at 22:55).
+**Today:** lecture (engine: Neutral Moresnet) → Mrs. Levi, knocking with nothing, same wall tomorrow → Avi: a man photographed Dana's chalkboard; 'it's my chalkboard' → Noa early, clementines: is Tomer angry? → gallery night with Noa (engine) → Tomer: 'Then write thirty.' Hook: does Tomer write one line, and what does Erez say to Ruti tomorrow?
