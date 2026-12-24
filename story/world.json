@@ -4,438 +4,1119 @@
   "apartment": {
    "kind": "story",
    "desc": "his one-room flat: bed, desk with laptop and a small 49-key keyboard he plays badly, armchair, small kitchen with a sink, a broom, a closet, a bathroom door (the camera never sees inside; use bathroom/showering), window with Moshe the basil. When he is home alone with nothing on (action idle) the camera shows him doing ordinary things: sweeping, washing up, wiping the counter, folding laundry, playing the keyboard, lying on the bed or in the armchair with his phone, making a snack, coffee by the window, watering Moshe, a little dance. Say which in what happens",
-   "actions": ["sleeping", "waking", "idle", "walking", "working", "gaming", "eating", "drinking", "cooking", "reading", "exercising", "watching", "listening", "bathroom", "showering", "talking", "phoning"],
+   "actions": [
+    "sleeping",
+    "waking",
+    "idle",
+    "walking",
+    "working",
+    "gaming",
+    "eating",
+    "drinking",
+    "cooking",
+    "reading",
+    "exercising",
+    "watching",
+    "listening",
+    "bathroom",
+    "showering",
+    "talking",
+    "phoning"
+   ],
    "links": {
-    "corridor": {"exit": 135, "entry": 135},
-    "bathroom": {"exit": 48, "entry": 48}
+    "corridor": {
+     "exit": 135,
+     "entry": 135
+    },
+    "bathroom": {
+     "exit": 48,
+     "entry": 48
+    }
    },
-   "notes": ["front door, bathroom door"],
-   "map": [7, 2]
+   "notes": [
+    "front door, bathroom door"
+   ],
+   "map": [
+    7,
+    2
+   ]
   },
   "bathroom": {
    "kind": "pass",
    "links": {
-    "apartment": {"exit": 9, "entry": 9}
+    "apartment": {
+     "exit": 9,
+     "entry": 9
+    }
    },
-   "notes": ["bathroom door -> apartment"],
-   "actions": ["bathroom", "showering"],
-   "map": [7, 3]
+   "notes": [
+    "bathroom door -> apartment"
+   ],
+   "actions": [
+    "bathroom",
+    "showering"
+   ],
+   "map": [
+    7,
+    3
+   ]
   },
   "corridor": {
    "kind": "story",
    "desc": "the building hallway outside his door",
-   "actions": ["walking", "idle", "talking", "phoning"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "phoning"
+   ],
    "links": {
-    "apartment": {"exit": 40, "entry": 40},
-    "street": {"exit": 178, "entry": 178},
-    "hall1": {"exit": 178, "entry": 178}
+    "apartment": {
+     "exit": 40,
+     "entry": 40
+    },
+    "street": {
+     "exit": 178,
+     "entry": 178
+    },
+    "hall1": {
+     "exit": 178,
+     "entry": 178
+    }
    },
-   "notes": ["apt 4 door, stairs (down to the street, or to the first floor)"],
-   "map": [7, 1]
+   "notes": [
+    "apt 4 door, stairs (down to the street, or to the first floor)"
+   ],
+   "map": [
+    7,
+    1
+   ]
   },
   "hall1": {
    "kind": "pass",
    "links": {
-    "corridor": {"exit": 178, "entry": 178},
-    "street": {"exit": 8, "entry": 8},
-    "apt2": {"exit": 92, "entry": 92}
+    "corridor": {
+     "exit": 178,
+     "entry": 178
+    },
+    "street": {
+     "exit": 8,
+     "entry": 8
+    },
+    "apt2": {
+     "exit": 92,
+     "entry": 92
+    }
    },
-   "notes": ["first-floor landing (page only): stairs up, stairs down, apt 2's door"],
-   "map": [6, 1]
+   "notes": [
+    "first-floor landing (page only): stairs up, stairs down, apt 2's door"
+   ],
+   "map": [
+    6,
+    1
+   ]
   },
   "apt2": {
    "kind": "story",
    "desc": "Boaz's flat, apartment 2 on the first floor of Ishai's building (down one flight): old patterned floor tiles, a china cabinet, a fish tank, an old TV, a long dining table. Ishai only goes in when he is invited, on poker nights",
-   "actions": ["idle", "talking", "eating", "drinking", "phoning", "poker"],
+   "actions": [
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning",
+    "poker"
+   ],
    "links": {
-    "hall1": {"exit": 4, "entry": 4}
+    "hall1": {
+     "exit": 4,
+     "entry": 4
+    }
    },
-   "notes": ["Boaz's front door"],
-   "map": [6, 2]
+   "notes": [
+    "Boaz's front door"
+   ],
+   "map": [
+    6,
+    2
+   ]
   },
   "street": {
    "kind": "story",
    "desc": "Herzl Street outside his building (west end): Avi's falafel kiosk, a bus stop bench, the doors of Herzl Gym and The Black Candle bar, traffic. Going west, three more blocks of Herzl Street lead to the park: PicSell (pictures, posters, printed shirts), a pharmacy, the Soap Opera launderette, a barber, a makolet, a bakery, a second-hand bookshop and a bicycle shop. He only walks past those on his way to the park; he never stops in them",
-   "actions": ["walking", "idle", "talking", "eating", "drinking", "phoning"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning"
+   ],
    "links": {
-    "corridor": {"exit": 26, "entry": 26},
-    "hall1": {"exit": 26, "entry": 26},
-    "west1": {"exit": -14, "entry": -14},
-    "shops": {"exit": "R", "entry": "R"},
-    "gym": {"exit": 64, "entry": 64},
-    "bar": {"exit": 101, "entry": 101},
-    "market": {"exit": 128, "entry": 128, "ride": true},
-    "campus": {"exit": 128, "entry": 128, "ride": true},
-    "offscreen": {"exit": 128, "entry": 128, "ride": true},
-    "promenade": {"exit": 128, "entry": 128, "ride": true}
+    "corridor": {
+     "exit": 26,
+     "entry": 26
+    },
+    "hall1": {
+     "exit": 26,
+     "entry": 26
+    },
+    "west1": {
+     "exit": -14,
+     "entry": -14
+    },
+    "shops": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "gym": {
+     "exit": 64,
+     "entry": 64
+    },
+    "bar": {
+     "exit": 101,
+     "entry": 101
+    },
+    "market": {
+     "exit": 128,
+     "entry": 128,
+     "ride": true
+    },
+    "campus": {
+     "exit": 128,
+     "entry": 128,
+     "ride": true
+    },
+    "offscreen": {
+     "exit": 128,
+     "entry": 128,
+     "ride": true
+    },
+    "promenade": {
+     "exit": 128,
+     "entry": 128,
+     "ride": true
+    }
    },
-   "notes": ["building entrance (up to his floor, or to the first floor)", "the same stop: the bus (or a taxi) to the promenade"],
-   "map": [8, 0]
+   "notes": [
+    "building entrance (up to his floor, or to the first floor)",
+    "the same stop: the bus (or a taxi) to the promenade"
+   ],
+   "map": [
+    8,
+    0
+   ]
   },
   "park": {
    "kind": "story",
    "desc": "a small park at the west end of Herzl Street, a few blocks' walk from his building: a bench, a pond with one duck, a big tree. On its far (west) side stands the Pump House",
-   "actions": ["walking", "idle", "talking", "reading", "eating", "drinking", "exercising", "phoning"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "reading",
+    "eating",
+    "drinking",
+    "exercising",
+    "phoning"
+   ],
    "links": {
-    "west3": {"exit": "R", "entry": "R"},
-    "plaza": {"exit": -14, "entry": -14}
+    "west3": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "plaza": {
+     "exit": -14,
+     "entry": -14
+    }
    },
-   "notes": ["right edge -> the park end of Herzl St.; left edge -> the Pump House"],
-   "map": [4, 0]
+   "notes": [
+    "right edge -> the park end of Herzl St.; left edge -> the Pump House"
+   ],
+   "map": [
+    4,
+    0
+   ]
   },
   "plaza": {
    "kind": "story",
    "desc": "the plaza in front of the Pump House, an old red-brick water-pump hall on the far side of the park, now a small venue for concerts and art (walk through the park; no bus): its iron sign, double doors, a ticket window where Hagit sits, a poster board, rope lanes for queues, the park's trees at the edge. The board says it opens soon, with events on Wednesdays",
-   "actions": ["walking", "idle", "talking", "eating", "drinking", "phoning"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning"
+   ],
    "links": {
-    "park": {"exit": "R", "entry": "R"},
-    "arena": {"exit": 60, "entry": 60},
-    "prom1": {"exit": -14, "entry": -14}
+    "park": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "arena": {
+     "exit": 60,
+     "entry": 60
+    },
+    "prom1": {
+     "exit": -14,
+     "entry": -14
+    }
    },
-   "notes": ["the park path on the right; the Pump House doors", "left edge -> the promenade (prom1)"],
-   "map": [3, 0]
+   "notes": [
+    "the park path on the right; the Pump House doors",
+    "left edge -> the promenade (prom1)"
+   ],
+   "map": [
+    3,
+    0
+   ]
   },
   "arena": {
    "kind": "story",
    "desc": "inside the Pump House hall: a stage under old pipes, a pixel screen, speaker stacks, a merch table, a concrete floor. Only open for its events; Ishai only goes in on an event night",
-   "actions": ["idle", "walking", "talking", "drinking", "phoning", "gallery", "concert"],
+   "actions": [
+    "idle",
+    "walking",
+    "talking",
+    "drinking",
+    "phoning",
+    "gallery",
+    "concert"
+   ],
    "links": {
-    "plaza": {"exit": "R", "entry": "R"}
+    "plaza": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["the hall's door, on the right"],
-   "map": [3, 1]
+   "notes": [
+    "the hall's door, on the right"
+   ],
+   "map": [
+    3,
+    1
+   ]
   },
   "prom1": {
    "kind": "pass",
    "links": {
-    "plaza": {"exit": "R", "entry": "R"},
-    "promenade": {"exit": -14, "entry": -14}
+    "plaza": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "promenade": {
+     "exit": -14,
+     "entry": -14
+    }
    },
-   "notes": ["the promenade east (CAM-23, page only): right edge -> the Pump House plaza, left edge -> the promenade"],
-   "map": [2, 0]
+   "notes": [
+    "the promenade east (CAM-23, page only): right edge -> the Pump House plaza, left edge -> the promenade"
+   ],
+   "map": [
+    2,
+    0
+   ]
   },
   "promenade": {
    "kind": "story",
    "desc": "the promenade by the sea, west of the Pump House (walk through the park and past the Pump House, or the bus or taxi to its own stop): the wave-patterned walk, a white railing over the beach, palm trees, benches facing the walk, a lifeguard tower on the sand, joggers and cyclists, the sea; at its west end the big mall, The Big S",
-   "actions": ["walking", "idle", "talking", "eating", "drinking", "phoning", "reading", "exercising"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning",
+    "reading",
+    "exercising"
+   ],
    "links": {
-    "prom1": {"exit": "R", "entry": "R"},
-    "prom3": {"exit": -14, "entry": -14},
-    "street": {"exit": 128, "entry": 128, "ride": true}
+    "prom1": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "prom3": {
+     "exit": -14,
+     "entry": -14
+    },
+    "street": {
+     "exit": 128,
+     "entry": 128,
+     "ride": true
+    }
    },
-   "notes": ["the promenade (CAM-24, story place): right edge -> prom1 (the plaza), left edge -> prom3 (The Big S), its own bus stop (128) -> Herzl St. by bus or taxi"],
-   "map": [1, 0]
+   "notes": [
+    "the promenade (CAM-24, story place): right edge -> prom1 (the plaza), left edge -> prom3 (The Big S), its own bus stop (128) -> Herzl St. by bus or taxi"
+   ],
+   "map": [
+    1,
+    0
+   ]
   },
   "prom3": {
    "kind": "pass",
    "links": {
-    "promenade": {"exit": "R", "entry": "R"},
-    "mall1a": {"exit": 52, "entry": 52}
+    "promenade": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "mall1a": {
+     "exit": 52,
+     "entry": 52
+    }
    },
-   "notes": ["the promenade west (CAM-25, page only): right edge -> the promenade; The Big S's glass doors (52) -> its ground floor (mall1a)"],
-   "map": [0, 0]
+   "notes": [
+    "the promenade west (CAM-25, page only): right edge -> the promenade; The Big S's glass doors (52) -> its ground floor (mall1a)"
+   ],
+   "map": [
+    0,
+    0
+   ]
   },
   "mall": {
    "kind": "story",
-   "screens": ["mall1a", "mall1b", "mall1c", "mall2a", "mall2b", "mall2c"],
+   "screens": [
+    "mall1a",
+    "mall1b",
+    "mall1c",
+    "mall2a",
+    "mall2b",
+    "mall2c"
+   ],
    "desc": "The Big S, the big mall at the west end of the promenade (walk along the promenade, or the bus or taxi to the promenade's stop): floors 1 and 2, shops along tiled walkways, escalators in the middle, air conditioning. Shops: Yalla Yoga (sportswear), PicSell (posters and prints), Everything Else Express, FluffNap (bedding), Kfar Kofi (coffee), 8bit Games, Threadbare (clothes), Sole Mates (shoes), Toy Box, Pixel Phones, an optician, BRRR! (ice cream), Page Turner (books), a Tahini Tower Savings Bank branch. He browses ('idle'), buys, meets someone. Open 09:00-22:00, Friday until 16:00, closed on Saturday. The food court is upstairs (foodcourt). Restrooms on floor 1 past 8bit Games (action bathroom)",
-   "actions": ["walking", "idle", "talking", "drinking", "eating", "phoning", "bathroom"],
-   "notes": ["The Big S, floors 1-2 (story place made of six screens; the page picks the screen he goes to and walks him there)"]
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "drinking",
+    "eating",
+    "phoning",
+    "bathroom"
+   ],
+   "notes": [
+    "The Big S, floors 1-2 (story place made of six screens; the page picks the screen he goes to and walks him there)"
+   ]
   },
   "foodcourt": {
    "kind": "story",
-   "screens": ["mall3a", "mall3b"],
+   "screens": [
+    "mall3a",
+    "mall3b"
+   ],
    "desc": "the food court on the top floor of The Big S, under a glass roof (up the escalators from the mall): counters of HummusPrime, Wok This Way, Pizza Pi, Salad Days, Schnitzel Schtick and Kfar Kofi around tables and chairs; he eats or drinks sitting at a table. Restrooms by the escalator (action bathroom). Open 09:00-22:00, Friday until 16:00, closed on Saturday",
-   "actions": ["idle", "talking", "eating", "drinking", "phoning", "reading", "bathroom"],
-   "notes": ["The Big S, floor 3 (story place made of two screens)"]
+   "actions": [
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning",
+    "reading",
+    "bathroom"
+   ],
+   "notes": [
+    "The Big S, floor 3 (story place made of two screens)"
+   ]
   },
   "mall1a": {
    "kind": "pass",
    "of": "mall",
    "links": {
-    "prom3": {"exit": 20, "entry": 20},
-    "mall1b": {"exit": "R", "entry": "R"}
+    "prom3": {
+     "exit": 20,
+     "entry": 20
+    },
+    "mall1b": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["floor 1 west (CAM-30): the glass doors to the promenade (20), right edge -> mall1b"],
-   "map": [0, -1]
+   "notes": [
+    "floor 1 west (CAM-30): the glass doors to the promenade (20), right edge -> mall1b"
+   ],
+   "map": [
+    0,
+    -1
+   ]
   },
   "mall1b": {
    "kind": "pass",
    "of": "mall",
    "links": {
-    "mall1a": {"exit": -14, "entry": -14},
-    "mall1c": {"exit": "R", "entry": "R"},
-    "mall2b": {"exit": 166, "entry": 166}
+    "mall1a": {
+     "exit": -14,
+     "entry": -14
+    },
+    "mall1c": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "mall2b": {
+     "exit": 166,
+     "entry": 166
+    }
    },
-   "notes": ["floor 1 middle (CAM-31): the escalator up (its foot at 166) -> floor 2"],
-   "map": [1, -1]
+   "notes": [
+    "floor 1 middle (CAM-31): the escalator up (its foot at 166) -> floor 2"
+   ],
+   "map": [
+    1,
+    -1
+   ]
   },
   "mall1c": {
    "kind": "pass",
    "of": "mall",
    "links": {
-    "mall1b": {"exit": -14, "entry": -14}
+    "mall1b": {
+     "exit": -14,
+     "entry": -14
+    }
    },
-   "notes": ["floor 1 east (CAM-32)"],
-   "map": [2, -1]
+   "notes": [
+    "floor 1 east (CAM-32)"
+   ],
+   "map": [
+    2,
+    -1
+   ]
   },
   "mall2a": {
    "kind": "pass",
    "of": "mall",
    "links": {
-    "mall2b": {"exit": "R", "entry": "R"}
+    "mall2b": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["floor 2 west (CAM-33)"],
-   "map": [0, -2]
+   "notes": [
+    "floor 2 west (CAM-33)"
+   ],
+   "map": [
+    0,
+    -2
+   ]
   },
   "mall2b": {
    "kind": "pass",
    "of": "mall",
    "links": {
-    "mall2a": {"exit": -14, "entry": -14},
-    "mall2c": {"exit": "R", "entry": "R"},
-    "mall1b": {"exit": 40, "entry": 40},
-    "mall3a": {"exit": 166, "entry": 166}
+    "mall2a": {
+     "exit": -14,
+     "entry": -14
+    },
+    "mall2c": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "mall1b": {
+     "exit": 40,
+     "entry": 40
+    },
+    "mall3a": {
+     "exit": 166,
+     "entry": 166
+    }
    },
-   "notes": ["floor 2 middle (CAM-34): the escalator from floor 1 arrives at 40 (and goes back down there), the escalator up to the food court at 166"],
-   "map": [1, -2]
+   "notes": [
+    "floor 2 middle (CAM-34): the escalator from floor 1 arrives at 40 (and goes back down there), the escalator up to the food court at 166"
+   ],
+   "map": [
+    1,
+    -2
+   ]
   },
   "mall2c": {
    "kind": "pass",
    "of": "mall",
    "links": {
-    "mall2b": {"exit": -14, "entry": -14}
+    "mall2b": {
+     "exit": -14,
+     "entry": -14
+    }
    },
-   "notes": ["floor 2 east (CAM-35)"],
-   "map": [2, -2]
+   "notes": [
+    "floor 2 east (CAM-35)"
+   ],
+   "map": [
+    2,
+    -2
+   ]
   },
   "mall3a": {
    "kind": "pass",
    "of": "foodcourt",
    "links": {
-    "mall2b": {"exit": 40, "entry": 40},
-    "mall3b": {"exit": "R", "entry": "R"}
+    "mall2b": {
+     "exit": 40,
+     "entry": 40
+    },
+    "mall3b": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["floor 3, the food court west (CAM-36): the escalator from floor 2 arrives at 40; right edge -> mall3b"],
-   "map": [1, -3]
+   "notes": [
+    "floor 3, the food court west (CAM-36): the escalator from floor 2 arrives at 40; right edge -> mall3b"
+   ],
+   "map": [
+    1,
+    -3
+   ]
   },
   "mall3b": {
    "kind": "pass",
    "of": "foodcourt",
    "links": {
-    "mall3a": {"exit": -14, "entry": -14},
-    "pplobby": {"exit": "R", "entry": "R"}
+    "mall3a": {
+     "exit": -14,
+     "entry": -14
+    },
+    "pplobby": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["floor 3, the food court east (CAM-37); right edge -> the PixelPlex lobby (its doorway)"],
-   "map": [2, -3]
+   "notes": [
+    "floor 3, the food court east (CAM-37); right edge -> the PixelPlex lobby (its doorway)"
+   ],
+   "map": [
+    2,
+    -3
+   ]
   },
   "pplobby": {
    "kind": "pass",
    "links": {
-    "mall3b": {"exit": -14, "entry": -14},
-    "cinema": {"exit": 170, "entry": 170}
+    "mall3b": {
+     "exit": -14,
+     "entry": -14
+    },
+    "cinema": {
+     "exit": 170,
+     "entry": 170
+    }
    },
-   "notes": ["the PixelPlex lobby (CAM-39, page only): left edge -> the food court east; the SCREEN door (170) -> the auditorium; the snack bar (popcorn, Cooola) where he goes at the intermission"],
-   "map": [3, -3]
+   "notes": [
+    "the PixelPlex lobby (CAM-39, page only): left edge -> the food court east; the SCREEN door (170) -> the auditorium; the snack bar (popcorn, Cooola) where he goes at the intermission"
+   ],
+   "map": [
+    3,
+    -3
+   ]
   },
   "cinema": {
    "kind": "story",
    "desc": "the PixelPlex, the cinema off the food court on the top floor of The Big S (up the escalators): red seats, a red curtain, the big screen. Only on Saturday nights, for the weekly film (planned moments only)",
-   "actions": ["film", "talking", "eating", "drinking", "idle", "walking"],
+   "actions": [
+    "film",
+    "talking",
+    "eating",
+    "drinking",
+    "idle",
+    "walking"
+   ],
    "links": {
-    "pplobby": {"exit": 8, "entry": 8}
+    "pplobby": {
+     "exit": 8,
+     "entry": 8
+    }
    },
-   "map": [4, -3],
-   "notes": ["the PixelPlex auditorium (CAM-38, story place, event only): the door on the left (8) -> the lobby's SCREEN door (170)"]
+   "map": [
+    4,
+    -3
+   ],
+   "notes": [
+    "the PixelPlex auditorium (CAM-38, story place, event only): the door on the left (8) -> the lobby's SCREEN door (170)"
+   ]
   },
   "west3": {
    "kind": "pass",
    "links": {
-    "park": {"exit": -14, "entry": -14},
-    "west2": {"exit": "R", "entry": "R"}
+    "park": {
+     "exit": -14,
+     "entry": -14
+    },
+    "west2": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["three blocks you walk through, on the way between the park and his building"],
-   "map": [5, 0]
+   "notes": [
+    "three blocks you walk through, on the way between the park and his building"
+   ],
+   "map": [
+    5,
+    0
+   ]
   },
   "west2": {
    "kind": "pass",
    "links": {
-    "west3": {"exit": -14, "entry": -14},
-    "west1": {"exit": "R", "entry": "R"}
+    "west3": {
+     "exit": -14,
+     "entry": -14
+    },
+    "west1": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "barber": {
+     "exit": 30,
+     "entry": 30
+    }
    },
-   "map": [6, 0]
+   "map": [
+    6,
+    0
+   ]
+  },
+  "barber": {
+   "kind": "story",
+   "desc": "Nissim's barbershop on Herzl Street west (the door with the turning pole, between the park and his building): one red chair before a big mirror, a shelf of bottles, a waiting bench with old newspapers, a radio. Open 09:00-19:00, Friday until 14:00, closed on Shabbat. Planned visits only: he waits, then sits in the chair (action haircut) while Nissim cuts and talks",
+   "actions": [
+    "idle",
+    "talking",
+    "reading",
+    "phoning",
+    "haircut"
+   ],
+   "links": {
+    "west2": {
+     "exit": 4,
+     "entry": 4
+    }
+   },
+   "notes": [
+    "Nissim's barbershop (CAM-44, story place, planned only): door on the left -> west2"
+   ],
+   "map": [
+    6,
+    -1
+   ]
   },
   "west1": {
    "kind": "pass",
    "links": {
-    "west2": {"exit": -14, "entry": -14},
-    "street": {"exit": "R", "entry": "R"}
+    "west2": {
+     "exit": -14,
+     "entry": -14
+    },
+    "street": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["left edge -> Herzl St. west, on the way to the park"],
-   "map": [7, 0]
+   "notes": [
+    "left edge -> Herzl St. west, on the way to the park"
+   ],
+   "map": [
+    7,
+    0
+   ]
   },
   "shops": {
    "kind": "story",
    "desc": "the SIDEWALK of Herzl Street east, the next block toward the cafe (the camera only sees the sidewalk and the shop windows; he cannot be inside a shop here - shopping for electronics, clothes or home stuff happens at the Everything Else store - bus from the street to the market, then walk in): Herzl Hardware, the Tahini Tower Savings Bank with an ATM, a flower shop with buckets of flowers on the sidewalk, a pedestrian crossing with traffic lights, ficus trees; Cafe Nahat is on the corner at the end",
-   "actions": ["walking", "idle", "talking", "eating", "drinking", "phoning"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning"
+   ],
    "links": {
-    "street": {"exit": -14, "entry": -14},
-    "cafe": {"exit": 186, "entry": 186},
-    "east1": {"exit": "R", "entry": "R"}
+    "street": {
+     "exit": -14,
+     "entry": -14
+    },
+    "cafe": {
+     "exit": 186,
+     "entry": 186
+    },
+    "east1": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["left edge -> street; the café door (186) -> Cafe Nahat; right edge -> Herzl east 1 (past the café)"],
-   "map": [9, 0]
+   "notes": [
+    "left edge -> street; the café door (186) -> Cafe Nahat; right edge -> Herzl east 1 (past the café)"
+   ],
+   "map": [
+    9,
+    0
+   ]
   },
   "cafe": {
    "kind": "story",
    "desc": "Cafe Nahat, a corner cafe (soft pop and soft rock on the radio, quietly); a customer toilet at the back (action bathroom: a quick visit, whoever is with him keeps the table)",
-   "actions": ["idle", "eating", "drinking", "working", "reading", "talking", "phoning", "trivia", "bathroom"],
+   "actions": [
+    "idle",
+    "eating",
+    "drinking",
+    "working",
+    "reading",
+    "talking",
+    "phoning",
+    "trivia",
+    "bathroom"
+   ],
    "links": {
-    "shops": {"exit": 4, "entry": 4}
+    "shops": {
+     "exit": 4,
+     "entry": 4
+    }
    },
-   "notes": ["entrance door -> Herzl St. east", "next: the story may send him from the café straight to the street (he walks back through the shops block)"],
-   "next": ["street"],
-   "map": [9, 1]
+   "notes": [
+    "entrance door -> Herzl St. east",
+    "next: the story may send him from the café straight to the street (he walks back through the shops block)"
+   ],
+   "next": [
+    "street"
+   ],
+   "map": [
+    9,
+    1
+   ]
   },
   "east1": {
    "kind": "pass",
    "links": {
-    "shops": {"exit": -14, "entry": -14},
-    "east2": {"exit": "R", "entry": "R"}
+    "shops": {
+     "exit": -14,
+     "entry": -14
+    },
+    "east2": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["Herzl east 1 (CAM-26, page only): the square with Stanley Cubrick; left edge -> shops, right edge -> east2"],
-   "map": [10, 0]
+   "notes": [
+    "Herzl east 1 (CAM-26, page only): the square with Stanley Cubrick; left edge -> shops, right edge -> east2"
+   ],
+   "map": [
+    10,
+    0
+   ]
   },
   "east2": {
    "kind": "pass",
    "links": {
-    "east1": {"exit": -14, "entry": -14},
-    "east3": {"exit": "R", "entry": "R"},
-    "kiosk": {"exit": 140, "entry": 140}
+    "east1": {
+     "exit": -14,
+     "entry": -14
+    },
+    "east3": {
+     "exit": "R",
+     "entry": "R"
+    },
+    "kiosk": {
+     "exit": 140,
+     "entry": 140
+    }
    },
-   "notes": ["Herzl east 2 (CAM-27, page only): the mural (the Earth, squared) and Shmulik's kiosk (its counter at 140)"],
-   "map": [11, 0]
+   "notes": [
+    "Herzl east 2 (CAM-27, page only): the mural (the Earth, squared) and Shmulik's kiosk (its counter at 140)"
+   ],
+   "map": [
+    11,
+    0
+   ]
   },
   "east3": {
    "kind": "pass",
    "links": {
-    "east2": {"exit": -14, "entry": -14}
+    "east2": {
+     "exit": -14,
+     "entry": -14
+    }
    },
-   "notes": ["Herzl east 3 (CAM-28, page only): the fountain; left edge -> east2 (the street goes on, off camera)"],
-   "map": [12, 0]
+   "notes": [
+    "Herzl east 3 (CAM-28, page only): the fountain; left edge -> east2 (the street goes on, off camera)"
+   ],
+   "map": [
+    12,
+    0
+   ]
   },
   "kiosk": {
    "kind": "story",
    "desc": "Shmulik's kiosk on Herzl Street, two blocks past Cafe Nahat (walk east past the café, the little square with the brick statue Stanley Cubrick, to the mural): a street kiosk open 24 hours, every day; a counter open to the sidewalk, sweets and snacks on shelves, a drinks fridge, sunflower seeds in bins, newspapers, the MAZAL lottery stand, a radio, a white plastic table and chairs on the sidewalk. Shmulik is behind the counter 06:00-18:00 (a quiet night clerk otherwise); he plays backgammon over the counter with regulars",
-   "actions": ["idle", "talking", "eating", "drinking", "phoning", "reading"],
+   "actions": [
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning",
+    "reading"
+   ],
    "links": {
-    "east2": {"exit": -14, "entry": -14}
+    "east2": {
+     "exit": -14,
+     "entry": -14
+    }
    },
-   "next": ["street"],
-   "notes": ["Shmulik's kiosk (CAM-29, story place): he walks in from the left (the sidewalk) and leaves the same way"],
-   "map": [11, 1]
+   "next": [
+    "street"
+   ],
+   "notes": [
+    "Shmulik's kiosk (CAM-29, story place): he walks in from the left (the sidewalk) and leaves the same way"
+   ],
+   "map": [
+    11,
+    1
+   ]
   },
   "gym": {
    "kind": "story",
    "desc": "Herzl Gym, a small neighborhood gym on Herzl Street, two doors from his building: treadmills facing two wall screens, Channel 9 with the sound on and 8bitTV, NESflicks or RGBeat next to it, a mirror wall with dumbbells, a water cooler. Here \"exercising\" means he walks or jogs on the treadmill watching the TV. Toilets in the changing room (action bathroom: a quick visit, he comes back out). Open 06:00-23:00",
-   "actions": ["exercising", "idle", "talking", "drinking", "phoning", "bathroom"],
+   "actions": [
+    "exercising",
+    "idle",
+    "talking",
+    "drinking",
+    "phoning",
+    "bathroom"
+   ],
    "links": {
-    "street": {"exit": 4, "entry": 4}
+    "street": {
+     "exit": 4,
+     "entry": 4
+    }
    },
-   "notes": ["Herzl Gym door (blue building)", "gym door -> street"],
-   "map": [8, 1]
+   "notes": [
+    "Herzl Gym door (blue building)",
+    "gym door -> street"
+   ],
+   "map": [
+    8,
+    1
+   ]
   },
   "bar": {
    "kind": "story",
    "desc": "The Black Candle, a small dark rock bar on Herzl Street next to his building: black brick, red neon, candles on the tables, band posters, a bearded bartender, rock and alternative music on the radio all night. He sits at a candle-lit table (drinking a beer, eating bar snacks). A toilet at the back, under the posters (action bathroom). Opens 17:00, closes 02:00",
-   "actions": ["idle", "drinking", "eating", "talking", "phoning", "improv", "bathroom"],
+   "actions": [
+    "idle",
+    "drinking",
+    "eating",
+    "talking",
+    "phoning",
+    "improv",
+    "bathroom"
+   ],
    "links": {
-    "street": {"exit": 4, "entry": 4}
+    "street": {
+     "exit": 4,
+     "entry": 4
+    }
    },
-   "notes": ["The Black Candle door (next to the bench)", "bar door -> street"],
-   "map": [8, 2]
+   "notes": [
+    "The Black Candle door (next to the bench)",
+    "bar door -> street"
+   ],
+   "map": [
+    8,
+    2
+   ]
   },
   "market": {
    "kind": "story",
    "desc": "Shuk Shalom, an open-air food market a short bus ride away (bus or taxi from the stop on Herzl Street; it has its own bus stop): stalls of tomatoes, cucumbers, oranges, bananas, spices, fresh pita, olives and fresh juice, vendors calling out prices, crowds. Food only. He can eat a snack or drink a fresh juice there. A green public toilet cabin at the end of the stalls (action bathroom). Open 07:00-19:00 (Friday until 14:00, closed on Shabbat). Its vendors also deliver through ateBite",
-   "actions": ["walking", "idle", "talking", "eating", "drinking", "phoning", "bathroom"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning",
+    "bathroom"
+   ],
    "links": {
-    "street": {"exit": 128, "entry": 128, "ride": true},
-    "store": {"exit": 4, "entry": 4}
+    "street": {
+     "exit": 128,
+     "entry": 128,
+     "ride": true
+    },
+    "store": {
+     "exit": 4,
+     "entry": 4
+    }
    },
-   "notes": ["bus stop: the bus (or a taxi) to Shuk Shalom", "the market's own bus stop; the store door on the left"],
-   "map": [14, 0]
+   "notes": [
+    "bus stop: the bus (or a taxi) to Shuk Shalom",
+    "the market's own bus stop; the store door on the left"
+   ],
+   "map": [
+    14,
+    0
+   ]
   },
   "store": {
    "kind": "story",
    "desc": "Everything Else, the big store next to Shuk Shalom (walk in from the market): everything except food - a wall of TVs and electronics, phones, clothes, kitchenware, lamps, cleaning stuff; a cashier at the checkout. He browses (\"idle\") or talks to a salesperson. Open 09:00-21:00 (Friday until 14:00, closed on Shabbat)",
-   "actions": ["idle", "talking", "phoning"],
+   "actions": [
+    "idle",
+    "talking",
+    "phoning"
+   ],
    "links": {
-    "market": {"exit": 4, "entry": 4}
+    "market": {
+     "exit": 4,
+     "entry": 4
+    }
    },
-   "notes": ["store door -> market"],
-   "map": [14, 1]
+   "notes": [
+    "store door -> market"
+   ],
+   "map": [
+    14,
+    1
+   ]
   },
   "campus": {
    "kind": "story",
    "desc": "Tel Herzl University, a bus ride away from Herzl Street (bus or taxi; it has its own stop): the courtyard, a vending machine, students. Ishai only goes there for his history lectures (planned)",
-   "actions": ["walking", "idle", "talking", "eating", "drinking", "phoning"],
+   "actions": [
+    "walking",
+    "idle",
+    "talking",
+    "eating",
+    "drinking",
+    "phoning"
+   ],
    "links": {
-    "street": {"exit": 128, "entry": 128, "ride": true},
-    "classroom": {"exit": 60, "entry": 60}
+    "street": {
+     "exit": 128,
+     "entry": 128,
+     "ride": true
+    },
+    "classroom": {
+     "exit": 60,
+     "entry": 60
+    }
    },
-   "notes": ["the same stop: the bus (or a taxi) to the university", "the university's own bus stop; the lecture building's doors"],
-   "map": [15, 0]
+   "notes": [
+    "the same stop: the bus (or a taxi) to the university",
+    "the university's own bus stop; the lecture building's doors"
+   ],
+   "map": [
+    15,
+    0
+   ]
   },
   "classroom": {
    "kind": "story",
    "desc": "a lecture room at the university, only used during a lecture",
-   "actions": ["idle", "talking", "phoning", "lecture"],
+   "actions": [
+    "idle",
+    "talking",
+    "phoning",
+    "lecture"
+   ],
    "links": {
-    "campus": {"exit": "R", "entry": "R"}
+    "campus": {
+     "exit": "R",
+     "entry": "R"
+    }
    },
-   "notes": ["the lecture room's door, on the right"],
-   "map": [15, 1]
+   "notes": [
+    "the lecture room's door, on the right"
+   ],
+   "map": [
+    15,
+    1
+   ]
   },
   "bus": {
    "kind": "vehicle",
    "desc": "inside the city bus, line 88 (camera on board): he sits by the window with the city going past, a few other passengers around him",
-   "actions": ["idle", "talking", "phoning", "reading"],
+   "actions": [
+    "idle",
+    "talking",
+    "phoning",
+    "reading"
+   ],
    "links": {
-    "street": {"ride": true},
-    "market": {"ride": true},
-    "campus": {"ride": true},
-    "offscreen": {"ride": true},
-    "promenade": {"ride": true}
+    "street": {
+     "ride": true
+    },
+    "market": {
+     "ride": true
+    },
+    "campus": {
+     "ride": true
+    },
+    "offscreen": {
+     "ride": true
+    },
+    "promenade": {
+     "ride": true
+    }
    },
-   "notes": ["on board: he gets off at a stop"]
+   "notes": [
+    "on board: he gets off at a stop"
+   ]
   },
   "taxi": {
    "kind": "vehicle",
    "desc": "the back seat of a taxi (camera on board): the driver in front, the meter running, the city going past the window",
-   "actions": ["idle", "talking", "phoning", "reading"],
+   "actions": [
+    "idle",
+    "talking",
+    "phoning",
+    "reading"
+   ],
    "links": {
-    "street": {"ride": true},
-    "market": {"ride": true},
-    "campus": {"ride": true},
-    "offscreen": {"ride": true},
-    "promenade": {"ride": true}
+    "street": {
+     "ride": true
+    },
+    "market": {
+     "ride": true
+    },
+    "campus": {
+     "ride": true
+    },
+    "offscreen": {
+     "ride": true
+    },
+    "promenade": {
+     "ride": true
+    }
    }
   },
   "offscreen": {
    "kind": "story",
    "rideOnly": true,
    "desc": "anywhere without a camera (the supermarket, a client's office, a friend's home); he gets there by bus or taxi from the bus stop on Herzl Street and comes back the same way",
-   "actions": ["away"],
+   "actions": [
+    "away"
+   ],
    "links": {
-    "street": {"ride": true},
-    "market": {"ride": true},
-    "campus": {"ride": true},
-    "bus": {"ride": true},
-    "taxi": {"ride": true},
-    "promenade": {"ride": true}
+    "street": {
+     "ride": true
+    },
+    "market": {
+     "ride": true
+    },
+    "campus": {
+     "ride": true
+    },
+    "bus": {
+     "ride": true
+    },
+    "taxi": {
+     "ride": true
+    },
+    "promenade": {
+     "ride": true
+    }
    },
-   "notes": ["bus stop: bus or taxi"]
+   "notes": [
+    "bus stop: bus or taxi"
+   ]
   }
  }
 }

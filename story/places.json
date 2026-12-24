@@ -4,6 +4,7 @@
   "gapMin": 60,
   "homeMin": 20,
   "places": {
+    "barber": { "event": true, "open": { "week": [9, 19], "fri": [9, 14] }, "stay": [5, 60] },
     "street": {
       "rate": { "week": [[8, 12, 10], [12, 18, 10], [18, 21, 8]], "fri": [[8, 14, 16]], "sat": [[10, 19, 6]] },
       "weather": { "rain": 0.4, "hot": 0.7, "cold": 0.8 },

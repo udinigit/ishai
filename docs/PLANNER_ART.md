@@ -26,4 +26,10 @@ It builds it itself, in the same run, before the plan that uses it is published.
 - Nobody dies. Never touch secrets, bindings, sign-in or anything paid.
 
 ## Ready to use
-- v297: "change" on a moment: buy, move, toss, wear, look (see CLAUDE.md, "Belongings and looks").
+- "change" on a planned moment (CLAUDE.md, "Belongings and looks"). The code refuses anything that skips the real steps:
+  - buy: `{"kind":"buy","item":"teddy","color":"brown"}` in `store` or `mall`, with someone serving (`with` "local-clerk") and at least 2 lines; or at home on a moment with `delivery: true`.
+  - new clothes: `{"kind":"wear","top":"hoodie","shirt":"orange"}` (or "hat") in `store` / `mall`, same rule. He carries the bag home and wears them after he has slept.
+  - haircut or dye: `{"kind":"wear","hair":"curly"}` / `"hairColor"` ONLY on a moment in `barber` with action `haircut`, `with` "nissim". It shows while he sits in the chair.
+  - move / toss: at home.
+  - others: `{"kind":"look","who":"noa","hairColor":"pink"}`; it appears only after enough real time off screen (3 daytime hours; longer hair takes months).
+- A new place: top-level `"build": [{"id":"b-<date>","type":"karaoke bar","near":"<place or district>","why":"..."}]` in plan.json. It goes up with scaffolding and opens 14 days later: nobody goes in before, and it may be talked about as opening on that date.

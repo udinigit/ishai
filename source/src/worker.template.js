@@ -192,6 +192,12 @@ const SEED_CAST = [
     hangouts: ["kiosk"],
     look: { hair: "buzz", hairColor: "gray", skin: "tan", shirt: "navy", pants: "brown", top: "polo", extras: ["mustache", "glasses", "apron"] },
     memory: "Ishai is new at the kiosk.", relationship: 0 },
+  { id: "nissim", name: "Nissim", role: "the barber on Herzl Street west (09:00-19:00, Friday until 14:00)",
+    personality: "cheerful, nosy, thirty years with scissors; has an opinion on every head and every football match",
+    speech: "quick patter, calls customers 'my prince', answers his own questions",
+    hangouts: ["barber"],
+    look: { hair: "side", hairColor: "black", skin: "tan", shirt: "white", pants: "black", top: "shirt", extras: ["mustache", "apron"] },
+    memory: "Has seen Ishai walk past the window for years.", relationship: 0 },
   { id: "dana", name: "Dana", role: "barista at Cafe Nahat",
     personality: "quiet, dry humor, remembers every order, doodles on cups",
     speech: "few words, deadpan",
@@ -267,7 +273,7 @@ const LOOK = {
   extras: ["glasses","sunglasses","beard","stubble","mustache","freckles","earring","headphones","necklace","tie","scarf","apron","watch","bag","backpack"]
 };   // must match LOOK_OPTS in the page
 
-const allowed = (loc, unlocked) => LOCATIONS[loc].filter(a => a !== "improv" && a !== "lecture" && a !== "gallery" && a !== "concert" && a !== "poker" && a !== "film" && a !== "trivia" && (!NEEDS[a] || unlocked.includes(NEEDS[a])));   // "improv" and "lecture" are only for planned classes
+const allowed = (loc, unlocked) => LOCATIONS[loc].filter(a => a !== "improv" && a !== "haircut" && a !== "lecture" && a !== "gallery" && a !== "concert" && a !== "poker" && a !== "film" && a !== "trivia" && (!NEEDS[a] || unlocked.includes(NEEDS[a])));   // "improv" and "lecture" are only for planned classes
 
 const HTML = __HTML__;
 const DIRECTOR_HTML = __DIRECTOR_HTML__;
@@ -885,6 +891,10 @@ async function tick(env, force) {
   await hostsLangLoad(env, s);   // v275: the director's language switch, from its own key
   await approveLoad(env, s);     // v280: who approves what grows
   await worldLoad(env, s);       // v282: the grown places (D1 world_gen) merged into the map
+  for (const b of (PLAN.build || [])) if (b && b.id && b.type && !(s.builtPlan || []).includes(b.id)) {   // v300: the planner orders a new place; it goes through works first
+    s.builtPlan = [...(s.builtPlan || []), b.id].slice(-40);
+    try { await growNeed(env, s, { kind: "place", type: String(b.type).slice(0, 40), near: b.near || null, why: String(b.why || "").slice(0, 160) }, "street", Date.now(), Date.now()); } catch (e) { s.growErr = String(e && e.message || e).slice(0, 200); }
+  }
   await townLoad(env, s);        // v284: the town registry (D1 town)
   const now = Date.now();
   const storyMs = now + DELAY_MIN * 60000;
@@ -1823,10 +1833,9 @@ function validate(raw, s, last, allowNew, goal, allowNoHosts, planned = false) {
     ev.commentary = [...cm.filter(c => c.pre).slice(0, 2), ...cm.filter(c => !c.pre).slice(0, hostsSports(s) ? HOSTS_MAX : 2)]; }   // sports style (v260): up to 3, with "after" and "hype"   // "pre": the hosts' setup before a scene's first line
   if (o.feel && typeof o.feel === "object") { const fw = str(o.feel.who, 30).toLowerCase(), fm = str(o.feel.mood, 14).toLowerCase();   // a mood the story sets mid-scene (body language at once)
     if ((fw === "ishai" || fw === ev.with) && CAST_MOODS.includes(fm) && !LOCALS[fw]) ev.feel = { who: fw, mood: fm, why: str(o.feel.why, 100) }; }
-  if (planned && o.change) { const c = stuffClean(o.change, ev, s); if (c) ev.change = c; }   // v297: bought, moved, thrown out, a new look
+  if (planned && o.change) { const c = stuffClean(o.change, ev, s, o); if (c) ev.change = c; }   // v297: bought, moved, thrown out, a new look
   if (o.need && typeof o.need === "object" && !planned) { const nk = str(o.need.kind, 10).toLowerCase();   // v286: the story asks for a new person or place (growNeed() makes it)
-    if (nk === "person" && str(o.need.role, 60).length >= 3) ev.need = { kind: "person", role: str(o.need.role, 60), at: str(o.need.at, 30) || null, why: str(o.need.why, 160) };
-    else if (nk === "place" && str(o.need.type, 40).length >= 3) ev.need = { kind: "place", type: str(o.need.type, 40), near: str(o.need.near, 40) || null, why: str(o.need.why, 160) }; }
+    if (nk === "person" && str(o.need.role, 60).length >= 3) ev.need = { kind: "person", role: str(o.need.role, 60), at: str(o.need.at, 30) || null, why: str(o.need.why, 160) }; }
   if (o.scene && typeof o.scene === "object" && ev.with) ev.scene = {
     type: str(o.scene.type, 20) || "small talk", why: str(o.scene.why, 200), ishaiWants: str(o.scene.ishaiWants, 150), theyWant: str(o.scene.theyWant, 150),
     beats: str(o.scene.beats, 300), ending: str(o.scene.ending, 150), target: clamp(Math.round(Number(o.scene.lines) || 28), 12, 120) };
@@ -1862,7 +1871,7 @@ function validate(raw, s, last, allowNew, goal, allowNoHosts, planned = false) {
   { const ms = Date.now() + DELAY_MIN * 60000, inside = ev.location === last.location || (ev.location === "campus" && last.location === "classroom");
     if (LOCATIONS[ev.location] && !inside && !planned && PR[ev.location] && !placeOpen(ev.location, ms)) return { ev, problem: closedWhy(ev.location) }; }
   if (!LOCATIONS[ev.location]) return { ev, problem: `"${ev.location}" is not a known location` };
-  if ((ev.action === "improv" || ev.action === "lecture" || ev.action === "film" || ev.action === "trivia") && !planned) ev.action = "talking";     // the class layouts come from the plan only
+  if ((ev.action === "improv" || ev.action === "lecture" || ev.action === "film" || ev.action === "trivia" || ev.action === "haircut") && !planned) ev.action = "talking";     // the class layouts come from the plan only
   if (!LOCATIONS[ev.location].includes(ev.action)) {
     const A = { waiting: "idle", sitting: "idle", standing: "idle", relaxing: "idle", resting: "idle", thinking: "idle", cleaning: "idle", tidying: "idle", washing: "idle", shopping: "idle", browsing: "idle", looking: "idle", lounging: "idle", stretching: "idle",
       typing: "working", coding: "working", designing: "working", emailing: "working", texting: "phoning", calling: "phoning", chatting: "talking", speaking: "talking", greeting: "talking",
@@ -2011,12 +2020,12 @@ function cleanCard(c, s, loc) {
 }
 
 // last resort: keep the text but force legal values
-const EVENT_ONLY = ["arena", "apt2", "classroom", "cinema"];   // only planned moments go in (the hall, Boaz's flat, the lecture room, the PixelPlex)
+const EVENT_ONLY = ["arena", "apt2", "classroom", "cinema", "barber"];   // only planned moments go in (the hall, Boaz's flat, the lecture room, the PixelPlex)
 function repair(ev, s, last, planned = false) {
   let loc = LOCATIONS[ev.location] ? ev.location : last.location;
   if (!planned && EVENT_ONLY.includes(loc) && loc !== last.location) loc = last.location;
   if (loc !== last.location && !NEXT[last.location].includes(loc) && !nextPath(last.location, loc)) loc = last.location;
-  const legal = ev.action === "improv" && loc === "bar" ? ["improv"] : ev.action === "lecture" && loc === "classroom" ? ["lecture"] : ev.action === "gallery" && loc === "arena" ? ["gallery"] : ev.action === "concert" && loc === "arena" ? ["concert"] : ev.action === "poker" && loc === "apt2" ? ["poker"] : ev.action === "film" && loc === "cinema" ? ["film"] : ev.action === "trivia" && loc === "cafe" ? ["trivia"] : allowed(loc, s.unlocked);
+  const legal = ev.action === "improv" && loc === "bar" ? ["improv"] : ev.action === "haircut" && loc === "barber" ? ["haircut"] : ev.action === "lecture" && loc === "classroom" ? ["lecture"] : ev.action === "gallery" && loc === "arena" ? ["gallery"] : ev.action === "concert" && loc === "arena" ? ["concert"] : ev.action === "poker" && loc === "apt2" ? ["poker"] : ev.action === "film" && loc === "cinema" ? ["film"] : ev.action === "trivia" && loc === "cafe" ? ["trivia"] : allowed(loc, s.unlocked);
   const act = legal.includes(ev.action) ? ev.action : (legal.includes("idle") ? "idle" : legal[0]);
   const ok = ev.with && (s.cast[ev.with] || ev.newCard?.id === ev.with || (LOCALS[ev.with] && LOCALS[ev.with].at.includes(loc)) || (TOWNP[ev.with] && TOWNP[ev.with].post.place === loc)) && act !== "sleeping";
   return { ...ev, location: loc, action: act, with: ok ? ev.with : null,
@@ -2261,7 +2270,7 @@ function travelEvent(s, last, hop, dest) {
   const wet = !!(s.world && s.world.weather && s.world.weather.rain), dog = s.unlocked.includes("dog") && !noDogAt(dest), umb = wet ? " under his umbrella" : "";
   const T = { "apartment>corridor": `Ishai grabs his keys${dog ? ", clips on Falafel's leash" : ""} and heads out the door.`, "corridor>street": `He goes down the stairs and out onto Herzl Street${umb}.`,
     "street>shops": `He walks east along Herzl Street${umb}, past the hardware shop and the bank.`, "shops>cafe": `He crosses at the lights${umb} and goes into Cafe Nahat.`,
-    "shops>street": `He walks back west along Herzl Street${umb} toward his building.`, "shops>kiosk": `He walks on east past Cafe Nahat${umb}, past the brick statue on the little square, to Shmulik's kiosk.`, "kiosk>shops": `He walks back west along Herzl Street${umb}, past the statue, toward the café.`, "kiosk>street": `He walks back west along Herzl Street${umb} toward his building.`, "street>park": `He walks west along Herzl Street${umb}, past PicSell and the bakery, toward the park.`, "street>corridor": "He heads back into his building and up the stairs.",
+    "shops>street": `He walks back west along Herzl Street${umb} toward his building.`, "street>barber": "He walks west along Herzl Street to the turning pole and pushes open the barber's door.", "barber>street": "He steps out of the barber's, a hand on the back of his neck, and heads back east.", "west2>barber": "He pushes open the barber's door; the bell jingles.", "barber>west2": "He steps out of the barber's, a hand on the back of his neck.", "shops>kiosk": `He walks on east past Cafe Nahat${umb}, past the brick statue on the little square, to Shmulik's kiosk.`, "kiosk>shops": `He walks back west along Herzl Street${umb}, past the statue, toward the café.`, "kiosk>street": `He walks back west along Herzl Street${umb} toward his building.`, "street>park": `He walks west along Herzl Street${umb}, past PicSell and the bakery, toward the park.`, "street>corridor": "He heads back into his building and up the stairs.",
     "corridor>apartment": "He unlocks apartment 4 and goes in.", "corridor>apt2": "He goes down one flight and knocks on apartment 2.", "apt2>corridor": "He climbs the stairs back up to his floor.", "street>apt2": "He goes into his building and knocks on apartment 2 on the first floor.", "apt2>street": "He leaves apartment 2 and goes down the stairs to the street.", "park>plaza": `He walks across the park${umb}, past the pond, to the old Pump House on the far side.`, "plaza>park": `He walks back into the park${umb}.`, "plaza>arena": "He goes in through the Pump House's double doors.", "arena>plaza": "He walks out of the hall onto the plaza.", "park>street": `He walks back along Herzl Street${umb}, past the barber and PicSell, toward his building.`, "cafe>shops": `He steps out of the café onto Herzl Street${umb}, by the flower shop.`,
     "street>gym": `He pushes open the glass door of Herzl Gym${dog ? ", Falafel trotting behind" : ""}.`, "gym>street": `He leaves the gym, towel round his neck, and steps out onto Herzl Street${umb}.`,
     "street>bar": "He pushes open the heavy door of The Black Candle; red light and a guitar riff spill out.", "bar>street": `He steps out of The Black Candle onto Herzl Street${umb}.`,
@@ -2898,6 +2907,7 @@ const hoursOn = (loc, wd) => { const r = PR[loc]; return !r || r.event ? null : 
 // is this place open at that time? Hours past midnight (26 = 02:00) belong to the night before. Rides and offscreen are not places to go.
 function placeOpen(loc, ms) {
   if (!LOCATIONS[loc] || ["bus", "taxi", "offscreen"].includes(loc)) return false;
+  if (GROWN.recs.some(g => g.id === loc && g.opens > ms)) return false;   // still being fitted out
   const r = PR[loc]; if (!r) return true; if (r.event) return false;
   const h = storyClock(ms).hour, today = hoursOn(loc, weekday(ms)), yest = hoursOn(loc, weekday(ms - 86400000));
   return !!(today && h >= today[0] && h < today[1]) || !!(yest && yest[1] > 24 && h + 24 < yest[1]);
@@ -5268,7 +5278,8 @@ function cleanScript(a, cap = 8) {
     .map(m => ({ location: m.location, action: m.action, with: m.with || null, text: String(m.text).slice(0, 260),
       lines: Array.isArray(m.lines) ? m.lines.slice(0, 24) : [], commentary: Array.isArray(m.commentary) ? m.commentary.slice(0, 2) : [],
       delivery: m.delivery === true || undefined, message: m.message && typeof m.message === "object" ? m.message : undefined,
-      update: m.update && typeof m.update === "object" ? m.update : undefined, art: m.art && typeof m.art === "object" ? m.art : undefined }));   // what the scene changed in that person's memory and mood
+      update: m.update && typeof m.update === "object" ? m.update : undefined, art: m.art && typeof m.art === "object" ? m.art : undefined,
+      change: m.change && typeof m.change === "object" ? m.change : undefined }));   // what the scene changed in that person's memory and mood
   return sc.length ? sc : null;
 }
 function activeGoal(s, now) {
@@ -7311,6 +7322,7 @@ function growClean(r) {
   if (kind === "pass" && spec.ground === "indoor") throw new Error("spec: a walked-through block can't be indoors");
   const out = { id, name: String(r.name || id).toUpperCase().slice(0, 40), cam: /^CAM-\d{2,3}$/.test(r.cam || "") ? r.cam : "CAM-" + (40 + (strHashW(id) % 60)), place, attach, spec };
   if (r.district && /^[a-z][a-z0-9]{0,19}$/.test(r.district)) out.district = r.district;
+  if (Number.isFinite(r.opens)) out.opens = r.opens;
   if (kind === "story" && r.rules && typeof r.rules === "object") out.rules = JSON.parse(JSON.stringify(r.rules));
   return out;
 }
@@ -7339,7 +7351,7 @@ function growHealth() { return { v: GROWN.v, places: GROWN.ids, errs: GROWN.errs
 // what the page and /map need: the grown records, the doors into them, and the tables the page keeps (WALK, actions, screens)
 function growPublic() {
   const w = GROWN.w;
-  return { v: GROWN.v, places: Object.fromEntries(GROWN.recs.map(r => [r.id, { name: r.name, cam: r.cam, district: r.district || null, place: r.place, attach: r.attach, spec: r.spec }])),
+  return { v: GROWN.v, places: Object.fromEntries(GROWN.recs.map(r => [r.id, { name: r.name, cam: r.cam, district: r.district || null, opens: r.opens || null, place: r.place, attach: r.attach, spec: r.spec }])),
     WALK: w ? w.WALK : null, actions: w ? Object.fromEntries(GROWN.ids.map(id => [id, w.pageActions[id]])) : {}, screens: w ? w.SCREENS : null };
 }
 
@@ -7390,7 +7402,7 @@ function townJob(place) {
   return { job: j[0], kind: key, hours: j[1], uniform: j[2] };
 }
 const TOWN_PLACE_NAME = { cafe: "Cafe Nahat", bar: "The Black Candle", market: "Shuk Shalom", store: "Everything Else", park: "the park", promenade: "the promenade", plaza: "the Pump House plaza",
-  street: "Herzl Street", kiosk: "Shmulik's kiosk", gym: "the gym", mall: "The Big S", foodcourt: "the food court at The Big S", campus: "the university", shops: "the shops on Herzl Street", corridor: "the building" };
+  street: "Herzl Street", kiosk: "Shmulik's kiosk", barber: "Nissim's barbershop", gym: "the gym", mall: "The Big S", foodcourt: "the food court at The Big S", campus: "the university", shops: "the shops on Herzl Street", corridor: "the building" };
 function townPlaceName(place) { const g = GROWN.recs.find(r => r.id === place); return g ? g.name.replace(/\b([A-Z])([A-Z']+)/g, (m, a, b) => a + b.toLowerCase()) : TOWN_PLACE_NAME[place] || (PLACES[place] || place).split(/[,.;(]/)[0].slice(0, 40); }
 // one person from a seed: the same seed and place always make the same person
 function townMakeP(place, seed) {
@@ -7623,7 +7635,7 @@ async function growPlan(env, s, need, loc, now) {
   const spec = indoor ? GROWKIT.spec({ room: K.room, name: nm.sign }, seed + 2) : GROWKIT.spec({ kind }, seed + 2);
   delete spec.doorX;
   const place = { id, name: nm.name, district: d, place: { kind: "story", desc: nm.desc, actions: growActions(spec), links: { [host.at]: host.back }, map: freeSquare(P, host.sq, host.dir) },
-    attach: { [host.at]: host.link }, spec, rules: growRules(kind) };
+    attach: { [host.at]: host.link }, spec, rules: growRules(kind), opens: now + GROW_BUILD_D * 86400000 };
   recs.push(place);
   // check the whole bundle against the map before anything is saved
   let clean; try { clean = recs.map(growClean); const pc = patch ? growClean(patch) : null;
@@ -7657,7 +7669,7 @@ async function growDecide(env, s, id, verdict, by, now) {
   if (patch) await env.DB.prepare("UPDATE world_gen SET rec = ?2, changed = ?3 WHERE id = ?1").bind(patch.id, JSON.stringify(growClean(patch)), now).run();
   for (const r of [...blocks, main]) await env.DB.prepare("UPDATE world_gen SET state = 'live', changed = ?2 WHERE id = ?1").bind(r.id, now).run();
   await worldLoad(env, s, true); growLogSet(s, id, "approved by " + by);
-  s.growSay = { until: now + 40 * 60000, text: `NEW PLACE: "${id}" ${main.rec.name} now exists. ${main.rec.place.desc}` };
+  s.growSay = { until: now + 40 * 60000, text: `WORKS STARTED: ${main.rec.name} is being fitted out and is NOT open yet (nobody can go in). ${main.rec.place.desc}` };
   return { ok: true, state: "live" };
 }
 async function growWaiting(env) {
@@ -7709,7 +7721,7 @@ function growNote(s, now) {
   const G = s.grow && s.grow.day === growDay(now) ? s.grow : { people: 0, places: 0 };
   const say = s.growSay && s.growSay.until > now && s.growSay.text ? `\n- ${s.growSay.text}` : "";
   const P0 = s.growPause || {}; let p = GROW_MAX.people - G.people, q = GROW_MAX.places - G.places; if (P0.people || capacityFull(s, "people", now)) p = 0; if (P0.places || capacityFull(s, "places", now)) q = 0;
-  return say + (s.growOff ? "" : `\n- "need" (optional, rare): when the story REALLY needs someone or somewhere that doesn't exist yet (never Ishai's home, never someone or somewhere already listed), ask for it on this moment and it exists from the next one. ${p > 0 ? `A person who works at a place: {"kind":"person","role":"a new waiter","at":"<a place id>","why":"..."} (${p} more today). ` : ""}${q > 0 ? `A new place in the city: {"kind":"place","type":"karaoke bar","near":"<a place id or a part of town>","why":"..."} (${q} more today). ` : ""}${p <= 0 && q <= 0 ? "Nothing more today: \"need\" must be null." : "Otherwise null."}`);
+  return say + (s.growOff ? "" : `\n- "need" (optional, rare): when the story REALLY needs someone or somewhere that doesn't exist yet (never Ishai's home, never someone or somewhere already listed), ask for it on this moment and it exists from the next one. ${p > 0 ? `A person who works at a place: {"kind":"person","role":"a new waiter","at":"<a place id>","why":"..."} (${p} more today). ` : ""}${p <= 0 && q <= 0 ? "Nothing more today: \"need\" must be null." : "Otherwise null."}`);
 }
 async function growSweep(env, s, now) {   // waiting places and people expire after GROW_PENDING_D days
   if (!env.DB || (s.growSweep && now - s.growSweep < 6 * 3600000)) return; s.growSweep = now;
@@ -7811,7 +7823,8 @@ async function growWaitN(env) {
 const THINGS = { plant: "floor", lamp: "floor", guitar: "floor", beanbag: "floor", fishbowl: "floor", fan: "floor", teddy: "floor", recordplayer: "floor", skateboard: "floor",
   poster: "wall", photo: "wall", mirror: "wall", cuckoo: "wall", dartboard: "wall", cactus: "sill", globe: "sill", trophy: "sill", discoball: "ceiling" };
 const SPOTS = { floor: ["front-left", "front-right", "back-wall", "front-mid"], wall: ["wall-left", "wall-door", "wall-bed"], sill: ["sill"], ceiling: ["ceiling"] };
-const SHOPS_AT = ["store", "market", "mall", "shops", "foodcourt"];
+const SHOPS_AT = ["store", "mall"];   // inside a shop, with someone at the counter (never the sidewalk)
+const GROW_BUILD_D = 14;   // a new place is under works this many days before it opens
 const HAIR_M = ["short", "side", "buzz", "spiky", "curly"], HAIR_F = ["long", "bob", "bun", "ponytail", "braids", "curly", "short"], DYES = ["black", "brown", "auburn", "blonde", "red", "pink", "blue", "purple", "green"];
 const DAY_MS = 86400000;
 function stuffOf(s) { const k = s.stuff || (s.stuff = {}); k.things = k.things || []; k.me = k.me || []; k.pending = k.pending || []; k.news = k.news || []; k.last = k.last || {}; k.n = k.n || 0; return k; }
@@ -7819,16 +7832,17 @@ const atHome = t => !t.gone && t.home != null;
 const freeSpot = (k, type) => SPOTS[type].find(p => !k.things.some(t => !t.gone && t.spot === p));
 const pickOf = l => l[Math.floor(Math.random() * l.length)];
 // the writer's "change", checked against where he is and what he has
-function stuffClean(c, ev, s) {
+function stuffClean(c, ev, s, o0) {
   if (!c || typeof c !== "object") return null;
-  const str = v => String(v ?? "").toLowerCase().trim().slice(0, 30), k = stuffOf(s), kind = str(c.kind), shop = SHOPS_AT.includes(ev.location), home = ev.location === "apartment";
+  const action = String((o0 && o0.action) || ev.action || "").toLowerCase(), served = !!ev.with && (ev.lines || []).length >= 2;
+  const str = v => String(v ?? "").toLowerCase().trim().slice(0, 30), k = stuffOf(s), kind = str(c.kind), shop = SHOPS_AT.includes(ev.location) && served, chair = ev.location === "barber" && action === "haircut", home = ev.location === "apartment";
   const colour = LOOK.cloth.includes(str(c.color)) ? str(c.color) : null, item = str(c.item);
   if (kind === "buy") return THINGS[item] && (shop || (home && ev.delivery)) && freeSpot(k, THINGS[item]) && !k.things.some(t => !t.gone && t.kind === item) ? { kind, item, color: colour || pickOf(LOOK.cloth) } : null;
   if (kind === "move" || kind === "toss") return home && k.things.some(t => atHome(t) && t.kind === item) ? { kind, item } : null;
-  if (kind === "wear" && (shop || home)) {
+  if (kind === "wear" && (shop || chair)) {
     const o = { kind };
-    if (LOOK.hair.includes(str(c.hair)) && str(c.hair) !== "cap") o.hair = str(c.hair);
-    if (DYES.includes(str(c.hairColor))) o.hairColor = str(c.hairColor);
+    if (chair && LOOK.hair.includes(str(c.hair)) && str(c.hair) !== "cap") o.hair = str(c.hair);
+    if (chair && DYES.includes(str(c.hairColor))) o.hairColor = str(c.hairColor);
     if (shop && LOOK.top.includes(str(c.top)) && !["dress", "tank"].includes(str(c.top))) o.top = str(c.top);
     if (shop && LOOK.cloth.includes(str(c.shirt))) o.shirt = str(c.shirt);
     if (shop && LOOK.hat.includes(str(c.hat)) && str(c.hat) !== "none") { o.hat = str(c.hat); o.hatColor = colour || "navy"; }
@@ -7865,13 +7879,14 @@ function stuffApply(s, c, e, storyMs) {
     t.from = t.spot; t.spot = pickOf(to); t.moved = e.id; return "Ishai moves the " + t.kind + ".";
   }
   if (c.kind === "wear") {
-    const o = { day: storyMs, id: e.id, loc: e.location, eff: null };
+    const o = { day: storyMs, id: e.id, loc: e.location, eff: null, home: null };
     const hairNew = storyMs - (k.last.hair || 0) > 4 * DAY_MS, clothNew = storyMs - (k.last.cloth || 0) > 20 * 3600000;
     if (hairNew) for (const f of ["hair", "hairColor"]) if (c[f]) o[f] = c[f];
     if (clothNew) for (const f of ["top", "shirt", "hat", "hatColor"]) if (c[f]) o[f] = c[f];
     if (!o.hair && !o.hairColor && !o.top && !o.shirt && !o.hat) return null;
     if (o.hair || o.hairColor) k.last.hair = storyMs;
     if (o.top || o.shirt || o.hat) k.last.cloth = storyMs;
+    if (e.location === "barber") { o.eff = e.id; o.chair = true; }   // cut in front of us, in the chair
     k.me.push(o); return "Ishai gets " + lookWords(o) + ".";
   }
   if (c.kind === "look") { if (!k.pending.some(p => p.who === c.who)) k.pending.push(c); }
@@ -7886,10 +7901,24 @@ function stuffSeen(s, id) {
 function stuffRestyle(s, c, storyMs) {
   const k = stuffOf(s), p = s.cast[c.who]; if (!restylable(p)) return;
   if (!p.look0) p.look0 = p.look;
+  if (c.hair && c.hair !== p.look.hair) p.hairAt = storyMs;
   const look = { ...p.look }; for (const f of ["hair", "hairColor", "top", "shirt", "hat", "hatColor"]) if (c[f]) look[f] = c[f];
   p.look = look; p.restyled = true;
   k.news.push({ who: c.who, what: lookWords(c), t: storyMs, seen: false }); if (k.news.length > 8) k.news.shift();
   k.last.other = storyMs;
+}
+// Time matters: a change off screen needs as long as it would take. Three daytime hours (shops open) since we last saw them,
+// and hair only gets longer at about a length a month and a half.
+const HAIR_LEN = { bald: 0, buzz: 1, mohawk: 2, short: 2, side: 2, spiky: 2, curly: 3, bob: 3, bun: 4, afro: 4, long: 4, ponytail: 4, pigtails: 4, braids: 4, dreads: 5 };
+function changeTime(s, c, storyMs) {
+  const k = stuffOf(s), p = s.cast[c.who]; if (!p) return false;
+  if (!k.since) k.since = storyMs;
+  let seen = p.lastSeen || 0;
+  for (const e of s.events) if (e.with === c.who || (e.lines || []).some(l => l.who === c.who)) seen = Math.max(seen, e.t || 0);
+  let open = 0; for (let t = seen + 3600000, n = 0; t <= storyMs && open < 3 && n < 96; t += 3600000, n++) { const h = storyClock(t).hour; if (h >= 9 && h < 19 && weekday(t) !== 6) open++; }
+  if (seen && open < 3) return false;
+  const more = c.hair && p.look ? (HAIR_LEN[c.hair] ?? 2) - (HAIR_LEN[p.look.hair] ?? 2) : 0;
+  return !(more > 0 && storyMs - (p.hairAt || k.since) < more * 45 * DAY_MS);
 }
 // after every moment (no AI)
 function stuffAfter(s, ev, e, storyMs) {
@@ -7899,14 +7928,15 @@ function stuffAfter(s, ev, e, storyMs) {
     if (t.home == null && e.location === "apartment" && e.id !== t.bought) t.home = e.id;
     if (t.gone && !t.left && e.location !== "apartment") t.left = e.id;
   }
-  for (const o of k.me) if (o.eff == null && e.id !== o.id && (o.top || o.shirt || o.hat ? e.location === "apartment" : e.location !== o.loc || e.location === "apartment")) o.eff = e.id;
+  // new clothes go home in the bag and are first worn after he has slept
+  for (const o of k.me) { if (o.home === null && e.id !== o.id && e.location === "apartment") o.home = e.id; if (o.eff == null && e.id !== o.id && e.action === "sleeping" && e.location === "apartment") o.eff = e.id; }
   k.things = k.things.filter(t => !(t.gone && storyMs - t.goneAt > 2 * DAY_MS));
-  k.me = k.me.filter((o, i) => o.top || o.shirt || o.hat || storyMs - o.day < 35 * DAY_MS).slice(-12);
+  k.me = k.me.slice(-12);
   const quiet = ["lecture", "film", "sleeping", "trivia", "gallery", "concert"].includes(e.action);
   let line = ev.change ? stuffApply(s, ev.change, e, storyMs) : null;
   if (line) said.push({ who: Math.random() < .5 ? "zohar" : "oren", say: line });
   // the others' new looks: only while nobody can see them change
-  for (const c of k.pending.slice()) if (!stuffSeen(s, c.who)) { stuffRestyle(s, c, storyMs); k.pending = k.pending.filter(p => p !== c); }
+  for (const c of k.pending.slice()) if (!stuffSeen(s, c.who) && changeTime(s, c, storyMs)) { stuffRestyle(s, c, storyMs); k.pending = k.pending.filter(p => p !== c); }
   for (const n of k.news) if (!n.seen && e.with === n.who && s.cast[n.who]) { n.seen = true; n.seenAt = storyMs; said.push({ who: "zohar", say: "Look at " + s.cast[n.who].name + ": " + n.what + "!" }); }
   if (said.length && !quiet) e.commentary = [...(e.commentary || []), ...said.slice(0, 2)];
 }
@@ -7917,7 +7947,7 @@ function stuffNote(s, loc, now) {
   // v299: only the planner changes things (planned moments); the live writer just knows about them
   return have.length || news.length ? `\n- HIS THINGS at home: ${have.join(", ") || "nothing extra"}.${news.length ? " NEW LOOKS (someone may mention it once): " + news.join("; ") + "." : ""} Nothing new is bought, thrown out or restyled unless a planned scene does it: never say it happened.` : "";
 }
-function stuffPublic(s) { const k = stuffOf(s); return { things: k.things.map(t => ({ n: t.n, kind: t.kind, color: t.color, spot: t.spot, from: t.from, bought: t.bought, home: t.home, moved: t.moved, gone: t.gone, left: t.left })), me: k.me.map(o => ({ eff: o.eff, day: o.day, hair: o.hair, hairColor: o.hairColor, top: o.top, shirt: o.shirt, hat: o.hat, hatColor: o.hatColor })) }; }
+function stuffPublic(s) { const k = stuffOf(s); return { things: k.things.map(t => ({ n: t.n, kind: t.kind, color: t.color, spot: t.spot, from: t.from, bought: t.bought, home: t.home, moved: t.moved, gone: t.gone, left: t.left })), me: k.me.map(o => ({ id: o.id, loc: o.loc, home: o.home, chair: o.chair, eff: o.eff, day: o.day, hair: o.hair, hairColor: o.hairColor, top: o.top, shirt: o.shirt, hat: o.hat, hatColor: o.hatColor })) }; }
 
 // (tapeSweep(), once a day). /api/tape?date=&from=&to= gives a window plus the moment before it (where he really was).
 const TAPE_KEEP_D = 60, TAPE_MAX_ROWS = 400, TAPE_V = 1;

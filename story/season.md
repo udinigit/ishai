@@ -3,6 +3,9 @@
 The daily planner reads this file and `plan.json`, then plans the next 24 hours.
 You (the director) can edit anything here; changes go live with the next deploy.
 
+## Real life (always)
+Nothing appears or changes suddenly. Every change has a cause we could see and takes the time it would take: a purchase means going into the shop (or a delivery), a haircut means sitting in Nissim's chair (Herzl Street west), a new beard takes weeks, a new place is built before it opens. The planner plans these chains (docs/PLANNER_ART.md).
+
 ## Rules of the show
 - A reality show of a real life, in the spirit of "The Truman Show" — not a sitcom, not fully scripted. Ishai and the people around him behave like real people; Ishai never knows he is filmed.
 - Beats are gentle nudges of real life (an errand, a visit, a call, a decision), never staged gags or impossible coincidences. Humor comes from life itself and from the hosts.

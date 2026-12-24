@@ -547,7 +547,7 @@
   let LAST_TALK = NOW();
   function setSpeaking(w){ SPEAKING = w; if (w) LAST_TALK = NOW(); }
   const LABEL = {trivia:'TRIVIA NIGHT',phoning:'ON THE PHONE',drinking:'DRINKING',bathroom:'BATHROOM',showering:'SHOWER',watching:'WATCHING TV',listening:'RADIO ON',sleeping:'SLEEPING',waking:'WAKING UP',idle:'IDLE',walking:'WALKING',working:'WORKING',gaming:'GAMING',
-    eating:'EATING',cooking:'COOKING',reading:'READING',exercising:'EXERCISING',talking:'TALKING',improv:'IMPROV CLASS',lecture:'IN CLASS',film:'AT THE MOVIES',away:'UNKNOWN'};
+    eating:'EATING',cooking:'COOKING',reading:'READING',exercising:'EXERCISING',talking:'TALKING',improv:'IMPROV CLASS',lecture:'IN CLASS',film:'AT THE MOVIES',haircut:'GETTING A HAIRCUT',away:'UNKNOWN'};
 
   const params = new URLSearchParams(location.search);
   let forceHour = params.has('hour') ? parseFloat(params.get('hour')) : null;
@@ -1722,8 +1722,8 @@
     return null;
   }
   // people who are always at their post in a scene
-  const POST = { cafe:'dana', street:'avi', kiosk:'shmulik' };
-  const POST_X = { cafe:150, street:163, kiosk:84 };   // where they stand at work
+  const POST = { cafe:'dana', street:'avi', kiosk:'shmulik', barber:'nissim' };
+  const POST_X = { cafe:150, street:163, kiosk:84, barber:120 };   // where they stand at work
   // ---- whereabouts: everyone in the cast is somewhere ----
   // The last moment someone spent with Ishai says where they were. Until they could have got anywhere else (WALK: minutes between two
   // story places, built from story/world.json, the same table as the worker's; at least AWAY_MS), nobody draws them at their post or
@@ -2023,6 +2023,7 @@
   // ---------- belongings and looks (v297; publicState.stuff): what he bought stands in the flat, his haircut and new clothes, things carried ----------
   const NO_STUFF = {things: [], me: []};
   let STUFF = NO_STUFF, ME = null;
+  const CUT_MS = 150000;   // how long into the haircut moment the new hair shows
   const JOB_MS = 30000;
   const SPOT_XY = {'front-left':[24,106], 'front-right':[140,106], 'back-wall':[94,80], 'front-mid':[52,106], 'wall-left':[80,27], 'wall-door':[127,30], 'wall-bed':[25,58], sill:[31,40], ceiling:[100,9]};
   const SPOT_STAND = {'front-left':30, 'front-right':124, 'back-wall':90, 'front-mid':58, 'wall-left':76, 'wall-door':120, 'wall-bed':48, sill:30, ceiling:96, door:135};
@@ -2033,12 +2034,12 @@
   function meLook(){
     const out = {}; if (DREAMING || !STUFF.me || !STUFF.me.length) return out;
     const now = NOW(), worn = [];
-    for (const o of STUFF.me){ if (airAt(o.eff) > now) continue;
-      if (o.hair && now - o.day < 21 * 86400000) out.hair = o.hair;                  // grows out
-      if (o.hairColor && now - o.day < 30 * 86400000) out.hairColor = o.hairColor;   // washes out
+    for (const o of STUFF.me){ if (airAt(o.eff) + (o.chair ? CUT_MS : 0) > now) continue;   // in the chair: the cut shows once the scissors have done it
+      if (o.hair) out.hair = o.hair;                  // stays until the next haircut
+      if (o.hairColor) out.hairColor = o.hairColor;
       if (o.top || o.shirt || o.hat) worn.push(o); }
     if (worn.length){   // today's clothes: the newest for two days, then turn and turn about with the old ones
-      const last = worn[worn.length - 1], day = Math.floor((now + 7200000) / 86400000), set = [null, ...worn.slice(-4)];
+      const last = worn[worn.length - 1], day = Math.floor((now - 7200000) / 86400000), set = [null, ...worn.slice(-4)];
       const o = now - last.day < 2 * 86400000 ? last : set[Math.floor(hash(day * 13 + 5) * set.length)];
       if (o){ if (o.shirt) out.shirt = o.shirt; else if (o.top) out.shirt = 'teal'; if (o.top) out.top = o.top; if (o.hat){ out.hat = o.hat; out.hatColor = o.hatColor; } } }
     return out;
@@ -2119,6 +2120,9 @@
   function carryOn(pose, x, y){
     if (DREAMING || ['sleeping','listening','lounge','exercising','stretch','bathroom','showering'].includes(pose)) return;
     const now = NOW();
+    // new clothes, in a bag from the shop until he is home
+    if (actor.loc !== 'apartment') for (const o of STUFF.me || []) if ((o.top || o.shirt || o.hat) && now >= airAt(o.id) + 60000 && !(now >= airAt(o.home))){
+      const c = CLOTH[o.shirt] || CLOTH.teal; R(x+8,y+11,6,6,'#e8e2d0'); R(x+9,y+9,4,2,'#8a7a5a'); R(x+9,y+13,4,2,c); return; }
     for (const th of STUFF.things || []){
       if (actor.loc === 'apartment' && actor.job && actor.job.n === th.n){ if (actor.job.at === 'hands'){ const big = WALL_K.has(th.kind); R(x+9,y+9,7,8,'#c9a46a'); R(x+9,y+9,7,1,'#e0c48a'); R(x+12,y+9,1,8,CLOTH[th.color]||CLOTH.red); if (big) R(x+9,y+7,7,2,'#c9a46a'); return; } continue; }
       const got = airAt(th.bought), inAt = airAt(th.home), out = th.left ? airAt(th.left) : Infinity;
@@ -2582,6 +2586,7 @@
         }
         zOn();
         scene.props && scene.props(t, night, hf);
+        drawWorks();
         (scene.crowd || [[scene.seed, 31000, 61, 1], [scene.seed+2, 39000, 63, -1], [scene.seed+4, 47000, 67, 1]])
           .forEach(([idx, per, y, dir], k) => crowdWalk(t, idx, per, scene.seed*(3000 + k*2000), y, dir, .75 + (y > 65 ? .1 : 0)));
         if (scene.stop && id) stopLife(id);
@@ -2925,6 +2930,40 @@
       if (!atTable) drawFloor(t,a,settled,actor,this);
       liveLayer(t, this); zFlush();
       if (night) alpha(.2,()=>R(0,0,W,H,'#050a1e'));
+    }
+  };
+
+  // ---------- Nissim's barbershop (CAM-44, story place, planned visits only) ----------
+  SCENES.barber = {
+    cam:'CAM-44', place:'NISSIM // BARBER', walkY:58, entry:4, exit:4,
+    stand:{idle:150, walking:96, talking:104, phoning:150, reading:150, haircut:76}, postSpot:104,
+    sits: (a, settled, actor) => a === 'haircut' && settled && !actor.err,
+    draw(t,hf,a,settled,actor){
+      const night = isNight(hf);
+      R(0,0,W,72,'#d9e4dc'); R(0,0,W,6,'#3a3a44'); R(0,50,W,22,'#7fa99a'); R(0,50,W,1,'#5f897a'); R(0,70,W,2,'#00000033');
+      R(1,30,18,42,'#5a4030'); R(3,32,14,40,night ? '#1a2238' : '#9fc3d8'); R(14,52,1,3,'#e0c060'); R(3,40,14,1,'#5a4030');   // the door
+      R(62,10,48,42,'#8a6a4a'); R(65,13,42,36,'#cfe6f0'); line(70,44,92,17,'#ffffff'); line(76,46,100,20,'#eef8ff');   // the mirror
+      R(60,52,52,3,'#6a4a32'); [[66,'#c23b3b'],[72,'#3b7bc2'],[96,'#e0b04a'],[103,'#4f9a3f']].forEach(([x,c]) => { R(x,46,4,6,c); R(x+1,44,2,2,'#ddd'); });
+      R(78,50,8,2,'#2a2a2a'); R(88,49,5,3,'#c9ced4');   // comb and clippers
+      R(26,14,28,22,'#f4f0e0'); word('CUT',34,17,'#c23b3b'); word('40',37,24,'#222'); R(30,31,20,1,'#999');   // the price card
+      R(22,38,3,18,'#f4f4f4'); for (let y=0;y<18;y++) if ((y + Math.floor(t/220)) % 5 < 2) R(22,38+y,3,1, (y + Math.floor(t/220)) % 10 < 5 ? '#c23b3b' : '#3b5bb5');
+      R(128,22,56,2,'#6a4a32'); R(132,13,12,9,'#3a3a42'); R(134,15,5,5,'#c9ced4'); R(148,16,10,6,'#b06a3a'); R(162,12,4,10,'#2f6a44');   // the radio and a shelf
+      R(132,64,52,6,'#7a4a2a'); R(132,52,52,6,'#8a5a32'); R(136,70,3,12,'#4a2a1a'); R(178,70,3,12,'#4a2a1a'); R(166,61,12,3,'#f4f4f4'); R(167,62,9,1,'#888');   // the waiting bench and a paper
+      R(0,72,W,36,'#b8b0a4'); for (let y=72;y<108;y+=9) for (let x=((y/9)%2)*9;x<W;x+=18) R(x,y,9,9,'#a39a8c');
+      zOn();
+      const inChair = this.sits(a, settled, actor), here = !awayFrom('nissim', 'barber');
+      put(84, 'back', () => chairAt(76, 62, '#a82f38', '#c9ced4'), 'barber chair');
+      // hair on the floor while the scissors are at work
+      if (inChair) put(83, 'floor', () => { const n = Math.min(22, Math.floor((t % 240000) / 5000)); for (let i=0;i<n;i++) R(68 + (i*13)%34, 90 + (i*7)%8, 2, 1, '#4a3222'); }, 'clippings');
+      if (here){ const look = lookOf('nissim') || EXTRA.nightclerk;
+        const bx = inChair ? 94 + Math.round(Math.sin(t/900)*2) : 104;
+        putPerson(85, () => { markHead('nissim', bx, 50); person(look, bx, 50, t, {face:0, still:true, talkPhase: settled && (a==='talking' || (inChair && Math.floor(t/4000)%2===0))}); }, 'nissim');
+        if (inChair) put(87, 'held', () => { const s = Math.floor(t/260)%2; R(92,62,4,1,'#c9ced4'); R(91,s?60:61,3,1,'#e8eef4'); R(91,s?64:63,3,1,'#e8eef4'); }, 'scissors'); }
+      if (inChair){ putPerson(86, () => drawIshai('idle', 76, 62, t, {seated:true, legs:false}), 'seated:ishai');
+        put(86.2, 'front', () => { R(75,74,18,4,'#f4f4f4'); R(73,78,22,6,'#f4f4f4'); R(71,84,26,5,'#f4f4f4'); R(80,73,8,2,'#c23b3b'); for (let i=0;i<5;i++) R(74+i*5,76,1,12,'#d8dee4'); R(78,89,5,6,'#2a2a2e'); R(86,89,5,6,'#2a2a2e'); }, 'cape'); }
+      else drawFloor(t,a,settled,actor,this);
+      liveLayer(t, this); zFlush();
+      if (night) alpha(.1,()=>R(0,0,W,H,'#050a1e'));
     }
   };
 
@@ -6051,7 +6090,7 @@
   };
   // every character's own colour: the bubble's outline and name tab use it as is; dark backgrounds (chat, cast) use a lighter tint
   const INK = {ishai:'#24998a', noa:'#d0479a', levi:'#8a4fd0', avi:'#e07b1f', dana:'#c99a12', tomer:'#2f6fd6', gadi:'#5f7088', michal:'#d23c3c',
-    sivan:'#2f9e4a', zelig:'#8a6a3a', kobi:'#a8306a', lior:'#3f8fae', yael:'#e0603a', sasson:'#5a5ad0', hagit:'#4f8a8b', boaz:'#7d8f2a', ronit:'#ff6f61', moti:'#c47b9a', yossi:'#9acd32', shmulik:'#1c2a5a', radio:'#c9a227', tv:'#3f8fd0'};
+    sivan:'#2f9e4a', zelig:'#8a6a3a', kobi:'#a8306a', lior:'#3f8fae', yael:'#e0603a', sasson:'#5a5ad0', hagit:'#4f8a8b', boaz:'#7d8f2a', ronit:'#ff6f61', moti:'#c47b9a', yossi:'#9acd32', shmulik:'#1c2a5a', nissim:'#b0304a', radio:'#c9a227', tv:'#3f8fd0'};
   const INK_MORE = ['#b5523b','#2c8c6e','#7a5fc0','#c07a1a','#3b7bc2','#a83f8f','#5c8a2a','#c04848'];   // anyone new: picked by name, always the same
   const inkOf = id => INK[id] || (/^student\d$/.test(id) ? '#7d857a' : INK_MORE[strHash(id) % INK_MORE.length]);
   const inkText = hex => { const n = parseInt(hex.slice(1), 16), l = .299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255); return l > 150 ? '#151515' : '#ffffff'; };
@@ -6312,7 +6351,7 @@
   let DEV = false, TALK_HISTORY = [];
   const talkEl = $('talk'), talkShown = new Set();
   let lastScene = '';
-  const PLACE_NAME = {apartment:'APARTMENT 4', corridor:'2ND FLOOR HALL', street:'HERZL ST.', shops:'HERZL ST. SHOPS', west1:'HERZL ST. WEST', west2:'HERZL ST. WEST', west3:'HERZL ST. WEST', prom1:'THE PROMENADE', promenade:'THE PROMENADE', prom3:'THE PROMENADE', east1:'HERZL ST. EAST', east2:'HERZL ST. EAST', east3:'HERZL ST. EAST', kiosk:'SHMULIK\'S KIOSK', mall1a:'THE BIG S', mall1b:'THE BIG S', mall1c:'THE BIG S', mall2a:'THE BIG S', mall2b:'THE BIG S', mall2c:'THE BIG S', mall3a:'THE BIG S FOOD COURT', mall3b:'THE BIG S FOOD COURT', cinema:'THE PIXELPLEX', pplobby:'PIXELPLEX LOBBY', market:'SHUK SHALOM', campus:'TEL HERZL UNIVERSITY', classroom:'LECTURE ROOM', store:'EVERYTHING ELSE', bus:'LINE 88', taxi:'TAXI', gym:'HERZL GYM', bar:'THE BLACK CANDLE', park:'GAN HA-IR PARK', plaza:'THE PUMP HOUSE', arena:'PUMP HOUSE HALL', hall1:'1ST FLOOR HALL', apt2:'APARTMENT 2', cafe:'CAFE NAHAT', bathroom:'BATHROOM', offscreen:'OFF CAMERA'};
+  const PLACE_NAME = {barber:'THE BARBER', apartment:'APARTMENT 4', corridor:'2ND FLOOR HALL', street:'HERZL ST.', shops:'HERZL ST. SHOPS', west1:'HERZL ST. WEST', west2:'HERZL ST. WEST', west3:'HERZL ST. WEST', prom1:'THE PROMENADE', promenade:'THE PROMENADE', prom3:'THE PROMENADE', east1:'HERZL ST. EAST', east2:'HERZL ST. EAST', east3:'HERZL ST. EAST', kiosk:'SHMULIK\'S KIOSK', mall1a:'THE BIG S', mall1b:'THE BIG S', mall1c:'THE BIG S', mall2a:'THE BIG S', mall2b:'THE BIG S', mall2c:'THE BIG S', mall3a:'THE BIG S FOOD COURT', mall3b:'THE BIG S FOOD COURT', cinema:'THE PIXELPLEX', pplobby:'PIXELPLEX LOBBY', market:'SHUK SHALOM', campus:'TEL HERZL UNIVERSITY', classroom:'LECTURE ROOM', store:'EVERYTHING ELSE', bus:'LINE 88', taxi:'TAXI', gym:'HERZL GYM', bar:'THE BLACK CANDLE', park:'GAN HA-IR PARK', plaza:'THE PUMP HOUSE', arena:'PUMP HOUSE HALL', hall1:'1ST FLOOR HALL', apt2:'APARTMENT 2', cafe:'CAFE NAHAT', bathroom:'BATHROOM', offscreen:'OFF CAMERA'};
   // ---------- Growth step 3 (v282, docs/GROWTH_PLAN.md): grown places from /api/world (D1 world_gen), merged into the map the page already has ----------
   // MAP, SCENES, LOCATIONS, PLACE_NAME and WALK are changed IN PLACE, so everything that holds them keeps working. poll() loads them whenever
   // publicState.worldV moves, before it ingests the moments (a moment may already be at a new place). A grown place is drawn by the block kit
@@ -6543,10 +6582,27 @@
     if (sp.ground === 'street' && !sp.bld) sc.bld = [[0, 12, 64, '#a08e7c'], [64, 18, 64, '#8a7f94'], [128, 10, 64, '#7f8a78']];
     return block(sc, g.cam || 'CAM-??', g.name || id.toUpperCase());
   }
+  // a new place under works (v300): scaffolding over its door, or a fence across it when it is open air, until the day it opens
+  let WORKS = {};
+  function drawWorks(){
+    for (const w of WORKS[actor.loc] || []){ if (NOW() >= w.opens) continue;
+      const d = new Date(w.opens), when = d.getDate() + '.' + (d.getMonth() + 1);
+      if (w.all){ for (let x = 0; x < W; x += 12){ R(x, 52, 2, 20, '#8a8f96'); R(x, 56, 12, 9, (x/12)%2 ? '#e8c14a' : '#3a3a42'); }
+        R(70, 36, 52, 13, '#f4f0e0'); word('OPENS ' + when, 76, 40, '#222'); continue; }
+      const x = Math.max(0, Math.min(W - 40, w.x - 12));
+      alpha(.55, () => R(x, 34, 40, 38, '#3f7f5a'));
+      for (const px of [x, x + 19, x + 38]) R(px, 30, 2, 42, '#aab2bc');
+      for (const py of [34, 52]) R(x, py, 40, 2, '#c9a46a');
+      R(x + 5, 40, 30, 9, '#f4f0e0'); word(when, x + 12, 42, '#222');
+    }
+  }
   function growApply(d){
     for (const id of GROWN_IDS){ delete MAP[id]; delete SCENES[id]; delete LOCATIONS[id]; delete PLACE_NAME[id]; for (const k in MAP) if (MAP[k]) delete MAP[k][id]; }
-    GROWN_IDS = [];
+    GROWN_IDS = []; WORKS = {};
     for (const [id, g] of Object.entries(d.places || {})){
+      if (g.opens && g.place){ const doors = Object.entries(g.attach || {});
+        for (const [at, l] of doors) if (typeof l.exit === 'number' && l.exit >= 0 && l.exit < 190) (WORKS[at] = WORKS[at] || []).push({x: l.exit, opens: g.opens});
+        if (!g.spec || g.spec.ground !== 'indoor') WORKS[id] = [{all: true, opens: g.opens}]; }
       if (SCENES[id] || !g.place) continue;
       MAP[id] = Object.fromEntries(Object.entries(g.place.links || {}).map(([to, l]) => [to, growLink(l)]));
       for (const [at, l] of Object.entries(g.attach || {})) if (MAP[at]) MAP[at][id] = growLink(l);
@@ -8030,7 +8086,12 @@
       film(d, secAgo){ if (!d){ setFilm(null); return; } d.at = NOW() - (secAgo || 0) * 1000; d.date = 'sample'; setFilm(d); CIN_PUB = {title: d.title, author: d.author, genre: d.genre, at: d.at, filmDate: 'sample', ready: true, live: true, poster: ['#2a1a5a','#ffd23f','#ff6b9a'], next: d.next || null}; return filmLayout(d).total; },
       // belongings and looks (v297): kind buy | move | toss | haircut | dye | shirt | hat | friend | clear, on the real drawing and routine
       stuff(kind){
-        if (!kind || kind === 'clear'){ STUFF = NO_STUFF; actor.job = null; return; }
+        if (!kind || kind === 'clear'){ STUFF = NO_STUFF; actor.job = null; WORKS = {}; return; }
+        if (kind === 'barber'){ this.go({location:'barber', action:'haircut', with:'nissim', lines:[{who:'nissim', say:'Sit, my prince. What are we doing?'}, {who:'ishai', say:'Something new. Curly.'}], commentary:[], text:''});
+          STUFF = {things: [], me: [{eff: -NOW(), chair: true, day: NOW(), hair: 'curly'}]}; return; }
+        if (kind === 'bag'){ STUFF = {things: [], me: [{id: -(NOW() - 120000), day: NOW(), shirt: 'orange', top: 'hoodie'}]};
+          this.go({location:'mall', action:'walking', lines:[], commentary:[], text:''}); return; }
+        if (kind === 'works'){ this.go({location:'west1', action:'idle', lines:[], commentary:[], text:''}); WORKS = {west1: [{x: 60, opens: NOW() + 14 * 86400000}]}; return; }
         if (kind === 'friend'){ const c = CAST.noa; if (c){ c.look = Object.assign({}, c.look, {hairColor:'pink', hair:'bob', top:'hoodie', shirt:'yellow'}); }
           this.play({location:'apartment', action:'talking', with:'noa', lines:[{who:'ishai', say:'You dyed it.'}, {who:'noa', say:'Pink. Deal with it.'}], commentary:[], text:''}); return; }
         const id = 0;   // long ago on the timeline: already happened
@@ -8250,6 +8311,7 @@
     east1: ['Stanley Cubrick. Bricks all the way up, and a cube for a head. Nobody remembers who he was. Everyone has an opinion.', 'Past the café, the little square. The pigeons have claimed the cube.', 'Somebody spelled it with a C. The sculptor says it was on purpose.'],
     east2: ['The mural: the whole Earth, squared. Somebody finally fixed the corners.', 'Shmulik\'s kiosk. Twenty-four hours, seven days, one man and a nephew.', 'Plastic chairs outside the kiosk. The most important furniture in this city.'],
     east3: ['The fountain at the end of Herzl Street. It runs until eleven, then it sleeps too.', 'Falafel Two, across from the fountain. We do not say that name near Avi.', 'A ring of benches round the fountain. Everyone faces the water.'],
+    barber: ['Nissim\'s chair. Thirty years of heads and not one secret kept.', 'The barber. He will leave with a haircut and three opinions.', 'Watch the floor. That is history falling off him.'],
     kiosk: ['Shmulik\'s kiosk. Seeds, sodas, the paper and an opinion, all for nine shekels.', 'That notebook behind the counter is everyone\'s tab on Herzl Street.', 'This week\'s ticket is the one, says Shmulik. He has said it for eleven years.', 'Open all night. At three in the morning this is the town square.'],
     mall1a: ['The Big S. Three floors, one escalator that works, and air conditioning like a promise.', 'Yalla Yoga on the left, PicSell on the right, and the sea just behind those doors.'],
     mall1b: ['Everything Else Express. Everything else, but faster.', 'The escalator. Up to floor two, then up again for food. Every mall is a pilgrimage.'],
@@ -8390,6 +8452,7 @@
     east1: ['...a cube. Why a cube? Why not?', '...my grandfather knew him. Knew who? Exactly.', '...meet me at the statue. The brick one. There is only one.'],
     east2: ['...is Australia on the bottom face? Then where is it?', '...two Cooola and the evening paper. And put it on the tab.', '...Shmulik, open at four in the morning? He is always open.'],
     east3: ['...throw a coin, make a wish, the city keeps the coin.', '...the falafel here is good. Do not tell Avi I said that.', '...it switches off at eleven, like my father.'],
+    barber: ['...short on the sides, like last time. There was no last time.', '...did you see the second half? A crime.', '...do not move, my prince.'],
     kiosk: ['...one bag of seeds, the black ones. And the paper.', '...what did I owe you? Write it, I will pay Sunday.', '...six-five, again! Who taught you, my mother?'],
     mall1a: ['...we came in for one thing. One. Thing.', '...meet me by the doors, not the other doors, these doors.'],
     mall1b: ['...is it up on the left or up on the right?', '...the escalator is broken? It is stairs now. Walk.'],
@@ -8492,6 +8555,7 @@
   const DEMO_CAST = [
     {id:'tomer',name:'Tomer',role:"Ishai's friend from school, an electrician",personality:'loud, loyal, always has a plan',look:{hair:'short',hairColor:'brown',skin:'tan',shirt:'green',pants:'navy',extras:['beard']},memory:'Owes Ishai a rematch.',relationship:4},
     {id:'sasson',name:'Dr. Sasson',role:'lectures on Strange But True at Tel Herzl University',personality:'dry, exact',look:{hair:'short',hairColor:'gray',skin:'light',shirt:'purple',pants:'black',extras:['glasses','scarf']},memory:'',relationship:0},
+    {id:'nissim',name:'Nissim',role:'the barber on Herzl Street west',personality:'cheerful, nosy',look:{hair:'side',hairColor:'black',skin:'tan',shirt:'white',pants:'black',top:'shirt',extras:['mustache','apron']},memory:'',relationship:0},
     {id:'shmulik',name:'Shmulik',role:'runs the 24/7 kiosk on Herzl Street east (06:00-18:00)',personality:'gruff, kind underneath',look:{hair:'buzz',hairColor:'gray',skin:'tan',shirt:'navy',pants:'brown',top:'polo',extras:['mustache','glasses','apron']},memory:'',relationship:0},
     {id:'boaz',name:'Boaz',role:'downstairs neighbour, apt 2, drives the 88; hosts poker',personality:'dry, orderly',look:POKER_LOOK.boaz,memory:'',relationship:0},
     {id:'ronit',name:'Ronit',role:"Boaz's friend from high school, a maths teacher",personality:'sharp, teasing',look:POKER_LOOK.ronit,memory:'',relationship:0},

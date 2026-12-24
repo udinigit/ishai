@@ -21,6 +21,13 @@ docs/PLANNER_ART.md first. "Today" below is the day that is about to start (he w
    "## Waiting for art" in season.md (not read as story) to try another night. A broken push: git revert first.
 6. **Publish** the plan: build, commit "Plan for <date>", push. Check /api/health and that the new build is live.
 
+## Real life (the director's rule)
+Things happen only as they could in reality, on a real clock. You think of each change and plan the whole chain: why, when,
+where, who (go there, do it, come home). Nothing pops up or changes in view; off screen only if there was time for it.
+Bigger changes take longer (works before a shop opens; a painter and a day of painting before new walls). What isn't
+ready to show is not mentioned, or is announced as coming. Options and limits: PLANNER_ART.md "Ready to use". A haircut:
+a beat at `barber` (Mon-Thu, Sun 09:00-19:00, Fri until 14:00), e.g. waiting, then `haircut` moments with Nissim.
+
 ## The plan (story/plan.json, replace the file)
 - "version": "<today>a", "written": now (ISO with Israel offset).
 - "arcs": 3-6 ongoing arcs with their stage (advance 1-2 a day from what really happened). Keep "secret", "hook",
