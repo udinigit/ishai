@@ -1,11 +1,11 @@
 {
- "version": "2026-12-23a",
- "written": "2026-12-23T02:45:00+02:00",
+ "version": "2026-12-24a",
+ "written": "2026-12-24T02:50:00+02:00",
  "arcs": [
   {
    "id": "erez",
    "title": "Erez: Half price",
-   "stage": "Week 1 ends, the new guy, still never seen with Ishai. Fri: Ruti's email, a Sababa quote at 1,900 against 3,800, which Gadi let Erez send. Sat Erez paid Tomer's round; Sun he asked Tomer what Ishai works on. Tue Gadi: Erez offered Ruti the small banner by Thursday 'as a gesture', and has a call with her Thursday; Erez tipped Dana twenty. Today Avi: a man in a nice jacket photographed Dana's chalkboard on Tuesday morning and asked who made it; Ishai: 'Tell him the truth. It's my chalkboard.' Next (week 2, Dec 24-30): the Thursday call (off camera); Ruti asks Ishai to match half; he holds 3,800, keeps the second screens and loses the small banner to Erez.",
+   "stage": "Week 2 begins (Dec 24-30, 'Match half'). Still never seen with Ishai, never in the cast. Week 1: Ruti's email (1,900 through Sababa against 3,800), Erez paid Tomer's round and asked what Ishai works on, offered Ruti the small banner 'as a gesture', tipped Dana twenty and Avi ten, photographed Dana's chalkboard and asked Avi who made it ('Ah, Ishai'). Today: his call with Ruti, off camera; Gadi texts Ishai not to write Ruti today. Nobody reports the call today. Next: Fri Ruti asks Ishai to match half for the banner; Sat after havdalah he says no; Mon Gadi: Ruti keeps Ishai for the second screens and gives the banner to Erez; Tue Erez offers Dana a cafe logo at half ('I have a designer').",
    "secret": "Erez's own studio closed in the summer. He is in debt, lives in his old room at his parents' and needs Ruti's account to stay afloat; the confidence is a front.",
    "knows": [
     "Erez",
@@ -17,22 +17,22 @@
   {
    "id": "work",
    "title": "Ishai's work",
-   "stage": "Ruti's app, directly, 4,200 for the first phase. Next phase (second screens and a banner): he holds 3,800 against her 2,500; still no answer. Tue Gadi suggested a 'gesture'; 'my gesture is 3,800'. Poker money (136) went on the roof pump and the old stair-light debt. Gadi owes the rest on Jan 10. Today no work beat: he waits for Thursday without chasing her."
+   "stage": "Ruti's app directly, 4,200 for phase one. Next phase (second screens and a small banner): he holds 3,800 against her 2,500; no answer yet. Today Gadi: 'don't write Ruti today, let it breathe'; Ishai works on the second screens at Cafe Nahat as if nothing is happening; improv homework: say your price once, then count to five. Gadi owes the rest on Jan 10. Next: Ruti's 'could you match half?' email on Friday before noon."
   },
   {
    "id": "dana",
    "title": "Dana: Saturday",
-   "stage": "Shift manager at Cafe Nahat, staying. Moshe is home in her mother's soil. Tue he gave back her doodle unopened ('NOT A HINT'); she told him Erez tipped twenty and 'laughs a lot', and ran trivia (HERZL HEADS third, 15 of 30). Today Avi says Erez photographed her chalkboard. Next: in week 2 Erez offers Cafe Nahat a new logo at half price and Dana says 'I have a designer.'"
+   "stage": "Shift manager at Cafe Nahat. Moshe is home in her mother's soil. Tue: the doodle back unopened. Wed Avi told her (twice, with hand movements) about the man who photographed her chalkboard. Today she counts Ishai's inbox refreshes, makes him read Gadi's 'don't' text aloud, and puts 'a Thursday leaf' on his cup. Next: Tue Dec 29 Erez offers Cafe Nahat a new logo at half price; 'I have a designer.' Later in week 2 Erez gets a basil leaf on his cup, and Ishai sees it."
   },
   {
    "id": "noa",
    "title": "Noa: Shir",
-   "stage": "Lighter since the compass tattoo. Tue night she phoned puzzled: Tomer walked her home in silence. Today she comes an hour early for the Pump House (engine, with Ishai) and asks whether Tomer is angry with her; Ishai keeps it ('ask him yourself'). Knows Erez's name and the half price, not that Erez is around Tomer and Gadi's crowd: keep her away from Erez until week 3."
+   "stage": "Lighter since the compass tattoo. Wed she came early with clementines: 'is Tomer angry with me?', 'you know something' (the kerning face); Ishai kept it ('ask him yourself'). Gallery night with Ishai (Second Roads). Today Tomer's text reaches her (off camera for her): 'The bus song was good.' She asks 'which part?' and answers 'best part, bus 4, every morning.' Tomorrow Shabbat dinner at Ishai's with Tomer. Knows Erez's name and the half price, not that he is around Tomer and Gadi's crowd: keep her away from Erez until week 3."
   },
   {
    "id": "tomer",
    "title": "Tomer and Noa",
-   "stage": "Sun 'ask her yourself'; Tue ironed, 'after the quiz', then four hundred silent metres and 'Next time.' Today, after the Pump House, he texts and calls: was it nice, did she say his name; Ishai tells him she thought he was sick, and to write her one line about the bus song (he listened to it thirty times). Nothing said out loud to Noa before Dec 31 (New Year's Eve at The Black Candle).",
+   "stage": "Wed he phoned after the gallery: 'did she say my name?'; she thought he was sick. Today at The Black Candle his one line sits unsent until Ishai presses send: 'The bus song was good.' Noa: 'Which part?' 'The second chorus.' 'Best part. Bus 4, every morning.' Tomorrow Shabbat dinner at Ishai's: wine, not a speech. Nothing said out loud to Noa before Dec 31 (New Year's Eve at The Black Candle, his secret's revealOn).",
    "secret": "Tomer has liked Noa since school.",
    "knows": [
     "Tomer"
@@ -43,47 +43,43 @@
   {
    "id": "levi",
    "title": "Mrs. Levi and Moti",
-   "stage": "Since Eli flew back (Dec 13) she leaves her door open in the afternoons 'for the cats'. Tue Moti said: knock with nothing and sit five minutes. Today Ishai knocks with nothing; she guesses Moti sent him, lets him lean on the wall by her door, shows him Eli's snow photo, notices his new curly hair, and says: tomorrow again, same wall, and tell Moti nothing. Next: he keeps coming some afternoons; the roof-pump man Sun Dec 27."
+   "stage": "Since Eli left Mrs. Levi keeps her door open in the afternoons. Wed Ishai knocked with nothing and leaned on the same wall five minutes; she asked Eli for a photo of the hat 'for Ishai'. Today, again with nothing: Eli sent snow with a boot in it; Noa and Tomer at one small table tomorrow: 'Hm.' She asks him for Sunday, when Moti's roof-pump man has the water off 09:00-11:00: bring a bucket. Eli sends the hat photo in mid-January (PicSell)."
   }
  ],
  "hook": {
-  "date": "2026-12-23",
-  "text": "Noa asked if Tomer is angry with her. Will Tomer write one line? And tomorrow Erez talks to Ruti."
+  "date": "2026-12-24",
+  "text": "Erez has his call with Ruti today, and Ishai isn't on it. And Tomer's one line to Noa: does it ever get sent?"
  },
  "previously": {
-  "date": "2026-12-23",
-  "text": "Tuesday: Gadi said Erez has a call with Ruti on Thursday. Dana got her doodle back unopened, and Erez tipped her twenty. Trivia: third. Then Tomer walked Noa home without a word."
+  "date": "2026-12-24",
+  "text": "Wednesday: Avi said a man in a nice jacket photographed Dana's chalkboard and asked who made it. Noa came early and asked if Tomer is angry with her. After the gallery Ishai told Tomer: write one line."
  },
  "beats": [
   {
-   "id": "1223-levi-nothing",
-   "startAt": "2026-12-23T12:35:00+02:00",
-   "deadlineAt": "2026-12-23T13:25:00+02:00",
+   "id": "1224-levi-nothing",
+   "startAt": "2026-12-24T10:30:00+02:00",
+   "deadlineAt": "2026-12-24T11:15:00+02:00",
    "location": "corridor",
    "with": "Mrs. Levi (levi)",
-   "goal": "Home from the lecture, Ishai does what Moti said on Tuesday: he knocks on Mrs. Levi's half-open door with nothing in his hands, and stays five minutes. She is suspicious (who sent him? Moti), lets him lean on the wall by her open door, shows him Eli's photo of the snow in Toronto, notices his new curly hair, and at five minutes sends him off: come again tomorrow, same wall, and tell Moti nothing. Warm, small, no soup.",
-   "teaser": "Ishai knocks on Mrs. Levi's door with nothing in his hands",
-   "forceText": "Ishai knocks on Mrs. Levi's open door with empty hands and stays five minutes at her door.",
+   "goal": "Second day of 'knock with nothing': Ishai knocks twice on Mrs. Levi's half-open door with empty hands and leans on the same wall for five minutes. She wrote Eli 'for Ishai' as he suggested and got a photo of snow with a boot in it, not the hat. She asks who comes for candles tomorrow; Noa and Tomer, both, at his small table, and she says 'Hm.' and nothing more. She sends him off after five minutes and asks him to come Sunday, when the water is off, with a bucket.",
+   "teaser": "Ishai knocks on Mrs. Levi's door with nothing, again",
+   "forceText": "Ishai knocks twice on Mrs. Levi's half-open door with empty hands and leans on the same wall.",
    "forceAction": "talking",
    "forceWith": "levi",
    "forceLines": [
     {
      "who": "levi",
-     "say": "Something broke? No soup, no bowl?"
+     "say": "Nothing again?"
     },
     {
      "who": "ishai",
-     "say": "Nothing broke. I came to visit. Five minutes."
+     "say": "Nothing again. You said."
     }
    ],
    "forceCommentary": [
     {
-     "who": "zohar",
-     "say": "He came with nothing. That's the most expensive gift in this building."
-    },
-    {
      "who": "oren",
-     "say": "Five minutes. She will time it. To the second."
+     "say": "A boot in the snow. Eli is releasing the hat in episodes."
     }
    ],
    "preview": {
@@ -92,139 +88,19 @@
       "location": "corridor",
       "action": "talking",
       "with": "levi",
-      "text": "Back from the lecture, Ishai stops at Mrs. Levi's half-open door and knocks twice, his hands empty. She looks at his hands before she looks at him.",
+      "text": "Ishai knocks twice on Mrs. Levi's half-open door, hands empty, curls uncombed. She looks at his hands before she looks at him.",
       "lines": [
        {
         "who": "levi",
-        "say": "Ishai. What happened? Something broke?"
+        "say": "Nothing again?"
        },
        {
         "who": "ishai",
-        "say": "Nothing broke. I came to visit. Five minutes."
+        "say": "Nothing again. You said."
        },
        {
         "who": "levi",
-        "say": "Visit? With nothing? No soup, no bowl?"
-       },
-       {
-        "who": "ishai",
-        "say": "With nothing."
-       },
-       {
-        "who": "levi",
-        "say": "Who told you to do this?"
-       },
-       {
-        "who": "ishai",
-        "say": "Nobody told me."
-       },
-       {
-        "who": "levi",
-        "say": "Moti. He has a face for it."
-       },
-       {
-        "who": "ishai",
-        "say": "Do you want me to go?"
-       },
-       {
-        "who": "levi",
-        "say": "Go? No. Stay. Lean there, the wall is clean."
-       },
-       {
-        "who": "ishai",
-        "say": "Five minutes."
-       },
-       {
-        "who": "levi",
-        "say": "Five minutes, motek. I'm counting."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "zohar",
-        "say": "He came with nothing. That's the most expensive gift in this building."
-       },
-       {
-        "who": "oren",
-        "say": "'Moti has a face for it.' She's not wrong."
-       }
-      ]
-     },
-     {
-      "location": "corridor",
-      "action": "talking",
-      "with": "levi",
-      "text": "Ishai leans on the wall beside Mrs. Levi's open door while she stands in the doorway. She holds her phone out at arm's length to show him a photo.",
-      "lines": [
-       {
-        "who": "levi",
-        "say": "Eli sent this. Snow. Up to here."
-       },
-       {
-        "who": "ishai",
-        "say": "Toronto looks pretty in snow."
-       },
-       {
-        "who": "levi",
-        "say": "Pretty. He walks to work in it."
-       },
-       {
-        "who": "ishai",
-        "say": "In your hat?"
-       },
-       {
-        "who": "levi",
-        "say": "He says. I asked for a photo of the hat. I got snow."
-       },
-       {
-        "who": "ishai",
-        "say": "Ask again. Say it's for me."
-       },
-       {
-        "who": "levi",
-        "say": "Hm. That's clever."
-       },
-       {
-        "who": "levi",
-        "say": "Your hair. What did you do to it?"
-       },
-       {
-        "who": "ishai",
-        "say": "The barber had ideas."
-       },
-       {
-        "who": "levi",
-        "say": "It suits you. Don't let him have more ideas."
-       }
-      ],
-      "commentary": [
-       {
-        "who": "zohar",
-        "say": "She asked for the hat and got weather. Every mother of a son, ever."
-       },
-       {
-        "who": "oren",
-        "say": "The curls are noted. The building will know by two."
-       }
-      ]
-     },
-     {
-      "location": "corridor",
-      "action": "talking",
-      "with": "levi",
-      "text": "Mrs. Levi glances at the clock inside her flat, then pats his arm.",
-      "lines": [
-       {
-        "who": "levi",
-        "say": "Five minutes. Finished. You can go."
-       },
-       {
-        "who": "ishai",
-        "say": "I can stay a little more."
-       },
-       {
-        "who": "levi",
-        "say": "No. Tomorrow you come again. With nothing."
+        "say": "I said. I didn't think you listen."
        },
        {
         "who": "ishai",
@@ -232,532 +108,1089 @@
        },
        {
         "who": "levi",
-        "say": "Same wall. And tell Moti nothing."
+        "say": "Same wall. Lean."
        },
        {
         "who": "ishai",
-        "say": "I'll tell Moti nothing."
+        "say": "Did Eli send the hat?"
        },
        {
         "who": "levi",
-        "say": "Good. Half past seven I have my program. Go, work."
+        "say": "I wrote him 'it's for Ishai'. Like you told me."
        },
        {
         "who": "ishai",
-        "say": "Bye, Mrs. Levi. Thank you."
+        "say": "And?"
+       },
+       {
+        "who": "levi",
+        "say": "Snow. With a boot in it.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "A boot is progress."
+       },
+       {
+        "who": "levi",
+        "say": "A boot is a boot. A hat is a hat."
+       },
+       {
+        "who": "ishai",
+        "say": "Ask once more on Sunday."
+       },
+       {
+        "who": "levi",
+        "say": "Sunday the water is off. I'm busy with pots."
        }
       ],
       "commentary": [
        {
-        "who": "oren",
-        "say": "Five minutes exactly. She runs a tighter show than we do."
+        "who": "zohar",
+        "say": "He came with nothing two days in a row. In this building that's a scandal."
        },
        {
-        "who": "zohar",
-        "say": "'Tell Moti nothing.' So Moti will hear everything by tonight."
+        "who": "oren",
+        "say": "A boot in the snow. Eli is releasing the hat in episodes."
        }
       ]
+     },
+     {
+      "location": "corridor",
+      "action": "talking",
+      "with": "levi",
+      "text": "Mrs. Levi glances at the clock inside her flat. Falafel's nose pushes out of the gap in the door of apartment 4.",
+      "lines": [
+       {
+        "who": "levi",
+        "say": "Tomorrow, candles. You have who?"
+       },
+       {
+        "who": "ishai",
+        "say": "Noa and Tomer."
+       },
+       {
+        "who": "levi",
+        "say": "Both? At one table?"
+       },
+       {
+        "who": "ishai",
+        "say": "It's a big table."
+       },
+       {
+        "who": "levi",
+        "say": "It's a small table. I've eaten at it."
+       },
+       {
+        "who": "ishai",
+        "say": "Then they sit close."
+       },
+       {
+        "who": "levi",
+        "say": "Hm.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "What 'hm'?"
+       },
+       {
+        "who": "levi",
+        "say": "Nothing. Five minutes. Go."
+       },
+       {
+        "who": "ishai",
+        "say": "Thank you, Mrs. Levi."
+       },
+       {
+        "who": "levi",
+        "say": "Sunday come again. Bring a bucket, if you have one."
+       },
+       {
+        "who": "ishai",
+        "say": "One bucket. Nothing else."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "'Both? At one table?' That woman reads a seating plan like a horoscope."
+       },
+       {
+        "who": "oren",
+        "say": "Sunday's visit: a bucket. Progress is having something to carry."
+       }
+      ],
+      "update": {
+       "memory": "Knocked with nothing two days running and leaned on the wall. Noa and Tomer both at his small table tomorrow. Asked him to bring a bucket Sunday.",
+       "mood": 1
+      }
      }
     ]
    }
   },
   {
-   "id": "1223-avi-photo",
-   "startAt": "2026-12-23T15:15:00+02:00",
-   "deadlineAt": "2026-12-23T16:05:00+02:00",
-   "location": "street",
-   "with": "Avi (avi)",
-   "goal": "Ishai goes down to Avi's falafel kiosk for a late pita. Before he makes it, Avi has a question: on Tuesday morning a man in a nice jacket photographed Dana's chalkboard menu (Ishai's work, Dec 13), then came to Avi and asked who made it, said 'Ah, Ishai' like he knew him and tipped ten on one falafel. Ishai says it's Erez, who works for Gadi now. Avi asks whether to tell him nothing next time; Ishai: tell him the truth, it's my chalkboard. Avi gives extra amba on the house. Erez is never seen.",
-   "teaser": "Avi has a question about Dana's chalkboard before the falafel",
-   "forceText": "At his kiosk Avi tells Ishai a man in a nice jacket photographed Dana's chalkboard and asked who made it.",
+   "id": "1224-zelig-notyourcall",
+   "startAt": "2026-12-24T12:05:00+02:00",
+   "deadlineAt": "2026-12-24T12:50:00+02:00",
+   "location": "park",
+   "with": "Mr. Zelig (zelig)",
+   "goal": "Ishai sits on the bench by the pond with Falafel on his leash and keeps turning his phone over: today Erez has his call with Ruti and Ishai is not on it. Mr. Zelig sits down with his bread, counts the turns ('like a pancake') and tells him it isn't his call; his work is in his hands, not on the phone. He hands him bread for the pigeons and the advice that lunch is undefeated. Ishai puts the phone in his pocket. Nobody learns what was said on the call.",
+   "teaser": "Ishai keeps turning his phone over; Mr. Zelig is counting",
+   "forceText": "On the park bench Ishai keeps turning his phone over. Mr. Zelig sits down and counts.",
    "forceAction": "talking",
-   "forceWith": "avi",
+   "forceWith": "zelig",
    "forceLines": [
     {
-     "who": "avi",
-     "say": "A man in a nice jacket photographed it, then asked who made it."
+     "who": "zelig",
+     "say": "That's the fourth time. You turn it like a pancake."
     },
     {
-     "who": "ishai",
-     "say": "Tell him the truth. It's my chalkboard."
+     "who": "zelig",
+     "say": "So it isn't your call."
     }
    ],
    "forceCommentary": [
     {
-     "who": "zohar",
-     "say": "He's photographing Ishai's letters now? Get your own chalk, Erez."
-    },
-    {
      "who": "oren",
-     "say": "Ten shekels on one falafel. The man tips like he's renting the street."
+     "say": "'Lunch is undefeated.' Put it on the park's sign."
     }
    ],
    "preview": {
     "moments": [
      {
-      "location": "street",
+      "location": "park",
       "action": "talking",
-      "with": "avi",
-      "text": "Mid-afternoon on Herzl Street. Ishai comes down for a late pita at Avi's kiosk. Avi wipes the counter slowly and doesn't start the order.",
+      "with": "zelig",
+      "text": "Ishai on the bench by the pond, Falafel on his short leash. He turns his phone over, looks, turns it back. Mr. Zelig sits down at the other end with his bag of bread.",
       "lines": [
        {
-        "who": "ishai",
-        "say": "Avi. The usual, when you can."
-       },
-       {
-        "who": "avi",
-        "say": "The usual, yes. First a question."
+        "who": "zelig",
+        "say": "That's the fourth time. You turn it like a pancake."
        },
        {
         "who": "ishai",
-        "say": "Okay..."
+        "say": "Sorry. Habit."
        },
        {
-        "who": "avi",
-        "say": "Dana's chalkboard. The menu with the little cups. That's you?"
-       },
-       {
-        "who": "ishai",
-        "say": "That's me. Two weeks ago."
-       },
-       {
-        "who": "avi",
-        "say": "Yesterday morning a man stands there. Nice jacket. Takes a photo of it."
+        "who": "zelig",
+        "say": "Don't sorry me. Who are you waiting for?"
        },
        {
         "who": "ishai",
-        "say": "Of the chalkboard."
+        "say": "Nobody. There's a call today. I'm not on it."
        },
        {
-        "who": "avi",
-        "say": "Then he comes here and asks me who made it."
-       },
-       {
-        "who": "ishai",
-        "say": "What did you say?"
-       },
-       {
-        "who": "avi",
-        "say": "I said you. Ishai, upstairs, with the dog."
+        "who": "zelig",
+        "say": "Who is on it?"
        },
        {
         "who": "ishai",
-        "say": "And him?"
+        "say": "A man who wants my client. And my client."
        },
        {
-        "who": "avi",
-        "say": "'Ah, Ishai.' Like you're cousins. Then he tips me ten on one falafel."
+        "who": "zelig",
+        "say": "And you sit here.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "I wasn't invited."
+       },
+       {
+        "who": "zelig",
+        "say": "So it isn't your call."
+       },
+       {
+        "who": "ishai",
+        "say": "It's my work they're talking about."
+       },
+       {
+        "who": "zelig",
+        "say": "Your work isn't in the phone. It's in your hands."
+       },
+       {
+        "who": "ishai",
+        "say": "My hands are holding the phone."
+       },
+       {
+        "who": "zelig",
+        "say": "Exactly my point."
        }
       ],
       "commentary": [
        {
         "who": "zohar",
-        "say": "He's photographing Ishai's letters now? Get your own chalk, Erez."
+        "say": "Erez is on the phone with Ruti RIGHT NOW and our boy is on a bench with a pensioner."
        },
        {
         "who": "oren",
-        "say": "Ten shekels on one falafel. The man tips like he's renting the street."
+        "say": "Fourth flip. Zelig keeps better stats than I do."
        }
       ]
      },
      {
-      "location": "street",
-      "action": "eating",
-      "with": "avi",
-      "text": "Avi stuffs the pita and hands it over. Ishai eats standing at the counter, sauce on his thumb.",
+      "location": "park",
+      "action": "talking",
+      "with": "zelig",
+      "text": "Mr. Zelig tears a heel of bread and hands it over. Falafel stares at the pigeons with enormous interest; the pigeons keep their distance.",
       "lines": [
        {
-        "who": "avi",
-        "say": "So who is he? A friend?"
+        "who": "zelig",
+        "say": "Throw. Not at the dog."
        },
        {
         "who": "ishai",
-        "say": "He works for Gadi now. Erez."
+        "say": "He'd never catch one."
        },
        {
-        "who": "avi",
-        "say": "Erez. He talks like a radio."
-       },
-       {
-        "who": "ishai",
-        "say": "Maybe he just liked the letters."
-       },
-       {
-        "who": "avi",
-        "say": "Everybody likes your letters. My menu, nobody likes."
+        "who": "zelig",
+        "say": "He doesn't know that. Good for him."
        },
        {
         "who": "ishai",
-        "say": "Your menu is three words."
+        "say": "And if they pick the other man?"
        },
        {
-        "who": "avi",
-        "say": "Falafel, sabich, Cooola. What else do you need?"
-       },
-       {
-        "who": "ishai",
-        "say": "Prices."
-       },
-       {
-        "who": "avi",
-        "say": "Prices make people sad. Next time, I tell him nothing?"
+        "who": "zelig",
+        "say": "Then you eat lunch. You still eat lunch."
        },
        {
         "who": "ishai",
-        "say": "Tell him the truth. It's my chalkboard."
+        "say": "That's the advice? Lunch?"
        },
        {
-        "who": "avi",
-        "say": "Good answer. Extra amba. On the house."
+        "who": "zelig",
+        "say": "My whole life I tested it. Lunch is undefeated.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "...Okay."
+       },
+       {
+        "who": "zelig",
+        "say": "The phone. Pocket."
+       },
+       {
+        "who": "ishai",
+        "say": "Pocket."
+       },
+       {
+        "who": "zelig",
+        "say": "Good. Now the pigeons respect you."
        }
       ],
       "commentary": [
        {
         "who": "oren",
-        "say": "'Prices make people sad.' Avi has a business model and it is vibes."
+        "say": "'Lunch is undefeated.' Put it on the park's sign."
        },
        {
         "who": "zohar",
-        "say": "Extra amba for the right answer. That's how loyalty works on Herzl."
+        "say": "Phone in the pocket! First time today! Somebody frame that pigeon."
        }
-      ]
+      ],
+      "update": {
+       "memory": "Ishai turned his phone over four times on my bench, waiting on a call he isn't on. Told him it isn't his call. Lunch is undefeated.",
+       "mood": 1
+      }
      }
     ]
    }
   },
   {
-   "id": "1223-noa-early",
-   "startAt": "2026-12-23T18:10:00+02:00",
-   "deadlineAt": "2026-12-23T19:00:00+02:00",
-   "location": "apartment",
-   "with": "Noa (noa)",
-   "goal": "Noa knocks almost an hour early for tonight's gallery night at the Pump House (the engine takes them there from about 19:05), with two clementines, one for the walk through the park. She asks Ishai straight out whether Tomer is angry with her: he walked her home on Tuesday and said nothing, and Tomer always talks. Ishai keeps Tomer's secret: 'Ask him yourself.' She sees he knows something, decides not tonight: tonight is art. They are still at his flat at 19:00; no goodbye.",
-   "teaser": "Noa turns up early, with clementines and a question about Tomer",
-   "forceText": "Noa arrives early for the Pump House and asks Ishai whether Tomer is angry with her. He says: ask him.",
+   "id": "1224-dana-dont",
+   "startAt": "2026-12-24T13:15:00+02:00",
+   "deadlineAt": "2026-12-24T14:05:00+02:00",
+   "location": "cafe",
+   "with": "Dana (dana)",
+   "goal": "Ishai works on Ruti's second screens at the corner table of Cafe Nahat after the lunch rush and keeps refreshing his inbox. Gadi texts: busy Thursday, don't write Ruti today, let it breathe, talk Monday. Dana brings his coffee herself, counts his refreshes, makes him read the text aloud ('that's a don't text') and says Avi told her about the chalkboard photo, twice, with hand movements. She tells him to do his screens like nothing is happening; tomorrow he'll know. There is a small leaf on his cup: 'a Thursday leaf, don't read into it.' Lior types at the window and pretends not to listen.",
+   "teaser": "Gadi sends Ishai a text that starts with 'don't'",
+   "forceText": "At Cafe Nahat Gadi texts Ishai not to write Ruti today. Dana makes him read it aloud.",
    "forceAction": "talking",
-   "forceWith": "noa",
+   "forceWith": "dana",
    "forceLines": [
     {
-     "who": "noa",
-     "say": "Is Tomer angry with me? He walked me home and said nothing."
+     "who": "dana",
+     "say": "That's a 'don't' text. Nobody sends 'don't' for nothing."
     },
     {
-     "who": "ishai",
-     "say": "Ask him yourself."
+     "who": "dana",
+     "say": "It's a Thursday leaf. Don't read into it."
     }
    ],
    "forceCommentary": [
     {
      "who": "zohar",
-     "say": "Noa early. Mark the date. Something's wrong in the universe."
-    },
-    {
-     "who": "oren",
-     "say": "Ishai is now holding a secret, a clementine and a jacket he can't find."
+     "say": "A Thursday leaf! There's no such thing! She invented a weekday to cover for it!"
     }
    ],
    "preview": {
     "moments": [
      {
-      "location": "apartment",
+      "location": "cafe",
       "action": "talking",
-      "with": "noa",
-      "text": "Almost an hour before the gallery night, Noa knocks in her green coat with two clementines in her hand. Falafel gets to the door first.",
+      "with": "dana",
+      "text": "Cafe Nahat after the lunch rush. Ishai at the corner table, laptop open on Ruti's second screens. His phone buzzes. Dana brings his coffee herself.",
       "lines": [
        {
-        "who": "noa",
-        "say": "I'm early. Don't say anything."
+        "who": "dana",
+        "say": "You refreshed that inbox three times since I walked over."
        },
        {
         "who": "ishai",
-        "say": "You're never early."
+        "say": "Two."
        },
        {
-        "who": "noa",
-        "say": "I said don't say anything."
-       },
-       {
-        "who": "ishai",
-        "say": "Clementines?"
-       },
-       {
-        "who": "noa",
-        "say": "One for you. One for the walk through the park."
+        "who": "dana",
+        "say": "Three. I count tips, I count refreshes."
        },
        {
         "who": "ishai",
-        "say": "Sit. I'll find my jacket."
+        "say": "Gadi just wrote."
        },
        {
-        "who": "noa",
-        "say": "Ishush. Is Tomer angry with me?"
-       },
-       {
-        "who": "ishai",
-        "say": "Why would he be angry?"
-       },
-       {
-        "who": "noa",
-        "say": "He walked me home and said nothing. Tomer. Nothing."
+        "who": "dana",
+        "say": "Read it. You're going to anyway."
        },
        {
         "who": "ishai",
-        "say": "Maybe he was tired."
+        "say": "'Busy Thursday. Don't write Ruti today. Let it breathe.'"
        },
        {
-        "who": "noa",
-        "say": "Tomer talks in his sleep. I've heard him. On a bus to Eilat."
+        "who": "dana",
+        "say": "Let what breathe?"
        },
        {
         "who": "ishai",
-        "say": "Then ask him."
+        "say": "Me, I think. Or the price.",
+        "half": true
+       },
+       {
+        "who": "dana",
+        "say": "That's a 'don't' text. Nobody sends 'don't' for nothing."
+       },
+       {
+        "who": "ishai",
+        "say": "Erez talks to her today."
+       },
+       {
+        "who": "dana",
+        "say": "The big tipper."
+       },
+       {
+        "who": "ishai",
+        "say": "Also photographs your chalkboard."
+       },
+       {
+        "who": "dana",
+        "say": "Avi told me. Twice. With hand movements."
        }
       ],
       "commentary": [
        {
-        "who": "zohar",
-        "say": "Noa early. Mark the date. Something's wrong in the universe."
+        "who": "oren",
+        "say": "Gadi texts 'don't'. Translation: do nothing, I'm doing something."
        },
        {
-        "who": "oren",
-        "say": "'Maybe he was tired.' Ishai lies like a man reading from a card."
+        "who": "zohar",
+        "say": "She counts his refreshes. Dana is keeping score and pretending she isn't."
        }
-      ]
+      ],
+      "message": {
+       "from": "gadi",
+       "kind": "text",
+       "say": "Busy Thursday! Don't write Ruti today, ok? Let it breathe. Talk Monday."
+      }
      },
      {
-      "location": "apartment",
-      "action": "talking",
-      "with": "noa",
-      "text": "Ishai digs through the closet for his jacket while Noa peels a clementine by the window, next to Moshe, and watches him.",
+      "location": "cafe",
+      "action": "drinking",
+      "with": "dana",
+      "text": "Dana wipes the next table slowly instead of going back to the counter. Lior types at the window and pretends not to listen. There is a small basil leaf in the foam of Ishai's cup.",
       "lines": [
        {
-        "who": "noa",
-        "say": "You know something."
+        "who": "ishai",
+        "say": "Avi tells everything with hand movements."
+       },
+       {
+        "who": "dana",
+        "say": "So what do you do today?"
        },
        {
         "who": "ishai",
-        "say": "I know where my jacket is. Almost."
+        "say": "The second screens. Like nothing's happening."
        },
        {
-        "who": "noa",
-        "say": "You're doing the face. The kerning face."
-       },
-       {
-        "who": "ishai",
-        "say": "There's no kerning face."
-       },
-       {
-        "who": "noa",
-        "say": "There is. Is he sick? Is it money?"
+        "who": "dana",
+        "say": "Good. Do that."
        },
        {
         "who": "ishai",
-        "say": "It's not money. He's fine. Ask him yourself."
+        "say": "And tomorrow I'll know."
        },
        {
-        "who": "noa",
-        "say": "Fine. I'll ask him. Not tonight."
-       },
-       {
-        "who": "ishai",
-        "say": "Not tonight."
-       },
-       {
-        "who": "noa",
-        "say": "Tonight is art. 'Second Roads.' Sounds like a breakup."
+        "who": "dana",
+        "say": "Tomorrow is Friday. Nobody knows anything on a Friday."
        },
        {
         "who": "ishai",
-        "say": "Everything sounds like a breakup to you."
+        "say": "Ruti might.",
+        "half": true
        },
        {
-        "who": "noa",
-        "say": "Because everything is. Found the jacket?"
+        "who": "dana",
+        "say": "Then tomorrow you'll know. Today, drink."
        },
        {
         "who": "ishai",
-        "say": "Found it."
+        "say": "There's a leaf on it."
+       },
+       {
+        "who": "dana",
+        "say": "There's always a leaf on it."
+       },
+       {
+        "who": "ishai",
+        "say": "It's a small one."
+       },
+       {
+        "who": "dana",
+        "say": "It's a Thursday leaf. Don't read into it."
        }
       ],
       "commentary": [
        {
-        "who": "oren",
-        "say": "Ishai is now holding a secret, a clementine and a jacket he can't find."
+        "who": "zohar",
+        "say": "A Thursday leaf! There's no such thing! She invented a weekday to cover for it!"
        },
        {
-        "who": "zohar",
-        "say": "'Ask him yourself.' Ishai, the vault of Herzl Street."
+        "who": "oren",
+        "say": "Lior has typed the same sentence four times. He's listening."
        }
-      ]
+      ],
+      "update": {
+       "memory": "Ishai worked at the corner table while Erez had his call with Ruti. Gadi texted him not to write her today. A small leaf: a Thursday leaf.",
+       "mood": 1
+      }
      }
     ]
    }
   },
   {
-   "id": "1223-tomer-thirty",
-   "startAt": "2026-12-23T21:30:00+02:00",
-   "deadlineAt": "2026-12-23T22:20:00+02:00",
-   "location": "apartment",
+   "id": "1224-improv-price",
+   "startAt": "2026-12-24T16:42:00+02:00",
+   "sceneAt": "2026-12-24T16:58:00+02:00",
+   "deadlineAt": "2026-12-24T17:20:00+02:00",
+   "location": "bar",
+   "with": "Yael (yael)",
+   "goal": "Improv, course two, lesson 3. First the homework from last week (when somebody stands in your place, don't move over): Ishai says somebody photographed his chalkboard and he said 'it's mine'. The exercise: a market stall. Ishai sells (imaginary) honey; Yael is a customer who says the stall next door sells it for half. First try he drops to half, then less, then gives it away with an apology. Second try he insults the next stall, loud and false. Third try he says the price once, 'This one is mine. It costs this', and waits in silence; Yael buys. The class claps. Outside Yael gives the homework: say your price once, then count to five in your head.",
+   "teaser": "Improv: Yael wants Ishai's honey, and the next stall sells half price",
+   "forceText": "Improv, lesson three: Ishai sells pretend honey and Yael says next door it's half. On the third try he names his price and waits.",
+   "forceAction": "improv",
+   "forceWith": "yael",
+   "forceLines": [
+    {
+     "who": "yael",
+     "say": "The stall next door sells the same honey for half."
+    },
+    {
+     "who": "ishai",
+     "say": "This one is mine. It costs this."
+    }
+   ],
+   "forceCommentary": [
+    {
+     "who": "oren",
+     "say": "He held a price for imaginary honey. Ruti should be nervous."
+    }
+   ],
+   "preview": {
+    "moments": [
+     {
+      "location": "bar",
+      "action": "improv",
+      "with": "yael",
+      "text": "The back of The Black Candle before opening, chairs in a half circle. Yael has put an upturned crate on the cleared floor as a market stall. Ishai stands behind it.",
+      "lines": [
+       {
+        "who": "yael",
+        "say": "Homework. When somebody stands in your place, you don't move over. Who did it?"
+       },
+       {
+        "who": "ishai",
+        "say": "Somebody photographed my chalkboard."
+       },
+       {
+        "who": "yael",
+        "say": "Your what?"
+       },
+       {
+        "who": "ishai",
+        "say": "I made a café's menu. A man took a picture and asked who made it."
+       },
+       {
+        "who": "yael",
+        "say": "And you moved over?"
+       },
+       {
+        "who": "ishai",
+        "say": "I said it's mine. Well, I told Avi to say it."
+       },
+       {
+        "who": "yael",
+        "say": "Half a point. Avi gets the other half.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "Avi will want it in writing."
+       },
+       {
+        "who": "yael",
+        "say": "Today you have a stall. You sell honey."
+       },
+       {
+        "who": "ishai",
+        "say": "What kind of honey?"
+       },
+       {
+        "who": "yael",
+        "say": "Good honey. Yours. I'm a customer. Go."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "He brought the chalkboard to class! He's been thinking about it all day!"
+       },
+       {
+        "who": "oren",
+        "say": "Half a point for telling a falafel man to tell the truth. Generous grading."
+       }
+      ]
+     },
+     {
+      "location": "bar",
+      "action": "improv",
+      "with": "yael",
+      "text": "First try. Yael picks up an imaginary jar, weighs it, frowns. Ishai's hands are already apologising.",
+      "lines": [
+       {
+        "who": "yael",
+        "say": "How much?"
+       },
+       {
+        "who": "ishai",
+        "say": "Forty."
+       },
+       {
+        "who": "yael",
+        "say": "The stall next door sells the same honey for half."
+       },
+       {
+        "who": "ishai",
+        "say": "Oh. Then... twenty."
+       },
+       {
+        "who": "yael",
+        "say": "He also gives a spoon."
+       },
+       {
+        "who": "ishai",
+        "say": "Fifteen. And a spoon."
+       },
+       {
+        "who": "yael",
+        "say": "Hmm.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "Take it. Really. Sorry about the jar."
+       },
+       {
+        "who": "yael",
+        "say": "You just gave me your honey and apologised for it."
+       },
+       {
+        "who": "ishai",
+        "say": "It felt like the polite thing."
+       },
+       {
+        "who": "yael",
+        "say": "Again."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "oren",
+        "say": "From forty to free in nine seconds. A new record for the course."
+       },
+       {
+        "who": "zohar",
+        "say": "He apologised to a jar that doesn't EXIST."
+       }
+      ]
+     },
+     {
+      "location": "bar",
+      "action": "improv",
+      "with": "yael",
+      "text": "Second try. Ishai plants both hands on the crate and leans in like a man on a market poster.",
+      "lines": [
+       {
+        "who": "yael",
+        "say": "How much?"
+       },
+       {
+        "who": "ishai",
+        "say": "Forty."
+       },
+       {
+        "who": "yael",
+        "say": "Next door it's half."
+       },
+       {
+        "who": "ishai",
+        "say": "Next door? That man waters his honey! From the tap!"
+       },
+       {
+        "who": "yael",
+        "say": "Really?"
+       },
+       {
+        "who": "ishai",
+        "say": "No. I don't know. He has a sad moustache.",
+        "half": true
+       },
+       {
+        "who": "yael",
+        "say": "Now you're selling his moustache, not your honey."
+       },
+       {
+        "who": "ishai",
+        "say": "That was terrible."
+       },
+       {
+        "who": "yael",
+        "say": "It was loud. Loud isn't strong. Once more, and this time say less."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "A sad moustache! He's never even met this imaginary man!"
+       },
+       {
+        "who": "oren",
+        "say": "Loud isn't strong. Somebody write that on Gadi's door."
+       }
+      ]
+     },
+     {
+      "location": "bar",
+      "action": "improv",
+      "with": "yael",
+      "text": "Third try. Ishai stands behind the crate with his hands still. Yael lifts the jar again. When she pushes, he says nothing for five long seconds.",
+      "lines": [
+       {
+        "who": "yael",
+        "say": "How much?"
+       },
+       {
+        "who": "ishai",
+        "say": "Forty."
+       },
+       {
+        "who": "yael",
+        "say": "The stall next door sells the same honey for half."
+       },
+       {
+        "who": "ishai",
+        "say": "This one is mine. It costs this."
+       },
+       {
+        "who": "yael",
+        "say": "Forty? Really?"
+       },
+       {
+        "who": "ishai",
+        "say": "Forty."
+       },
+       {
+        "who": "yael",
+        "say": "...Fine. Forty.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "Thank you."
+       },
+       {
+        "who": "yael",
+        "say": "Did you hear that, everybody? He waited."
+       },
+       {
+        "who": "ishai",
+        "say": "The silence was very long."
+       },
+       {
+        "who": "yael",
+        "say": "Five seconds. It felt like a year, right?"
+       },
+       {
+        "who": "ishai",
+        "say": "Two years."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "oren",
+        "say": "He held a price for imaginary honey. Ruti should be nervous."
+       },
+       {
+        "who": "zohar",
+        "say": "The class is CLAPPING! Ishai, take a bow, you've earned one!"
+       }
+      ]
+     },
+     {
+      "location": "street",
+      "action": "talking",
+      "with": "yael",
+      "text": "Outside The Black Candle, early evening. Yael zips her jacket under the awning; Ishai stands with his hands in his pockets.",
+      "lines": [
+       {
+        "who": "yael",
+        "say": "Who's the stall next door?"
+       },
+       {
+        "who": "ishai",
+        "say": "A man from my year at school."
+       },
+       {
+        "who": "yael",
+        "say": "Did he always do better?"
+       },
+       {
+        "who": "ishai",
+        "say": "Always. Everything."
+       },
+       {
+        "who": "yael",
+        "say": "Then let him do better. You do yours."
+       },
+       {
+        "who": "ishai",
+        "say": "That's the homework?",
+        "half": true
+       },
+       {
+        "who": "yael",
+        "say": "Homework: say your price once. Then count to five in your head."
+       },
+       {
+        "who": "ishai",
+        "say": "Out loud I just stand there?"
+       },
+       {
+        "who": "yael",
+        "say": "You stand there. Like a man with good honey."
+       },
+       {
+        "who": "ishai",
+        "say": "Five seconds."
+       },
+       {
+        "who": "yael",
+        "say": "Don't cheat. No four."
+       },
+       {
+        "who": "ishai",
+        "say": "Next Thursday, then."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "'Like a man with good honey.' I'm putting it on a mug."
+       },
+       {
+        "who": "oren",
+        "say": "Count to five. Tomorrow we find out if he can do it with a real client."
+       }
+      ],
+      "update": {
+       "memory": "Course two, lesson 3: the honey stall. Gave it away, then shouted, then held forty and waited. A man from his year 'always did better'. Homework: price once, count to five.",
+       "mood": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "1224-tomer-send",
+   "startAt": "2026-12-24T21:00:00+02:00",
+   "deadlineAt": "2026-12-24T23:30:00+02:00",
+   "location": "bar",
    "with": "Tomer (tomer)",
-   "goal": "Home from the Pump House (engine), Ishai gets a text from Tomer: was it nice, did she say anything. He calls Tomer back. Tomer wants every detail; Ishai tells him Noa asked whether he is angry with her and thought he was sick. Tomer groans. Ishai says: tomorrow, text her one line, that the bus song was good. Tomer admits he has listened to it thirty times. 'Then write thirty.' Nothing is said to Noa tonight.",
-   "teaser": "Tomer texts after the Pump House: was it nice?",
-   "forceText": "Tomer texts and Ishai calls him back: Noa thought Tomer was sick; write her one line about the bus song.",
-   "forceAction": "phoning",
+   "goal": "Thursday night out at The Black Candle with Tomer (Falafel stays home); Kobi is tipsy at the darts. Tomer has written his one line to Noa and not sent it. Phone face up between their beers, he reads drafts ('Hi. Not sick. The bus song was good.'); they argue about 'not sick', 'thirty' and a dot. Ishai reaches over and presses send: 'The bus song was good.' Noa answers 'Which part?' and Tomer, after a panic, writes 'the second chorus', which is true. Later Noa writes that it's the best part, bus 4 every morning; Tomer remembers the number now. For tomorrow's Shabbat: bring wine, not a speech. Nothing is said to Noa beyond the song; nobody says love.",
+   "teaser": "Tomer's one line to Noa is written. Sending it is another thing",
+   "forceText": "At The Black Candle Tomer's text to Noa sits unsent on the bar. Ishai reaches over and presses send.",
+   "forceAction": "talking",
    "forceWith": "tomer",
    "forceLines": [
     {
-     "who": "ishai",
-     "say": "She asked if you're angry with her. She thought you were sick."
+     "who": "tomer",
+     "say": "What did you do?!"
     },
     {
-     "who": "tomer",
-     "say": "Sick. Great. Fantastic."
+     "who": "ishai",
+     "say": "Sent it."
     }
    ],
    "forceCommentary": [
     {
      "who": "zohar",
-     "say": "Thirty listens to one bus song. That's not a crush, that's a lifestyle."
-    },
-    {
-     "who": "oren",
-     "say": "Ishai, coaching love by phone. Results not guaranteed."
+     "say": "HE PRESSED SEND! Our Ishai just pressed someone else's send!"
     }
    ],
    "preview": {
     "moments": [
      {
-      "location": "apartment",
-      "action": "phoning",
+      "location": "bar",
+      "action": "talking",
       "with": "tomer",
-      "message": {
-       "from": "tomer",
-       "kind": "text",
-       "say": "So? Was it nice? Did she say anything? Don't answer. Answer."
-      },
-      "text": "Home from the Pump House, Ishai hangs his jacket on the hook. His phone buzzes with a text from Tomer; he reads it and calls him back.",
+      "text": "Thursday night at The Black Candle. Tomer has his phone face up on the bar between their two beers. Behind them Kobi is already loud at the darts.",
       "lines": [
        {
         "who": "tomer",
-        "say": "You called. That means something happened."
+        "say": "Don't look at it."
        },
        {
         "who": "ishai",
-        "say": "Nothing happened. We looked at pictures."
+        "say": "You put it in the middle."
        },
        {
         "who": "tomer",
-        "say": "Which pictures?"
+        "say": "So we can not look at it together."
        },
        {
         "who": "ishai",
-        "say": "Roads. Green ones. She liked a small mountain."
+        "say": "Did you write?"
        },
        {
         "who": "tomer",
-        "say": "A small mountain. Okay. Did she say my name?"
+        "say": "I wrote. I didn't send."
        },
        {
         "who": "ishai",
-        "say": "She asked if you're angry with her."
+        "say": "Read it."
        },
        {
         "who": "tomer",
-        "say": "Angry? Why would I be angry?"
+        "say": "'Hi. Not sick. The bus song was good.'"
        },
        {
         "who": "ishai",
-        "say": "Four hundred metres, Tomer. Not a word."
+        "say": "That's good."
        },
        {
         "who": "tomer",
-        "say": "I was thinking!"
+        "say": "'Not sick' is too much."
        },
        {
         "who": "ishai",
-        "say": "She thought you were sick."
+        "say": "Then delete 'not sick'.",
+        "half": true
        },
        {
         "who": "tomer",
-        "say": "Sick. Great. Fantastic."
+        "say": "Then it's just 'the bus song was good'. Like a review."
        },
        {
         "who": "ishai",
-        "say": "Text her. One line."
+        "say": "It is a review."
+       },
+       {
+        "who": "tomer",
+        "say": "Thirty listens isn't a review. It's a confession."
+       },
+       {
+        "who": "ishai",
+        "say": "Then don't write thirty."
+       },
+       {
+        "who": "tomer",
+        "say": "You told me to write thirty!"
+       },
+       {
+        "who": "ishai",
+        "say": "I was tired."
        }
       ],
       "commentary": [
        {
         "who": "zohar",
-        "say": "'Don't answer. Answer.' The whole of Tomer in four words."
+        "say": "The phone is face UP. That's Tomer's version of a love letter."
        },
        {
         "who": "oren",
-        "say": "She thought he was sick. In a sense, she's right."
+        "say": "A three-sentence text, edited like a peace treaty."
        }
       ]
      },
      {
-      "location": "apartment",
-      "action": "phoning",
+      "location": "bar",
+      "action": "talking",
       "with": "tomer",
-      "text": "Ishai sits on the edge of the bed with the phone, Falafel's head on his knee.",
+      "text": "Tomer types, deletes, types. Ishai reaches over and presses send before Tomer can pull the phone away. A moment later it buzzes.",
       "lines": [
        {
         "who": "tomer",
-        "say": "Now? It's ten o'clock."
+        "say": "What did you do?!"
        },
        {
         "who": "ishai",
-        "say": "Tomorrow, then."
+        "say": "Sent it."
        },
        {
         "who": "tomer",
-        "say": "What do I write? 'Hi, I'm not sick'?"
+        "say": "Which version?!"
        },
        {
         "who": "ishai",
-        "say": "Write that the bus song was good."
+        "say": "'The bus song was good.'"
        },
        {
         "who": "tomer",
-        "say": "Then she'll know I listened to it forty times."
+        "say": "With a dot? Was there a dot?"
        },
        {
         "who": "ishai",
-        "say": "Did you?"
+        "say": "There was a dot."
        },
        {
         "who": "tomer",
-        "say": "Thirty."
+        "say": "A dot is cold! A dot is a lawyer!"
        },
        {
         "who": "ishai",
-        "say": "Then write thirty."
+        "say": "It's a dot, Tomer.",
+        "half": true
        },
        {
         "who": "tomer",
-        "say": "You're a terrible coach."
+        "say": "She's typing. She's typing."
        },
        {
         "who": "ishai",
-        "say": "Goodnight, Tomer."
+        "say": "Breathe."
        },
        {
         "who": "tomer",
-        "say": "Goodnight. Thirty. Okay. Thirty."
+        "say": "'Which part?' She wrote 'which part?'"
+       },
+       {
+        "who": "ishai",
+        "say": "So answer her."
+       },
+       {
+        "who": "tomer",
+        "say": "Which part... the part where she sings."
+       },
+       {
+        "who": "ishai",
+        "say": "Write the second chorus."
+       },
+       {
+        "who": "tomer",
+        "say": "The second chorus. Okay. That's true, actually."
        }
       ],
       "commentary": [
        {
         "who": "zohar",
-        "say": "Thirty listens to one bus song. That's not a crush, that's a lifestyle."
+        "say": "HE PRESSED SEND! Our Ishai just pressed someone else's send!"
        },
        {
         "who": "oren",
-        "say": "Ishai, coaching love by phone. Results not guaranteed."
+        "say": "'A dot is a lawyer.' Tomer has been texting wrong his whole life."
        }
       ]
+     },
+     {
+      "location": "bar",
+      "action": "talking",
+      "with": "tomer",
+      "text": "Later. Kobi has given up on the darts and leans on the bar offering lottery numbers to strangers. Tomer reads the screen for the fifth time.",
+      "lines": [
+       {
+        "who": "tomer",
+        "say": "She wrote back. 'Best part. Bus 4, every morning.'"
+       },
+       {
+        "who": "ishai",
+        "say": "There you go."
+       },
+       {
+        "who": "tomer",
+        "say": "Bus 4. She remembers the number."
+       },
+       {
+        "who": "ishai",
+        "say": "Everybody remembers their bus."
+       },
+       {
+        "who": "tomer",
+        "say": "I didn't. Now I do."
+       },
+       {
+        "who": "ishai",
+        "say": "So. Done. One line."
+       },
+       {
+        "who": "tomer",
+        "say": "Two lines. Mine was two.",
+        "half": true
+       },
+       {
+        "who": "ishai",
+        "say": "Tomorrow, candles. She'll be there."
+       },
+       {
+        "who": "tomer",
+        "say": "And me. Do I bring something?"
+       },
+       {
+        "who": "ishai",
+        "say": "Wine. Not a speech."
+       },
+       {
+        "who": "tomer",
+        "say": "No speech. Wine. Red?"
+       },
+       {
+        "who": "ishai",
+        "say": "Red. And sit where you sit."
+       }
+      ],
+      "commentary": [
+       {
+        "who": "zohar",
+        "say": "Bus 4! She remembers the BUS NUMBER! Oren, I need a minute."
+       },
+       {
+        "who": "oren",
+        "say": "Wine, not a speech. Best advice Ishai has given all year. Including to himself."
+       }
+      ],
+      "update": {
+       "memory": "Ishai pressed send for me at The Black Candle: 'The bus song was good.' She asked which part. Second chorus. Shabbat tomorrow at his place: wine, no speech.",
+       "mood": 1
+      }
      }
     ]
    }
@@ -765,130 +1198,137 @@
  ],
  "overrides": [],
  "texture": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "hosts": [
-   "Wednesday. Lecture at eleven, art at eight. The man's week has more structure than mine.",
-   "Today's lecture: Neutral Moresnet. A tiny country nobody wanted. Ishai, relate much?",
-   "Ishai has curls now. Since yesterday. Nobody has said a word. Yet.",
-   "Third at trivia last night. Fifteen out of thirty. Half a brain, as a team.",
-   "Tomer walked Noa home in total silence. Four hundred metres of nothing.",
-   "Mrs. Levi's door is open again this afternoon. For the cats, she says.",
-   "Moti says knock with nothing. In this building that's a radical act.",
-   "Gallery night tonight at the Pump House. 'Second Roads'. Noa is going with him.",
-   "Tomorrow Erez has his call with Ruti. Today Ishai pretends tomorrow doesn't exist.",
-   "Ishai still at thirty-eight hundred. The man has found a number and married it.",
-   "Moshe the basil, day four in Jaffa soil. Thriving. Smug, even.",
-   "Falafel walked, fed, and judging. A full-time job.",
-   "A tiny neutral country with a zinc mine. Dr. Sasson's dream date.",
-   "Avi's fryer is on, so all is right with Herzl Street.",
-   "Noa early? I'll believe it when I see the clementines.",
-   "The Pump House board says ART. Hagit wrote it in capitals, so it's serious.",
-   "Twenty shekels on one espresso. Erez tips like a man with something to prove.",
-   "If Tomer writes that text, I'll eat Oren's tie.",
-   "Somewhere, Gadi is calling something 'tiny'. Something that is not tiny.",
-   "Ishai in December: same jacket, new curls, old prices.",
-   "Mrs. Levi's game show is at seven-thirty. The building goes quiet like a stadium.",
-   "Second Roads. Sounds like what Ishai takes every time he could say something.",
-   "Cold in Tel Aviv today. Locals are wearing their Siberia coats.",
-   "Two lectures down this week. One trivia, one gallery. Ishai, the cultural athlete.",
-   "Dana runs the quiz, Noa runs the gossip, Mrs. Levi runs the building."
+   "Thursday. Improv at five, a night out after. Ishai's busiest day is the one he spends talking.",
+   "Today Erez talks to Ruti. Ishai is not on the call. He knows exactly when it is anyway.",
+   "Mrs. Levi's door is open. Ishai's hands are empty. That's the whole plan, and it's working.",
+   "Curls, day three. The building has accepted them. Moti has not been consulted.",
+   "Tomer has a text to send. One line. He's been carrying it like a fridge.",
+   "Second Roads last night. Noa liked the small mountain. Ishai stood too close to everything.",
+   "Mr. Zelig is on his bench. If Ishai sits there, somebody is getting advice.",
+   "Gadi says 'tiny' when it's big and 'busy' when it's Thursday.",
+   "Improv tonight. Last week a queue. Yael never tells them the exercise first.",
+   "Falafel had his walk. Falafel had his kibble. Falafel would like a pigeon. Falafel will not get a pigeon.",
+   "Moshe the basil, week one in Jaffa soil. He's taller. He's insufferable about it.",
+   "Thirty-eight hundred. The number hasn't moved since Saturday. Neither has Ruti.",
+   "Somewhere in this city a man in a nice jacket is being charming on the phone.",
+   "Christmas Eve in Jaffa, a normal Thursday on Herzl Street. Avi's fryer doesn't do holidays.",
+   "Shabbat tomorrow. Noa and Tomer at one table. Ishai has a small table.",
+   "Dana counts tips. Dana counts cups. Dana, it turns out, counts other things too.",
+   "Cool and clear tonight. Jacket weather. Ishai remembered his jacket. Twice in one week.",
+   "Kobi is at the darts. By ten he'll be at everybody else's table.",
+   "If Tomer sends that text tonight, I'm buying the whole bar a Cooola.",
+   "Count to five. Sounds easy. Try it with a client on the line.",
+   "The Black Candle by day is a classroom. By night it's a confession booth with beer.",
+   "Lior has started a second book. The hero, he says, is a man who says no to coffee.",
+   "Avi's menu: three words. Avi's opinions: unlimited.",
+   "Nap at half past two. Ishai's Thursday has a schedule a toddler would envy.",
+   "A Thursday leaf. Write that down. It'll matter later. Or it won't. It's a leaf."
   ],
   "radio": [
-   "Radio Herzl 88.2, Wednesday, and the wind has opinions today.",
-   "Cool and partly cloudy, chilly tonight. Bring the scarf your aunt made.",
-   "Midweek. The hump. We're on top of it now, it's all downhill from here.",
-   "A listener asks: is it rude to knock with nothing? We say: knock.",
-   "Line 88 running on time this morning. Somebody check on the driver.",
-   "Still Hanukkah doughnuts in the bakeries? Two weeks late. Eat them anyway.",
-   "Tonight across the park there's art at the old pump hall. Go and look at walls.",
-   "Some tunes for your desk. Some tunes for your dog. Same tunes.",
-   "If you're waiting for an email, stop refreshing. It won't come faster.",
-   "Weather at sunset: pink, then cold. The usual Tel Aviv drama.",
-   "Coming up: songs for people who walk home the long way."
+   "Radio Herzl 88.2, Thursday, and the weekend is close enough to smell.",
+   "Clear and cool today, fifteen this evening. Thursday night jacket, trust us.",
+   "To everyone in Jaffa lighting up a tree tonight: good evening from Herzl Street.",
+   "A listener asks how to wait for news without checking the phone. We'll tell you after this song.",
+   "Line 88 is running early this morning. Early. We checked twice.",
+   "Clementine season is here. The good ones. Three kilo for the price of a bad mood.",
+   "Thursday night out? Drink water between drinks. Your Friday will thank you.",
+   "Some honey-slow tunes for your afternoon. No discounts on these.",
+   "Shabbat begins tomorrow at four twenty-two. Candles, challah, and turn this down.",
+   "Somebody out there is writing a text and deleting it. This one's for you.",
+   "Overnight it gets chilly. Your dog knows. Let him on the bed.",
+   "Radio Herzl: we say our price once. Then we play a song."
   ],
   "mutter": {
    "zelig": [
-    "Wednesday pigeons are slower. They've seen the week.",
-    "A country with no army and a zinc mine. Sounds peaceful.",
-    "A man who brings nothing brings himself. Not bad.",
-    "Cold. The ducks don't mind. Ducks never mind."
+    "Thursday bread. Slightly old. The pigeons don't complain.",
+    "A phone is a stone you keep turning over.",
+    "Lunch. Then everything else.",
+    "The duck is back. Same duck. Different mood."
    ],
    "michal": [
-    "Midweek legs. Push through.",
-    "Intervals today. The treadmill knows my name."
+    "Thursday legs. Then Friday off. Earned.",
+    "Run club tomorrow at seven. I'll send the link. I won't come."
    ],
    "sivan": [
-    "Wednesday is upper body. Wednesday is always upper body.",
-    "The quiz people looked tired this morning."
+    "Thursday is core. Every Thursday is core.",
+    "Quiz people again. They really should stretch."
    ],
    "lior": [
-    "Chapter ten. Someone photographs a chalkboard. Why?",
-    "The man with the big tips came twice. I'm counting.",
-    "Third place. Respectable. Forgettable. Like my second novel."
+    "Second book, page one. This time the coffee man says no.",
+    "The big tipper didn't come today. I noticed.",
+    "A leaf on his cup again. I write what I see."
    ],
    "kobi": [
-    "Wednesday. Pump hall night. Too much art, not enough beer.",
-    "They hang paintings and nobody drinks. Strange people.",
-    "Lottery yesterday. Close. Two numbers off. Four numbers off."
+    "Thursday! The real weekend starts today.",
+    "Lottery system, version nine. This one's different.",
+    "The electrician with the face is texting. Look at him sweat.",
+    "Darts are fixed. The board is crooked. I'm not drunk."
    ]
   },
   "overheard": {
    "street": [
-    "...he photographed the menu, who photographs a menu...",
-    "...it's cold, I don't care what the app says...",
-    "...the barber did WHAT to your hair...",
-    "...the eighty-eight was early, early, I almost missed it..."
+    "...it's Christmas in Jaffa, they put a tree by the clock tower...",
+    "...he said 'half price' like it's a compliment...",
+    "...no, the eighty-eight, not the eighteen...",
+    "...Thursday, I don't cook on Thursdays..."
    ],
    "park": [
-    "...we'll cut through to the pump hall, it's faster...",
-    "...he said he'd call and then he texted, which is worse...",
-    "...look, the cat is sitting on the bench again..."
+    "...don't feed them, they'll follow you home...",
+    "...he's been sitting on that bench since nine...",
+    "...a call about a call, can you imagine..."
    ],
    "cafe": [
-    "...third place is still a place...",
-    "...a new logo, half price, can you imagine...",
-    "...she draws the leaf without even looking..."
+    "...two flat whites, one with oat, one with nothing...",
+    "...she draws them without looking, it's a skill...",
+    "...he keeps refreshing, poor guy..."
    ],
    "market": [
-    "...clementines, the first good ones, three kilo...",
-    "...cabbage again? Every week cabbage..."
+    "...clementines, the sweet ones, from the north...",
+    "...honey, real honey, not the cheap one next door..."
    ]
   },
   "chat": [
    {
-    "at": "09:45",
+    "at": "09:50",
     "who": "Moti",
-    "say": "Roof pump: Sunday the man comes. Water off from 9 to 11. Fill a kettle."
+    "say": "Reminder: Sunday 9 to 11 no water. The pump man is coming. Fill what you can."
    },
    {
-    "at": "10:10",
+    "at": "10:05",
     "who": "Apt 7",
-    "say": "Two hours without water on a Sunday?? Fine. For pressure I will suffer."
+    "say": "Can we fill the bathtub? Asking for my plants."
    },
    {
-    "at": "13:30",
-    "who": "Apt 1",
-    "say": "Who was laughing in the corridor at one o'clock? Not complaining. Just asking."
+    "at": "10:07",
+    "who": "Moti",
+    "say": "Fill whatever you want. Just don't flood Apt 2."
    },
    {
-    "at": "13:34",
+    "at": "13:40",
     "who": "Mrs. Levi",
-    "say": "Me. With a guest. It's allowed."
+    "say": "Who has a big bucket to lend? Not for me. For Sunday."
    },
    {
-    "at": "16:20",
-    "who": "Committee",
-    "say": "Reminder: 120 for the pump. Thank you to those who paid. You know who you are."
-   },
-   {
-    "at": "19:25",
-    "who": "Mrs. Levi",
-    "say": "My program in five minutes. No drilling please."
-   },
-   {
-    "at": "22:10",
+    "at": "13:44",
     "who": "Apt 2",
-    "say": "Whoever is laughing on the phone on the second floor, goodnight to you too."
+    "say": "I have two. Knock."
+   },
+   {
+    "at": "17:30",
+    "who": "Committee",
+    "say": "Somebody left a crate in the stairwell. Is it yours?"
+   },
+   {
+    "at": "19:20",
+    "who": "Mrs. Levi",
+    "say": "My program at 7:30. Thursday is the final. Quiet please."
+   },
+   {
+    "at": "22:15",
+    "who": "Apt 1",
+    "say": "Thursday people, please close the downstairs door. It bangs."
    }
   ]
  }
