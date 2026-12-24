@@ -1331,9 +1331,13 @@ function buildMessages(s, clock, now, goal, opt = {}) {
       ? `It is late (${clock.label.slice(-5)}); he goes to bed at about ${hm5(night.bed)}. He is tired: guests say goodnight and leave, he winds down (bathroom, glass of water) and goes to bed — "sleeping" in this or the next moment.`
       : `It is late (${clock.label.slice(-5)}); he goes to bed at about ${hm5(night.bed)}. He heads home now, place by place, to go to bed.`) : "",
     awake && night.out && sMs < night.bed - 60 * 60000 && storyClock(sMs).hour >= 18 ? `It is Thursday: his night out. He stays up late (bed at about ${hm5(night.bed)}): no early night, no winding down before midnight.` : "",
-    last.action === "sleeping" && !asleepAt(sMs) && !inNap(s, sMs) ? (nap && sMs >= nap.to && sMs < nap.to + 3 * 3600000
+    last.action === "sleeping" && !asleepAt(sMs) && !inNap(s, sMs) ? (lateAt(sMs)
+      ? `He has gone to bed for the night (${clock.label.slice(-5)}): he stays "sleeping". It is NOT morning.`
+      : nap && sMs >= nap.to && sMs < nap.to + 3 * 3600000
       ? `He wakes up from his afternoon nap now (action "waking"): a bit groggy, then back to the day.`
-      : `It is morning (${clock.label.slice(-5)}): he wakes up now (action "waking"), slowly, and starts the day.`) : "",
+      : storyClock(sMs).hour >= 6 && storyClock(sMs).hour < 15
+      ? `It is morning (${clock.label.slice(-5)}): he wakes up now (action "waking"), slowly, and starts the day.`
+      : `He dozed off, but it is still only ${clock.label.slice(-5)}, not morning: he gets up again and goes on with his evening (no breakfast, no "good morning").`) : "",
     awake && nap && sMs < nap.from && sMs >= nap.from - SLEEP.napWarn * 60000 ? `At ${hm5(nap.from)} he lies down for his afternoon nap (until about ${hm5(nap.to)}): by then he is home and alone (a guest leaves, he heads home). Don't start anything new.` : "",
     (() => { const run = sameRun(evs), cap = RUN_CAP[last.action]; if (!cap || last.with || run < Math.max(3, cap - 1)) return "";
       return run >= cap
@@ -1908,6 +1912,15 @@ function validate(raw, s, last, allowNew, goal, allowNoHosts, planned = false) {
     if (night && (last.action === "sleeping" || BATH_ACTIONS.includes(last.action) && s.events.slice(-3).some(e => e.action === "sleeping")) && ev.location === "apartment" && !LATE_OK.includes(ev.action)) {
       if (!allowNoHosts) return { ev, problem: `he is asleep for the night: keep him "sleeping" (a short bathroom or water trip is the only exception)` };
       ev.action = "sleeping"; ev.with = null; ev.lines = []; ev.text = ev.text && /sleep|dream|snor|turns over|blanket/i.test(ev.text) ? ev.text : "Ishai sleeps on, breathing slowly."; } }
+  // no early nights: he only falls asleep at bedtime or nap time, and only wakes up out of a sleep (or in the morning)
+  { const vMs = Date.now() + DELAY_MIN * 60000, hr = storyClock(vMs).hour, down = ["sleeping", "waking"].includes(last.action);
+    const early = ev.action === "sleeping" && last.action !== "sleeping" && !bedSoon(vMs) && !inNap(s, vMs);
+    const falseMorning = ev.action === "waking" && !down && !(hr >= 6 && hr < 15);
+    if ((early || falseMorning) && !planned && !goal) {
+      if (!allowNoHosts) return { ev, problem: early ? `it is only ${hm5(vMs)}, long before bedtime (${hm5(sleepOf(vMs).bed)}): he does not go to sleep yet` : `it is ${hm5(vMs)}, not morning, and he has not been asleep: he does not "wake up"` };
+      ev.action = "idle"; ev.lines = [];
+      ev.text = ev.location === "apartment" ? "Ishai stretches and potters about the flat." : "Ishai stands a moment, taking things in.";
+    } }
   if (ev.with && BATH_ACTIONS.includes(ev.action)) ev.with = null; // the guest waits outside
   if (ev.delivery && ev.location !== "apartment") ev.delivery = false;   // the courier comes to his door
   if (!ev.delivery && ev.location === "apartment" && /\bate ?bite\b/i.test(ev.text) && /\b(courier|rings|knock|at the door|arrives|delivered|hands (him|over))\b/i.test(ev.text)) ev.delivery = true;
