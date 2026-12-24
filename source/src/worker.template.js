@@ -1823,7 +1823,7 @@ function validate(raw, s, last, allowNew, goal, allowNoHosts, planned = false) {
     ev.commentary = [...cm.filter(c => c.pre).slice(0, 2), ...cm.filter(c => !c.pre).slice(0, hostsSports(s) ? HOSTS_MAX : 2)]; }   // sports style (v260): up to 3, with "after" and "hype"   // "pre": the hosts' setup before a scene's first line
   if (o.feel && typeof o.feel === "object") { const fw = str(o.feel.who, 30).toLowerCase(), fm = str(o.feel.mood, 14).toLowerCase();   // a mood the story sets mid-scene (body language at once)
     if ((fw === "ishai" || fw === ev.with) && CAST_MOODS.includes(fm) && !LOCALS[fw]) ev.feel = { who: fw, mood: fm, why: str(o.feel.why, 100) }; }
-  if (o.change) { const c = stuffClean(o.change, ev, s); if (c) ev.change = c; }   // v297: bought, moved, thrown out, a new look
+  if (planned && o.change) { const c = stuffClean(o.change, ev, s); if (c) ev.change = c; }   // v297: bought, moved, thrown out, a new look
   if (o.need && typeof o.need === "object" && !planned) { const nk = str(o.need.kind, 10).toLowerCase();   // v286: the story asks for a new person or place (growNeed() makes it)
     if (nk === "person" && str(o.need.role, 60).length >= 3) ev.need = { kind: "person", role: str(o.need.role, 60), at: str(o.need.at, 30) || null, why: str(o.need.why, 160) };
     else if (nk === "place" && str(o.need.type, 40).length >= 3) ev.need = { kind: "place", type: str(o.need.type, 40), near: str(o.need.near, 40) || null, why: str(o.need.why, 160) }; }
@@ -7891,16 +7891,6 @@ function stuffRestyle(s, c, storyMs) {
   k.news.push({ who: c.who, what: lookWords(c), t: storyMs, seen: false }); if (k.news.length > 8) k.news.shift();
   k.last.other = storyMs;
 }
-function stuffRandomLook(s) {
-  const all = Object.values(s.cast).filter(p => restylable(p) && !stuffSeen(s, p.id)); if (!all.length) return null;
-  const p = pickOf(all), L = p.look, fem = p.gender === "f" || ["long", "bun", "bob", "ponytail", "braids", "pigtails"].includes(L.hair) || L.top === "dress";
-  const what = pickOf(L.hair === "bald" ? ["shirt", "hat"] : ["hair", "hairColor", "shirt", "shirt", "hat"]), c = { who: p.id };
-  if (what === "hair") c.hair = pickOf((fem ? HAIR_F : HAIR_M).filter(h => h !== L.hair));
-  else if (what === "hairColor") c.hairColor = pickOf(DYES.filter(h => h !== L.hairColor));
-  else if (what === "shirt") { c.shirt = pickOf(LOOK.cloth.filter(h => h !== L.shirt)); c.top = pickOf(["tshirt", "shirt", "polo", "hoodie", "sweater", "stripes", "jacket"]); }
-  else { c.hat = L.hat && L.hat !== "none" ? "none" : pickOf(["cap", "beanie", "bucket", "headband"]); c.hatColor = pickOf(LOOK.cloth); }
-  return c;
-}
 // after every moment (no AI)
 function stuffAfter(s, ev, e, storyMs) {
   const k = stuffOf(s), said = [];
@@ -7914,17 +7904,9 @@ function stuffAfter(s, ev, e, storyMs) {
   k.me = k.me.filter((o, i) => o.top || o.shirt || o.hat || storyMs - o.day < 35 * DAY_MS).slice(-12);
   const quiet = ["lecture", "film", "sleeping", "trivia", "gallery", "concert"].includes(e.action);
   let line = ev.change ? stuffApply(s, ev.change, e, storyMs) : null;
-  // nothing for a while and he is out shopping: something happens anyway
-  if (!line && !quiet && !ev.lenFixed && SHOPS_AT.includes(e.location) && storyMs - (k.last.buy || 0) > 4 * DAY_MS && storyMs - (k.last.cloth || 0) > DAY_MS && Math.random() < .5) {
-    const items = Object.keys(THINGS).filter(i => freeSpot(k, THINGS[i]) && !k.things.some(t => !t.gone && t.kind === i));
-    const c = storyMs - (k.last.hair || 0) > 24 * DAY_MS ? { kind: "wear", hair: pickOf(["buzz", "curly", "side", "spiky", "long"]) }
-      : items.length && Math.random() < .7 ? { kind: "buy", item: pickOf(items), color: pickOf(LOOK.cloth) } : { kind: "wear", shirt: pickOf(LOOK.cloth), top: pickOf(["shirt", "polo", "hoodie", "sweater", "stripes"]) };
-    line = stuffApply(s, c, e, storyMs);
-  }
   if (line) said.push({ who: Math.random() < .5 ? "zohar" : "oren", say: line });
   // the others' new looks: only while nobody can see them change
   for (const c of k.pending.slice()) if (!stuffSeen(s, c.who)) { stuffRestyle(s, c, storyMs); k.pending = k.pending.filter(p => p !== c); }
-  if (storyMs - (k.last.other || 0) > 2 * DAY_MS) { const c = stuffRandomLook(s); if (c) stuffRestyle(s, c, storyMs); }
   for (const n of k.news) if (!n.seen && e.with === n.who && s.cast[n.who]) { n.seen = true; n.seenAt = storyMs; said.push({ who: "zohar", say: "Look at " + s.cast[n.who].name + ": " + n.what + "!" }); }
   if (said.length && !quiet) e.commentary = [...(e.commentary || []), ...said.slice(0, 2)];
 }
@@ -7932,11 +7914,8 @@ function stuffAfter(s, ev, e, storyMs) {
 function stuffNote(s, loc, now) {
   const k = stuffOf(s), have = k.things.filter(atHome).map(t => t.color + " " + t.kind);
   const news = k.news.filter(n => now - n.t < 3 * DAY_MS && s.cast[n.who]).slice(-3).map(n => s.cast[n.who].name + " has " + n.what);
-  const can = [];
-  if (SHOPS_AT.includes(loc)) can.push(`{"kind":"buy","item":one of ${Object.keys(THINGS).join("/")},"color":"red"}`, `{"kind":"wear","shirt":"blue","top":"hoodie"} or "hat":"cap" (new clothes) or "hair":"buzz" / "hairColor":"blonde" (a haircut or dye)`);
-  if (loc === "apartment") { if (have.length) can.push(`{"kind":"move","item":"..."}`, `{"kind":"toss","item":"..."} (throwing it out)`); can.push(`{"kind":"wear","hair":"buzz"} (a haircut at home)`); }
-  can.push(`{"kind":"look","who":"cast id","hairColor":"pink"} (someone NOT in this scene changes their look; it shows next time he sees them)`);
-  return `\n- HIS THINGS at home: ${have.join(", ") || "nothing extra yet"}.${news.length ? " NEW LOOKS (someone may mention it once): " + news.join("; ") + "." : ""} Now and then, when it comes naturally (not most moments), one moment may carry "change": ${can.join(" or ")}. Say it in the lines when Ishai does it.`;
+  // v299: only the planner changes things (planned moments); the live writer just knows about them
+  return have.length || news.length ? `\n- HIS THINGS at home: ${have.join(", ") || "nothing extra"}.${news.length ? " NEW LOOKS (someone may mention it once): " + news.join("; ") + "." : ""} Nothing new is bought, thrown out or restyled unless a planned scene does it: never say it happened.` : "";
 }
 function stuffPublic(s) { const k = stuffOf(s); return { things: k.things.map(t => ({ n: t.n, kind: t.kind, color: t.color, spot: t.spot, from: t.from, bought: t.bought, home: t.home, moved: t.moved, gone: t.gone, left: t.left })), me: k.me.map(o => ({ eff: o.eff, day: o.day, hair: o.hair, hairColor: o.hairColor, top: o.top, shirt: o.shirt, hat: o.hat, hatColor: o.hatColor })) }; }
 
