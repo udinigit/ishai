@@ -50,6 +50,14 @@ const WMO = { 0: "clear sky", 1: "mostly clear", 2: "partly cloudy", 3: "overcas
 // how long until a need starts nagging (hours)
 const NEED_H = { eat: 5, drink: 3, bathroom: 4, shower: 26 };
 const NEEDS = { watching: "tv", listening: "radio" }; // actions that need an item
+const ABROAD = /*__ABROAD__*/null;   // narration that puts him somewhere the show doesn't have (source/plancheck.mjs)
+// a planned scenario that can't happen is rejected whole, never moved somewhere else and played
+const unreal = m => !!m && ((m.location && !LOCATIONS[m.location]) || ABROAD.test(String(m.text || "")));
+const unrealGoal = g => (g.fromPlan && g.where && !LOCATIONS[g.where]) || ABROAD.test(String(g.forceText || "")) || (g.script || []).some(unreal);
+function rejectGoal(s, g, now) {
+  s.planRejected = [...(s.planRejected || []), { at: now, id: g.id, goal: String(g.goal || "").slice(0, 120) }].slice(-8);
+  g.unlock = null; finishGoal(s, g, "rejected", now);
+}
 // how many moments in a row (alone, same place) an activity may run before the story must move on
 const RUN_CAP = { eating: 4, drinking: 3, idle: 4, cooking: 6, bathroom: 2, showering: 3, phoning: 0, talking: 0, walking: 4, waking: 2,
   exercising: 8, reading: 12, working: 20, gaming: 15, watching: 15, listening: 15 };
@@ -353,7 +361,7 @@ export default {
         artNeeded: (s.director || []).filter(g => g.status === "needs-art").map(g => ({ id: g.id, art: g.art, createdAt: g.createdAt })),
         sleep: (() => { try { return sleepHealth(s, Date.now()); } catch (e) { return { err: String(e && e.message || e) }; } })(),
         pacing: (() => { try { return pacingHealth(s, Date.now()); } catch (e) { return { err: String(e && e.message || e) }; } })(),
-        homeLife: s.homeLife || null, homeErr: s.homeErr || null, outings: s.outings ? { n: s.outings.n, log: s.outings.log, lastRoll: s.outings.lastRoll || null } : null, outingErr: s.outingErr || null, autoFixErr: s.autoFixErr || null,
+        homeLife: s.homeLife || null, homeErr: s.homeErr || null, outings: s.outings ? { n: s.outings.n, log: s.outings.log, lastRoll: s.outings.lastRoll || null } : null, outingErr: s.outingErr || null, autoFixErr: s.autoFixErr || null, planRejected: s.planRejected || [],
         usage: s.usage ? { ...s.usage, neuronsEst: neuronsOf(s.usage) } : null, comingUp: comingUpText(s, Date.now(), 8) || null, drama: { secrets: secretsNow(now).length, hook: !!planFor("hook", now), previously: !!planFor("previously", now) }, hostsStyle: hostsSports(s) ? "sports" : "classic", hostsLang: hostsHe(s) ? "he" : "en", approve: approveOf(s), castAuto: s.castAuto || null, grown: growHealth(), town: townHealth(), growth: { ...growStepHealth(s, Date.now()), waiting: await growWaitN(env) }, talk: s.talkBrake ? "short (brake: " + s.talkBrake + ")" : "full (14-22 lines, two halves)",
         block: s.queue ? { left: s.queue.items.length, writer: s.queue.writer } : null, course: courseHealth(s), arena: arenaHealth(s), poker: pokerHealth(s), trivia: triviaHealth(s), cinema: cinemaHealth(s), kitchen: kitchenHealth(s), cast: castHealth(s), auditions: { cardErr: s.audCardErr || null, cardTries: s.audCardTry || {}, readErr: s.audReadErr || null, readTries: s.audReadTry || {}, lifeErr: s.memberErr || null }, life: (s.life || []).slice(-6),
         writersSetup: env.GEMINI_API_KEY ? { story: "gemini (" + (s.geminiModel || geminiModel || env.GEMINI_MODEL || "not picked yet") + "), when busy " + (env.GEMINI_BACKUP ? "gemini (" + env.GEMINI_BACKUP + ")" : "the other Gemini Flash models") + ", then Cloudflare", hosts: hostsByGemini(s) ? "gemini, backup Cloudflare" : "Cloudflare, backup gemini", geminiPausedUntil: Date.now() < (s.geminiOutUntil || 0) ? s.geminiOutUntil : null, geminiLastError: (s.geminiErrs || []).slice(-1)[0] || null, geminiErrors: s.geminiErrs || [], hostsLastError: s.hostsErr || null, hostsBy: s.hostsBy || null } : { story: "Cloudflare", hosts: "Cloudflare (in the same reply)" }, lastBlockDrop: s.queueDrop || null,
@@ -1370,6 +1378,8 @@ function buildMessages(s, clock, now, goal, opt = {}) {
   const system =
 `You write a live reality feed about Ishai, in the spirit of "The Truman Show": cameras follow a real man's real life. ${PERSONA}
 
+REALITY: everything must be possible in real life and in this world. He is only ever at a location listed below. Anywhere else (another country or city, a place with no camera here) can be talked, read or dreamed about, never shown or narrated as happening. Nobody and nothing appears, travels or changes without a cause and the time it takes.
+
 WORLD (locations with cameras, plus "offscreen"):
 ${world}
 
@@ -1581,11 +1591,11 @@ async function askStory(env, s, clock, now, goal, live) {
   const allowNew = canAddPerson(s, now);
   for (let attempt = 0; attempt < 2; attempt++) {
     const raw = await runModel(env, messages, TALK.brake ? 1000 : 1900);
-    const { ev, problem } = validate(raw, s, last, allowNew, goal, attempt === 1);
+    const { ev, problem, unreal: cant } = validate(raw, s, last, allowNew, goal, attempt === 1);
     // diagnostics for the director page: what the AI returned and why it was sent back
     s.diag = [...(s.diag || []), { at: now, model: lastWriter, attempt, problem: problem || null, with: ev?.with || null, action: ev?.action || null, lines: ev?.lines?.length ?? null, chars: raw.length }].slice(-16);
     if (ev && !problem) return ev;
-    if (attempt === 1) return ev ? repair(ev, s, last) : null;
+    if (attempt === 1) return ev && !cant ? repair(ev, s, last) : null;   // something impossible is dropped, not moved
     // ask the story to correct itself once
     messages.push({ role: "assistant", content: raw });
     messages.push({ role: "user", content: `That breaks a rule: ${problem}. Write the moment again so it fits the rules. JSON only.` });
@@ -1870,7 +1880,8 @@ function validate(raw, s, last, allowNew, goal, allowNoHosts, planned = false) {
   // opening hours and event-only places: story/places.json (placeOpen()); someone already inside may stay
   { const ms = Date.now() + DELAY_MIN * 60000, inside = ev.location === last.location || (ev.location === "campus" && last.location === "classroom");
     if (LOCATIONS[ev.location] && !inside && !planned && PR[ev.location] && !placeOpen(ev.location, ms)) return { ev, problem: closedWhy(ev.location) }; }
-  if (!LOCATIONS[ev.location]) return { ev, problem: `"${ev.location}" is not a known location` };
+  if (!LOCATIONS[ev.location]) return { ev, problem: `"${ev.location}" is not a known location`, unreal: true };
+  if (!planned && ABROAD.test(ev.text)) return { ev, problem: "he cannot be there: it is not a place in this show and he has not travelled. He may talk, read or dream about it, nothing more", unreal: true };
   if ((ev.action === "improv" || ev.action === "lecture" || ev.action === "film" || ev.action === "trivia" || ev.action === "haircut") && !planned) ev.action = "talking";     // the class layouts come from the plan only
   if (!LOCATIONS[ev.location].includes(ev.action)) {
     const A = { waiting: "idle", sitting: "idle", standing: "idle", relaxing: "idle", resting: "idle", thinking: "idle", cleaning: "idle", tidying: "idle", washing: "idle", shopping: "idle", browsing: "idle", looking: "idle", lounging: "idle", stretching: "idle",
@@ -5283,6 +5294,7 @@ function cleanScript(a, cap = 8) {
   return sc.length ? sc : null;
 }
 function activeGoal(s, now) {
+  for (const d of s.director) if (d.status !== "done" && d.startAfter <= now && unrealGoal(d)) rejectGoal(s, d, now);
   let g = s.director.find(d => d.status === "active");
   const lec = s.director.find(d => (d.course || d.fixed) && d.status === "waiting" && d.startAfter <= now);   // a lecture or a Pump House night   // a lecture has a fixed time: a beat that has not begun waits for it
   if (lec && (!g || !(g.step > 0))) { if (g) g.status = "waiting"; lec.status = "active"; lec.activatedAt = now; return lec; }

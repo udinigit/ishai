@@ -21,6 +21,19 @@ docs/PLANNER_ART.md first. "Today" below is the day that is about to start (he w
    "## Waiting for art" in season.md (not read as story) to try another night. A broken push: git revert first.
 6. **Publish** the plan: build, commit "Plan for <date>", push. Check /api/health and that the new build is live.
 
+## Is it reasonable? (ask of every beat before writing its moments)
+1. Why today? Who wants what, and what led to it?
+2. Where, and how does everyone get there? A place on the map, open, in the time it takes.
+3. Could he and the others afford it, and do they have the time and energy for it?
+4. What will the viewer see? If the picture and the lines can't show it, change it or drop it.
+5. Does it follow from yesterday, and leave the world as it should be tomorrow?
+If an answer is weak, **modify** the idea into its real-life version (Italy: a pizza at home and talk of Rome), and if none
+holds, **reject** it. A bigger idea that needs preparation goes into season.md weeks ahead, not into today.
+
+`node source/plancheck.mjs` (also part of the build) stops on: a place not on the map, an action impossible there, a closed
+place, narration putting him somewhere he isn't, a change the show would ignore, a phone-only person in the room. Fix
+every error and look at every warning. The show itself also drops any such scene rather than moving it elsewhere.
+
 ## Real life (the director's rule)
 Things happen only as they could in reality, on a real clock. You think of each change and plan the whole chain: why, when,
 where, who (go there, do it, come home). Nothing pops up or changes in view; off screen only if there was time for it.
