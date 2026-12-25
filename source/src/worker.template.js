@@ -224,6 +224,12 @@ const SEED_CAST = [
     hangouts: [], phoneOnly: true,
     look: { hair: "bald", hairColor: "gray", skin: "fair", shirt: "gray", pants: "black", extras: ["glasses"] },
     memory: "Thinks Ishai is talented and always available.", relationship: 1 },
+  { id: "erez", name: "Erez Amar", role: "31, Ishai's rival from his year at design school, now freelancing for Gadi at Sababa Creative",
+    personality: "quick, sure of himself, charming to everyone except Ishai; says exactly what he wants and never apologises; always did better at school",
+    speech: "confident and breezy, first names and jokes, teases Ishai ('still saying sorry to the coffee?'), tips big",
+    hangouts: ["cafe", "street", "plaza"], waitMet: true,
+    look: { hair: "side", hairColor: "black", skin: "tan", shirt: "black", pants: "gray", top: "jacket", extras: ["stubble", "bag", "watch"] },
+    memory: "Knows Ishai from design school: the one who apologised to everyone. Now his rival for Ruti's account.", relationship: -1 },
   { id: "michal", name: "Michal", role: "a regular at Herzl Gym, usually by the mirror (mornings and evenings)", regular: "gym",
     personality: "friendly, disciplined about everything except her promises", speech: "short, out of breath, encouraging",
     hangouts: ["gym"], look: { hair: "long", hairColor: "blonde", skin: "tan", shirt: "pink", pants: "black", extras: [] }, memory: "", relationship: 0 },
@@ -1003,6 +1009,7 @@ async function tick(env, force) {
     if (ev.update?.memory && !CASTD) c.memory = ev.update.memory;   // with the cast store, the scene keeper keeps these
     if (!CASTD) c.relationship = clamp((c.relationship || 0) + clamp(Math.round(Number(ev.update?.mood) || 0), -1, 1), -5, 5);
     c.lastSeen = storyMs; c.scenes = (c.scenes || 0) + 1;
+    if (c.waitMet && !c.met) c.met = storyMs;   // a seed character kept for a planned first scene: met now
     if (c.from === "audience") { if (!c.met) c.met = storyMs; s.memberOnNow = [...(s.memberOnNow || []), { id: c.id, at: now }].slice(-10); }   // Auditions step 6: the first meeting, and "on now" for the owner
   }
   ev.len = momentLen(s, ev, last, now); const lenK = ev.lenFixed ? "planned" : lenKind(ev, last.location);   // v279: this moment's length (docs/PACING_PLAN.md)
@@ -1089,7 +1096,7 @@ const feel = r => r <= -3 ? "dislikes him" : r < 0 ? "is annoyed with him" : r =
 function castSection(s, last) {
   const near = new Set([last.location, ...NEXT[last.location]]);
   const recent = new Set(s.events.slice(-8).map(e => e.with).filter(Boolean));
-  const all = Object.values(s.cast).filter(c => !(c.from === "audience" && !c.met));   // a viewer's character before their first scene with Ishai: not yet someone he knows
+  const all = Object.values(s.cast).filter(c => !((c.from === "audience" || c.waitMet) && !c.met));   // a viewer's character before their first scene with Ishai: not yet someone he knows
   const score = c => (recent.has(c.id) ? 2 : 0) + (c.hangouts || []).some(h => near.has(h)) + (c.lastSeen || 0) / 1e15;
   const full = all.filter(c => recent.has(c.id) || (c.relationship || 0) >= 3 || (c.hangouts || []).some(h => near.has(h))).sort((a, b) => score(b) + (b.relationship || 0) / 10 - score(a) - (a.relationship || 0) / 10).slice(0, 4);
   const fullIds = new Set(full.map(c => c.id));
@@ -1816,7 +1823,7 @@ function validate(raw, s, last, allowNew, goal, allowNoHosts, planned = false) {
     const hit = Object.values(s.cast).find(c => c.id === w || c.name.toLowerCase() === w)
       || (ev.newCard && (ev.newCard.id === w || ev.newCard.name.toLowerCase() === w) ? ev.newCard : null) || (loc0 ? { id: loc0[0] } : null) || (town0 ? { id: town0.id } : null);
     if (!hit) return { ev, problem: `"${o.with}" is not a known person; "with" must be one of ${Object.keys(s.cast).map(k => `"${k}"`).join(", ")} or null` };
-    if (hit.from === "audience" && !hit.met && !(s.director || []).some(g => g.forceWith === hit.id && g.status === "active")) return { ev, problem: `Ishai hasn't met ${hit.name} yet: that happens in their own planned first scene` };
+    if ((hit.from === "audience" || hit.waitMet) && !hit.met && !(s.director || []).some(g => g.forceWith === hit.id && g.status === "active")) return { ev, problem: `Ishai hasn't met ${hit.name} yet: that happens in their own planned first scene` };
     ev.with = hit.id;
   }
   if (ev.newCard && ev.with !== ev.newCard.id) ev.with = ev.newCard.id;
@@ -3187,7 +3194,7 @@ function pollCheck(s, raw, closesAt) {
 }
 async function writePoll(env, s, opensAt, closesAt) {
   const from = pollHM(closesAt + POLL_DELAY_MIN * 60000), to = pollHM(closesAt + POLL_LOOK_H * 3600000);
-  const cast = Object.values(s.cast).filter(c => !POLL_NOT.includes(c.id) && !(c.from === "audience" && !c.met))
+  const cast = Object.values(s.cast).filter(c => !POLL_NOT.includes(c.id) && !((c.from === "audience" || c.waitMet) && !c.met))
     .map(c => `- ${c.id}: ${c.name}, ${c.role}. ${c.phoneOnly ? "Never seen in person: kind \"message\" only." : "Usually at: " + (c.hangouts || []).join(", ") + "."} Memory of Ishai: ${String(c.memory || "none").slice(0, 160)}`).join("\n");
   const recent = (s.pollLog || []).slice(-8).map(p => `- ${p.question} -> ${p.winner || "no votes"}`).join("\n") || "- none yet";
   const messages = [{ role: "system", content:
@@ -5678,7 +5685,7 @@ async function castSeed(env, s, now) {
     if (id === "ishai") continue;
     if (c.memory) st.push(env.DB.prepare("INSERT INTO cast_note (who, about, at, imp, text, tags, state, upd) VALUES (?, 'ishai', ?, 3, ?, '', 'live', ?)").bind(id, now, String(c.memory).slice(0, 200), now));
     const rel = Math.round(Number(c.relationship) || 0), role = String(c.role || "").toLowerCase();
-    const label = /best friend|friend since/.test(role) ? "old friends" : /neighbo/.test(role) ? "neighbours" : /boss|agency/.test(role) ? "colleagues" : c.regular ? "regulars" : rel > 0 ? "acquaintances" : "strangers";
+    const label = /rival/.test(role) ? "rivals" : /best friend|friend since/.test(role) ? "old friends" : /neighbo/.test(role) ? "neighbours" : /boss|agency/.test(role) ? "colleagues" : c.regular ? "regulars" : rel > 0 ? "acquaintances" : "strangers";
     const [a, b] = castKey("ishai", id);
     st.push(env.DB.prepare("INSERT OR IGNORE INTO cast_pair (a, b, warmth, trust, tension, label, history, thread, at) VALUES (?, ?, ?, ?, 0, ?, '', '', ?)")
       .bind(a, b, rel >= 5 ? 3 : clamp(rel, -5, 5), rel >= 3 ? 2 : 0, label, now));

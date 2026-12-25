@@ -6090,7 +6090,7 @@
   };
   // every character's own colour: the bubble's outline and name tab use it as is; dark backgrounds (chat, cast) use a lighter tint
   const INK = {ishai:'#24998a', noa:'#d0479a', levi:'#8a4fd0', avi:'#e07b1f', dana:'#c99a12', tomer:'#2f6fd6', gadi:'#5f7088', michal:'#d23c3c',
-    sivan:'#2f9e4a', zelig:'#8a6a3a', kobi:'#a8306a', lior:'#3f8fae', yael:'#e0603a', sasson:'#5a5ad0', hagit:'#4f8a8b', boaz:'#7d8f2a', ronit:'#ff6f61', moti:'#c47b9a', yossi:'#9acd32', shmulik:'#1c2a5a', nissim:'#b0304a', radio:'#c9a227', tv:'#3f8fd0'};
+    sivan:'#2f9e4a', zelig:'#8a6a3a', kobi:'#a8306a', lior:'#3f8fae', yael:'#e0603a', sasson:'#5a5ad0', hagit:'#4f8a8b', boaz:'#7d8f2a', ronit:'#ff6f61', moti:'#c47b9a', yossi:'#9acd32', shmulik:'#1c2a5a', nissim:'#b0304a', erez:'#3d3d52', radio:'#c9a227', tv:'#3f8fd0'};
   const INK_MORE = ['#b5523b','#2c8c6e','#7a5fc0','#c07a1a','#3b7bc2','#a83f8f','#5c8a2a','#c04848'];   // anyone new: picked by name, always the same
   const inkOf = id => INK[id] || (/^student\d$/.test(id) ? '#7d857a' : INK_MORE[strHash(id) % INK_MORE.length]);
   const inkText = hex => { const n = parseInt(hex.slice(1), 16), l = .299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255); return l > 150 ? '#151515' : '#ffffff'; };
@@ -8555,6 +8555,7 @@
   const DEMO_CAST = [
     {id:'tomer',name:'Tomer',role:"Ishai's friend from school, an electrician",personality:'loud, loyal, always has a plan',look:{hair:'short',hairColor:'brown',skin:'tan',shirt:'green',pants:'navy',extras:['beard']},memory:'Owes Ishai a rematch.',relationship:4},
     {id:'sasson',name:'Dr. Sasson',role:'lectures on Strange But True at Tel Herzl University',personality:'dry, exact',look:{hair:'short',hairColor:'gray',skin:'light',shirt:'purple',pants:'black',extras:['glasses','scarf']},memory:'',relationship:0},
+    {id:'erez',name:'Erez Amar',role:"Ishai's rival from design school, freelancing for Gadi",personality:'quick, sure of himself, charming',look:{hair:'side',hairColor:'black',skin:'tan',shirt:'black',pants:'gray',top:'jacket',extras:['stubble','bag','watch']},memory:'',relationship:-1},
     {id:'nissim',name:'Nissim',role:'the barber on Herzl Street west',personality:'cheerful, nosy',look:{hair:'side',hairColor:'black',skin:'tan',shirt:'white',pants:'black',top:'shirt',extras:['mustache','apron']},memory:'',relationship:0},
     {id:'shmulik',name:'Shmulik',role:'runs the 24/7 kiosk on Herzl Street east (06:00-18:00)',personality:'gruff, kind underneath',look:{hair:'buzz',hairColor:'gray',skin:'tan',shirt:'navy',pants:'brown',top:'polo',extras:['mustache','glasses','apron']},memory:'',relationship:0},
     {id:'boaz',name:'Boaz',role:'downstairs neighbour, apt 2, drives the 88; hosts poker',personality:'dry, orderly',look:POKER_LOOK.boaz,memory:'',relationship:0},
