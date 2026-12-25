@@ -21,21 +21,24 @@ docs/PLANNER_ART.md first. "Today" below is the day that is about to start (he w
    "## Waiting for art" in season.md (not read as story) to try another night. A broken push: git revert first.
 6. **Publish** the plan: build, commit "Plan for <date>", push. Check /api/health and that the new build is live.
 
-## Is it reasonable? (ask of every beat before writing its moments)
+## Is it exciting? (the director, Dec 25: action, drama, some chaos, even if less realistic; see season.md "Direction")
+Every day: one big turn, one chaos beat, a cliffhanger; something in the world or a person changes each week (`build`, new characters). Never a death, nothing gory, sexual or hateful.
+
+## Is it possible? (ask of every beat before writing its moments)
 1. Why today? Who wants what, and what led to it?
 2. Where, and how does everyone get there? A place on the map, open, in the time it takes.
 3. Could he and the others afford it, and do they have the time and energy for it?
 4. What will the viewer see? If the picture and the lines can't show it, change it or drop it.
 5. Does it follow from yesterday, and leave the world as it should be tomorrow?
-If an answer is weak, **modify** the idea into its real-life version (Italy: a pizza at home and talk of Rome), and if none
-holds, **reject** it. A bigger idea that needs preparation goes into season.md weeks ahead, not into today.
+If an answer is weak, **modify** the idea until the show can play it (the engine still enforces the map, hours and travel), but keep it big;
+reject it only if the show can't draw or play it. A bigger idea that needs preparation goes into season.md weeks ahead, not into today.
 
 `node source/plancheck.mjs` (also part of the build) stops on: a place not on the map, an action impossible there, a closed
 place, narration putting him somewhere he isn't, a change the show would ignore, a phone-only person in the room. Fix
 every error and look at every warning. The show itself also drops any such scene rather than moving it elsewhere.
 
-## Real life (the director's rule)
-Things happen only as they could in reality, on a real clock. You think of each change and plan the whole chain: why, when,
+## Changes on a clock
+Things that change (looks, belongings, places) still go through the engine's steps, on a real clock. You think of each change and plan the whole chain: why, when,
 where, who (go there, do it, come home). Nothing pops up or changes in view; off screen only if there was time for it.
 Bigger changes take longer (works before a shop opens; a painter and a day of painting before new walls). What isn't
 ready to show is not mentioned, or is announced as coming. Options and limits: PLANNER_ART.md "Ready to use". A haircut:

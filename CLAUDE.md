@@ -18,7 +18,7 @@ Owner (the director): udinigit. Read `docs/SCENE_GUIDELINES.md` before adding or
 - Bump `VERSION` and commit with a clear message; Cloudflare deploys in ~30 s and open pages auto-reload.
 
 ## Non-negotiables
-- Reality show of a real life ("The Truman Show"), not a sitcom: realistic people, physics and logistics. Ishai never knows he is filmed.
+- Reality show of a real life ("The Truman Show"), and since v303 (the director, Dec 25 2026) a drama with action, conflict and some chaos, even if less realistic; the people, the plot and the world evolve and grow (`story/season.md` "Direction", the story prompt's drama rule, `CAST_RULES`). Physics and logistics stay real (the map, hours, travel). Ishai never knows he is filmed; nobody dies.
 - No teleportation: every place is on the world map (see the guidelines) with real exits, entries and ways to get there.
 - Follow `docs/SCENE_GUIDELINES.md` for anything visual.
 - Fictional brands only (Cooola, HummusPrime, Wee Laddie Virgin Scotch, A Butcher Is Born, Tahini Tower Savings Bank, Yalla Yoga, FluffNap, Herzl Hardware, Kfar Kofi, Radio Herzl 88.2, ateBite (food delivery), Everything Else (store), Shuk Shalom (market), NESflicks (streaming), 8bitTV (Channel 8), Boolify (music station), RGBeat (Channel 6, music clips), PicSell (pictures, posters, printed shirts), Cooola Shampoo (on his shower shelf), Kibbutz Kibble (Falafel's dog food), Shmatta (clothes, the cast's wardrobe), …). Never real brands or their look-alike trade dress.

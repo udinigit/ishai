@@ -5,7 +5,7 @@ Never put tokens or passwords in this repo (it is public).
 
 ## Hard rules
 - Nobody dies (the director, 2026-12-22: no character deaths for now).
-- Reality show: realistic people and logistics; Ishai never knows he is filmed; no real brands or people; nothing sexual, gory or hateful.
+- A reality drama with action, conflict and chaos (the director, Dec 25: less realism is fine; see season.md "Direction"); the world and the people grow; Ishai never knows he is filmed; no real brands or people; nothing sexual, gory or hateful.
 - Never touch secrets, bindings, `wrangler.toml` resources, sign-in, or anything paid.
 
 ## Each run
